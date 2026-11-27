@@ -1,120 +1,132 @@
 # MyDiskScanner
 
-Analyseur d'espace disque pour Windows, dans l'esprit de WinDirStat, mais moderne, fluide et en mode sombre.
+A disk space analyzer for Windows, in the spirit of WinDirStat, but modern, fast and dark-themed.
 
-## Télécharger
+![MyDiskScanner main window: folder tree, extension statistics and cushion treemap](images/main-window.png)
 
-**[Dernière version](https://github.com/TiBdotNet/Mydiskscanner/releases/latest)** pour Windows 10 et 11.
+## Download
 
-| Fichier | Type | Pour |
+**[Latest release](https://github.com/TiBdotNet/Mydiskscanner/releases/latest)** for Windows 10 and 11.
+
+| File | Type | For |
 |---|---|---|
-| `MyDiskScanner-<version>-x64-setup.exe` | Installeur | La plupart des PC (Intel / AMD) |
-| `MyDiskScanner-<version>-arm64-setup.exe` | Installeur | PC ARM (Snapdragon, Surface Pro X…) |
-| `MyDiskScanner-<version>-win-x64.zip` | Portable | La plupart des PC (Intel / AMD) |
-| `MyDiskScanner-<version>-win-arm64.zip` | Portable | PC ARM |
+| `MyDiskScanner-<version>-x64-setup.exe` | Installer | Most PCs (Intel / AMD) |
+| `MyDiskScanner-<version>-arm64-setup.exe` | Installer | ARM PCs (Snapdragon, Surface Pro X…) |
+| `MyDiskScanner-<version>-win-x64.zip` | Portable | Most PCs (Intel / AMD) |
+| `MyDiskScanner-<version>-win-arm64.zip` | Portable | ARM PCs |
 
-.NET n'a pas besoin d'être installé, quelle que soit la version choisie.
+You don't need .NET installed, whichever version you pick.
 
-**Installeur** : lance le `setup.exe` et suis l'assistant. Il :
-- installe l'app pour ton compte seulement, sans droits administrateur, ou pour tous les utilisateurs si tu le choisis ;
-- crée un raccourci dans le menu Démarrer, et sur le bureau si tu le demandes ;
-- ajoute « Analyser avec MyDiskScanner » au clic droit des dossiers et des lecteurs (option décochable).
+**Installer**: run the `setup.exe` and follow the wizard. It:
+- installs the app for your account only, without administrator rights, or for all users if you choose;
+- adds a Start menu shortcut, and a desktop shortcut if you ask for one;
+- adds "Scan with MyDiskScanner" to the right-click menu of folders and drives (optional).
 
-Pour mettre à jour, lance simplement le nouvel installeur. Pour désinstaller : Paramètres → Applications.
+To update, just run the new installer. To uninstall: Settings → Apps.
 
-**Portable** : décompresse le zip et lance `MyDiskScanner.exe`. Rien n'est installé.
+**Portable**: unzip the archive and run `MyDiskScanner.exe`. Nothing is installed.
 
-Au premier lancement, Windows SmartScreen peut afficher « Windows a protégé votre ordinateur », car les fichiers ne sont pas signés. Clique sur « Informations complémentaires », puis « Exécuter quand même ». Le fichier `SHA256SUMS.txt` de la release permet de vérifier le téléchargement :
+On first launch, Windows SmartScreen may show "Windows protected your PC", because the files are not signed. Click "More info", then "Run anyway". The release's `SHA256SUMS.txt` file lets you verify the download:
 
 ```powershell
 Get-FileHash .\MyDiskScanner-1.0.0-win-x64.zip -Algorithm SHA256
 ```
 
-## Fonctionnalités
+## Screenshots
 
-- **Choix des lecteurs** : cartes avec l'espace utilisé/libre. Sélection d'un lecteur, de plusieurs ou de tous (« Tous les lecteurs », Ctrl+A), ou de n'importe quel dossier. Un double-clic sur une carte analyse ce lecteur seul. Plusieurs lecteurs sont analysés en parallèle, un thread par disque, et regroupés sous une racine commune.
-- **Survol de la carte** : l'élément sous la souris s'éclaircit et son dossier parent est entouré en pointillés. Après un court arrêt (0,55 s), une infobulle affiche le nom, la taille, la part du total, la date et le chemin.
-- **Zoom dans la carte** : double-clic sur un dossier. Une barre « Remonter / Carte entière » apparaît alors en haut à gauche de la carte (raccourcis : Retour arrière et Échap).
-- **Avancement de l'analyse** en %, avec une estimation du temps restant.
-- **Taille sur disque et taille logique, séparées** : deux colonnes, et un bouton « Sur disque / Logique » qui choisit la mesure utilisée par la carte, les pourcentages, le tri et les extensions. Le choix est mémorisé, et la mesure par défaut est la taille sur disque. Les deux tailles viennent du même appel système (`FILE_FULL_DIR_INFO` : `EndOfFile` et `AllocationSize`). Pour les fichiers compressés, fragmentés ou CompactOS, l'app demande en plus la valeur exacte (`GetCompressedFileSize`). Une taille logique bien plus grande que l'occupation réelle s'affiche en orange.
-- **Analyse parallèle et rapide** : `FileSystemEnumerable` (gros tampons, aucune allocation de `FileInfo`), parcours multi-thread. Annulable à tout moment (Échap), les résultats partiels restent affichés.
-- **Arborescence virtualisée** : seules les lignes visibles existent à l'écran. Un dossier de 250 000 fichiers s'ouvre en environ 0,2 s, et le défilement reste à environ 10 ms par image.
-- **Treemap en coussin** (squarified + cushion shading), calculée hors du thread de l'interface. Son coût dépend du nombre de pixels, pas du nombre de fichiers.
-- **Statistiques par extension** avec les couleurs de la carte. Un clic sur une extension la met en évidence dans la carte.
-- **Actions** (clic droit) : ouvrir, afficher dans l'Explorateur, copier le chemin, PowerShell ici, actualiser un dossier, zoomer la carte, envoyer à la corbeille, supprimer définitivement.
-- **Nettoyage** (bouton « Nettoyer », Ctrl+L) : une fenêtre dédiée liste ce qui peut être supprimé pour gagner de la place, regroupé par catégorie avec un niveau de confiance :
-  - *Sans risque* (coché par défaut) : fichiers temporaires, caches des navigateurs et des applications (shaders DirectX/NVIDIA/AMD, Teams, Discord, VS Code…), Windows Update, vidages mémoire et rapports d'erreurs, corbeille, caches NuGet/npm/Yarn/pip/Gradle/Cargo.
-  - *À vérifier* : `node_modules`, `bin`/`obj`, `target`, `.vs` à côté d'un fichier de projet, anciens téléchargements (> 3 mois), gros journaux (> 50 Mo), gros fichiers non modifiés depuis plus d'un an (> 1 Go), Windows.old.
-  - *Conseil* : `hiberfil.sys` (`powercfg /h off`).
+**Drive picker**: pick one drive, several, or all of them, or any folder.
 
-  Les suggestions viennent de l'arbre déjà analysé (aucune relecture du disque, quelques dizaines de ms pour 2,5 millions de fichiers). Les caches sont vidés mais leur dossier est conservé ; les fichiers en cours d'utilisation sont ignorés ; les jonctions et liens symboliques sont retirés sans jamais toucher leur cible. Après le nettoyage, l'arborescence, la carte et les extensions sont mises à jour.
-- **23 langues, en un clic** (bouton globe) : anglais, français, espagnol, portugais, italien, allemand, néerlandais, suédois, norvégien, danois, finnois, polonais, tchèque, hongrois, roumain, grec, turc, ukrainien, russe, arabe (interface de droite à gauche), japonais, chinois simplifié et coréen. Toute l'interface change immédiatement, sans redémarrer. Par défaut, la langue de Windows est utilisée. Les traductions sont des fichiers JSON dans `src/MyDiskScanner/Lang/` (une clé absente retombe sur l'anglais).
-- **Aide intégrée** (F1) : la documentation de chaque fonctionnalité, traduite, avec la liste des raccourcis.
-- **À propos** : version, licence et soutien au projet (don en Bitcoin).
-- **Mode sombre / clair** (bouton en haut à droite). Le choix est mémorisé et suit le thème Windows par défaut.
+![Drive picker with used and free space for each drive](images/drive-picker.png)
 
-## Pourquoi WinDirStat plante sur les gros dossiers, et pas celui-ci
+**Clean up**: find what can be deleted to free up space, grouped by category and confidence level.
 
-1. **Liste aplatie et virtualisée** : l'arborescence est une seule liste de lignes avec un recyclage des conteneurs. Les grosses insertions et suppressions envoient une seule notification au lieu d'une par ligne.
-2. **Pair d'accessibilité allégé** (`FastListView`) : le pair UI Automation standard de WPF crée un objet par élément de la liste à chaque mise en page. Sur 250 000 lignes, un saut de défilement passait de ~8 ms à ~800 ms.
-3. **Treemap bornée par l'écran** : les éléments de moins d'un pixel ne sont jamais parcourus en détail.
-4. **Gestionnaire d'erreurs global** : une exception inattendue affiche un message au lieu de fermer l'application.
+![Clean up window listing application caches, package manager caches, temporary files and more](images/cleanup.png)
 
-## Raccourcis
+## Features
 
-| Touche | Action |
+- **Drive picker**: cards showing used/free space. Select one drive, several or all of them ("All drives", Ctrl+A), or any folder. Double-click a card to scan that drive alone. Multiple drives are scanned in parallel, one thread per disk, and grouped under a common root.
+- **Treemap hover**: the item under the mouse is highlighted and its parent folder gets a dashed outline. After a short pause (0.55 s), a tooltip shows the name, size, share of the total, date and path.
+- **Treemap zoom**: double-click a folder. A "Go up / Whole map" bar then appears at the top left of the map (shortcuts: Backspace and Esc).
+- **Scan progress** in %, with an estimate of the time remaining.
+- **Size on disk and logical size, kept separate**: two columns, plus an "On disk / Logical" toggle that picks the measure used by the map, percentages, sorting and extensions. The choice is remembered, and the default is size on disk. Both sizes come from the same system call (`FILE_FULL_DIR_INFO`: `EndOfFile` and `AllocationSize`). For compressed, sparse or CompactOS files, the app also asks for the exact value (`GetCompressedFileSize`). A logical size much larger than the actual usage is shown in orange.
+- **Fast, parallel scanning**: `FileSystemEnumerable` (large buffers, no `FileInfo` allocations), multi-threaded traversal. Can be cancelled at any time (Esc); partial results stay on screen.
+- **Virtualized tree**: only visible rows exist on screen. A folder with 250,000 files opens in about 0.2 s, and scrolling stays at about 10 ms per frame.
+- **Cushion treemap** (squarified + cushion shading), computed off the UI thread. Its cost depends on the number of pixels, not the number of files.
+- **Per-extension statistics** using the map's colors. Click an extension to highlight it in the map.
+- **Actions** (right-click): open, show in Explorer, copy path, PowerShell here, refresh a folder, zoom the map, send to Recycle Bin, delete permanently.
+- **Clean up** ("Clean up" button, Ctrl+L): a dedicated window lists what can be deleted to free up space, grouped by category with a confidence level:
+  - *Safe* (checked by default): temporary files, browser and application caches (DirectX/NVIDIA/AMD shaders, Teams, Discord, VS Code…), Windows Update, memory dumps and error reports, Recycle Bin, NuGet/npm/Yarn/pip/Gradle/Cargo caches.
+  - *To review*: `node_modules`, `bin`/`obj`, `target`, `.vs` next to a project file, old downloads (> 3 months), large log files (> 50 MB), large files not modified for over a year (> 1 GB), Windows.old.
+  - *Tip*: `hiberfil.sys` (`powercfg /h off`).
+
+  Suggestions come from the tree that was already scanned (no disk re-read, a few tens of ms for 2.5 million files). Caches are emptied but their folder is kept; files in use are skipped; junctions and symbolic links are removed without ever touching their target. After cleaning, the tree, map and extensions are updated.
+- **23 languages, one click away** (globe button): English, French, Spanish, Portuguese, Italian, German, Dutch, Swedish, Norwegian, Danish, Finnish, Polish, Czech, Hungarian, Romanian, Greek, Turkish, Ukrainian, Russian, Arabic (right-to-left interface), Japanese, Simplified Chinese and Korean. The whole interface switches instantly, no restart needed. The Windows language is used by default. Translations are JSON files in `src/MyDiskScanner/Lang/` (a missing key falls back to English).
+- **Built-in help** (F1): translated documentation for every feature, with the list of shortcuts.
+- **About**: version, license and project support (Bitcoin donation).
+- **Dark / light mode** (top-right button). The choice is remembered and follows the Windows theme by default.
+
+## Why WinDirStat chokes on huge folders, and this one doesn't
+
+1. **Flattened, virtualized list**: the tree is a single list of rows with container recycling. Large inserts and removes send a single notification instead of one per row.
+2. **Lightweight accessibility peer** (`FastListView`): WPF's standard UI Automation peer creates one object per list item on every layout pass. On 250,000 rows, a scroll jump went from ~8 ms to ~800 ms.
+3. **Screen-bounded treemap**: items smaller than one pixel are never walked in detail.
+4. **Global error handler**: an unexpected exception shows a message instead of closing the app.
+
+## Keyboard shortcuts
+
+| Key | Action |
 |---|---|
-| Ctrl+O | Nouvelle analyse |
-| F5 | Actualiser le dossier sélectionné |
-| → / ← | Déplier / replier (ou aller au parent) |
-| Entrée | Déplier ou ouvrir |
-| Suppr / Maj+Suppr | Corbeille / suppression définitive (avec confirmation) |
-| Ctrl+C / Ctrl+E | Copier le chemin / Explorateur |
-| Ctrl+L | Fenêtre Nettoyage |
-| F1 | Aide |
-| Retour arrière | Carte : remonter d'un niveau |
-| Double-clic sur la carte | Zoomer sur le dossier |
-| Échap | Arrêter l'analyse / annuler la mise en évidence |
+| Ctrl+O | New scan |
+| F5 | Refresh the selected folder |
+| → / ← | Expand / collapse (or go to parent) |
+| Enter | Expand or open |
+| Del / Shift+Del | Recycle Bin / permanent delete (with confirmation) |
+| Ctrl+C / Ctrl+E | Copy path / Explorer |
+| Ctrl+L | Clean up window |
+| F1 | Help |
+| Backspace | Map: go up one level |
+| Double-click on the map | Zoom into the folder |
+| Esc | Stop the scan / clear highlighting |
 
-## Compiler et lancer
+## Build and run
 
-Prérequis : SDK .NET 10, Windows 10 ou 11.
+Requirements: .NET 10 SDK, Windows 10 or 11.
 
 ```powershell
 dotnet run --project src/MyDiskScanner -c Release
 ```
 
-Pour analyser directement un dossier :
+To scan a folder directly:
 
 ```powershell
 dotnet run --project src/MyDiskScanner -c Release -- "D:\"
 ```
 
-Exécutable autonome (un seul fichier) :
+Self-contained executable (single file):
 
 ```powershell
 dotnet publish src/MyDiskScanner -c Release -r win-x64 --self-contained -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:EnableCompressionInSingleFile=true -p:DebugType=None -o publish
 ```
 
-Installeur (Inno Setup 6.3 ou plus récent requis), après la commande précédente :
+Installer (requires Inno Setup 6.3 or later), after the previous command:
 
 ```powershell
 iscc /DAppVersion=1.0.0 /DArch=x64 /DPublishDir=..\publish installer\MyDiskScanner.iss
 ```
 
-## Publier une nouvelle version
+## Publishing a new release
 
-Les releases sont générées par GitHub Actions ([`.github/workflows/release.yml`](.github/workflows/release.yml)). Pousser un tag de version suffit :
+Releases are built by GitHub Actions ([`.github/workflows/release.yml`](.github/workflows/release.yml)). Pushing a version tag is all it takes:
 
 ```powershell
 git tag 1.0.1
 git push origin 1.0.1
 ```
 
-Le workflow compile les exécutables win-x64 et win-arm64 (la version de l'application est celle du tag), construit les installeurs avec [Inno Setup](https://jrsoftware.org/isinfo.php) ([`installer/MyDiskScanner.iss`](installer/MyDiskScanner.iss)), crée la release, y joint les installeurs, les zip et `SHA256SUMS.txt`, puis rédige les notes à partir des commits. Pour publier un tag déjà poussé, lance le workflow « Release » à la main depuis l'onglet Actions, en indiquant le tag.
+The workflow builds the win-x64 and win-arm64 executables (the app version is taken from the tag), builds the installers with [Inno Setup](https://jrsoftware.org/isinfo.php) ([`installer/MyDiskScanner.iss`](installer/MyDiskScanner.iss)), creates the release, attaches the installers, the zips and `SHA256SUMS.txt`, then writes the release notes from the commits. To publish a tag that was already pushed, run the "Release" workflow manually from the Actions tab and enter the tag.
 
-## Licence
+## License
 
-Logiciel gratuit, distribué sous licence GNU GPL v3 (voir [LICENCE.md](LICENCE.md)). Développé par ThinkInBytes.
+Free software, released under the GNU GPL v3 license (see [LICENCE.md](LICENCE.md)). Developed by ThinkInBytes.
 
-Soutenir le projet (Bitcoin) : `bc1qnkz2690kvm93weg0yd93vmd3jskn3mxwme59an`
+Support the project (Bitcoin): `bc1qnkz2690kvm93weg0yd93vmd3jskn3mxwme59an`
