@@ -1,0 +1,69 @@
+<Window x:Class="MyDiskScanner.AboutWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:l="clr-namespace:MyDiskScanner.Services"
+        Title="{l:Tr About.WindowTitle}" Width="520" SizeToContent="Height"
+        ResizeMode="NoResize" ShowInTaskbar="False" WindowStartupLocation="CenterOwner"
+        Icon="pack://application:,,,/MyDiskScanner;component/Assets/app.ico"
+        Background="{DynamicResource PanelBrush}"
+        Foreground="{DynamicResource TextBrush}"
+        FontFamily="Segoe UI Variable Text, Segoe UI" FontSize="13"
+        UseLayoutRounding="True">
+  <StackPanel Margin="32,28,32,24">
+    <Image Source="pack://application:,,,/MyDiskScanner;component/Assets/logo256.png" Width="96" Height="96"
+           RenderOptions.BitmapScalingMode="HighQuality" HorizontalAlignment="Center"/>
+    <TextBlock Text="MyDiskScanner" FontSize="24" FontWeight="SemiBold" HorizontalAlignment="Center" Margin="0,14,0,0"/>
+    <TextBlock x:Name="VersionText" HorizontalAlignment="Center" Foreground="{DynamicResource SubtleTextBrush}" Margin="0,2,0,0"/>
+    <TextBlock Text="{l:Tr About.Description}" HorizontalAlignment="Center" TextAlignment="Center" TextWrapping="Wrap" Margin="0,12,0,0"/>
+
+    <Border Margin="0,18,0,0" Padding="14,12" CornerRadius="8" Background="{DynamicResource CardBrush}"
+            BorderBrush="{DynamicResource DividerBrush}" BorderThickness="1">
+      <StackPanel>
+        <StackPanel Orientation="Horizontal">
+          <TextBlock Style="{StaticResource IconText}" Text="&#xE8D7;" Margin="0,0,10,0" Foreground="{DynamicResource SuccessBrush}"/>
+          <TextBlock Text="{l:Tr About.License}" TextWrapping="Wrap" VerticalAlignment="Center"/>
+        </StackPanel>
+        <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
+          <TextBlock Style="{StaticResource IconText}" Text="&#xE77B;" Margin="0,0,10,0" Foreground="{DynamicResource AccentBrush}"/>
+          <TextBlock x:Name="DeveloperText" VerticalAlignment="Center"/>
+        </StackPanel>
+      </StackPanel>
+    </Border>
+
+    <!-- Don en Bitcoin -->
+    <Border Margin="0,12,0,0" Padding="14,12" CornerRadius="8" Background="{DynamicResource CardBrush}"
+            BorderBrush="{DynamicResource WarnBrush}" BorderThickness="1">
+      <StackPanel>
+        <StackPanel Orientation="Horizontal">
+          <Border Width="22" Height="22" CornerRadius="11" Background="#FFF7931A" Margin="0,0,10,0">
+            <TextBlock Text="₿" Foreground="White" FontWeight="Bold" FontSize="14" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+          </Border>
+          <TextBlock Text="{l:Tr About.Donate.Title}" FontWeight="SemiBold" VerticalAlignment="Center"/>
+        </StackPanel>
+        <TextBlock Text="{l:Tr About.Donate.Text}" TextWrapping="Wrap" Margin="0,8,0,10" Foreground="{DynamicResource SubtleTextBrush}"/>
+        <TextBox x:Name="BtcAddress" IsReadOnly="True" FontFamily="Cascadia Mono, Consolas" FontSize="12.5"
+                 FlowDirection="LeftToRight" HorizontalContentAlignment="Center" Padding="6,6" MinHeight="0"
+                 GotKeyboardFocus="BtcAddress_GotKeyboardFocus"/>
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,10,0,0">
+          <Button Style="{StaticResource OutlineButton}" Click="Copy_Click" Margin="0,0,8,0">
+            <StackPanel Orientation="Horizontal">
+              <TextBlock x:Name="CopyIcon" Style="{StaticResource IconText}" Text="&#xE8C8;" Margin="0,0,8,0"/>
+              <TextBlock x:Name="CopyText" Text="{l:Tr About.Copy}"/>
+            </StackPanel>
+          </Button>
+          <Button Style="{StaticResource OutlineButton}" Click="Wallet_Click">
+            <StackPanel Orientation="Horizontal">
+              <TextBlock Style="{StaticResource IconText}" Text="&#xE8C7;" Margin="0,0,8,0"/>
+              <TextBlock Text="{l:Tr About.OpenWallet}"/>
+            </StackPanel>
+          </Button>
+        </StackPanel>
+      </StackPanel>
+    </Border>
+
+    <Button Style="{StaticResource AccentButton}" Click="Close_Click" IsDefault="True" IsCancel="True"
+            HorizontalAlignment="Right" Padding="22,7" Margin="0,20,0,0">
+      <TextBlock Text="{l:Tr About.Close}"/>
+    </Button>
+  </StackPanel>
+</Window>
