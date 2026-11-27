@@ -2,6 +2,34 @@
 
 Analyseur d'espace disque pour Windows, dans l'esprit de WinDirStat, mais moderne, fluide et en mode sombre.
 
+## Télécharger
+
+**[Dernière version](https://github.com/TiBdotNet/Mydiskscanner/releases/latest)** pour Windows 10 et 11.
+
+| Fichier | Type | Pour |
+|---|---|---|
+| `MyDiskScanner-<version>-x64-setup.exe` | Installeur | La plupart des PC (Intel / AMD) |
+| `MyDiskScanner-<version>-arm64-setup.exe` | Installeur | PC ARM (Snapdragon, Surface Pro X…) |
+| `MyDiskScanner-<version>-win-x64.zip` | Portable | La plupart des PC (Intel / AMD) |
+| `MyDiskScanner-<version>-win-arm64.zip` | Portable | PC ARM |
+
+.NET n'a pas besoin d'être installé, quelle que soit la version choisie.
+
+**Installeur** : lance le `setup.exe` et suis l'assistant. Il :
+- installe l'app pour ton compte seulement, sans droits administrateur, ou pour tous les utilisateurs si tu le choisis ;
+- crée un raccourci dans le menu Démarrer, et sur le bureau si tu le demandes ;
+- ajoute « Analyser avec MyDiskScanner » au clic droit des dossiers et des lecteurs (option décochable).
+
+Pour mettre à jour, lance simplement le nouvel installeur. Pour désinstaller : Paramètres → Applications.
+
+**Portable** : décompresse le zip et lance `MyDiskScanner.exe`. Rien n'est installé.
+
+Au premier lancement, Windows SmartScreen peut afficher « Windows a protégé votre ordinateur », car les fichiers ne sont pas signés. Clique sur « Informations complémentaires », puis « Exécuter quand même ». Le fichier `SHA256SUMS.txt` de la release permet de vérifier le téléchargement :
+
+```powershell
+Get-FileHash .\MyDiskScanner-1.0.0-win-x64.zip -Algorithm SHA256
+```
+
 ## Fonctionnalités
 
 - **Choix des lecteurs** : cartes avec l'espace utilisé/libre. Sélection d'un lecteur, de plusieurs ou de tous (« Tous les lecteurs », Ctrl+A), ou de n'importe quel dossier. Un double-clic sur une carte analyse ce lecteur seul. Plusieurs lecteurs sont analysés en parallèle, un thread par disque, et regroupés sous une racine commune.
@@ -65,8 +93,25 @@ dotnet run --project src/MyDiskScanner -c Release -- "D:\"
 Exécutable autonome (un seul fichier) :
 
 ```powershell
-dotnet publish src/MyDiskScanner -c Release -r win-x64 --self-contained -p:PublishSingleFile=true -o publish
+dotnet publish src/MyDiskScanner -c Release -r win-x64 --self-contained -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:EnableCompressionInSingleFile=true -p:DebugType=None -o publish
 ```
+
+Installeur (Inno Setup 6.3 ou plus récent requis), après la commande précédente :
+
+```powershell
+iscc /DAppVersion=1.0.0 /DArch=x64 /DPublishDir=..\publish installer\MyDiskScanner.iss
+```
+
+## Publier une nouvelle version
+
+Les releases sont générées par GitHub Actions ([`.github/workflows/release.yml`](.github/workflows/release.yml)). Pousser un tag de version suffit :
+
+```powershell
+git tag 1.0.1
+git push origin 1.0.1
+```
+
+Le workflow compile les exécutables win-x64 et win-arm64 (la version de l'application est celle du tag), construit les installeurs avec [Inno Setup](https://jrsoftware.org/isinfo.php) ([`installer/MyDiskScanner.iss`](installer/MyDiskScanner.iss)), crée la release, y joint les installeurs, les zip et `SHA256SUMS.txt`, puis rédige les notes à partir des commits. Pour publier un tag déjà poussé, lance le workflow « Release » à la main depuis l'onglet Actions, en indiquant le tag.
 
 ## Licence
 

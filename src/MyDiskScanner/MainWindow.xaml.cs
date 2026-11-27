@@ -93,8 +93,11 @@ public partial class MainWindow : Window, ICleanupHost
     void OnLoaded(object sender, RoutedEventArgs e)
     {
         var args = Environment.GetCommandLineArgs();
-        if (args.Length > 1 && Directory.Exists(args[1]))
-            _ = StartScanAsync([args[1]], DriveItem.ExpectedBytesFor(args[1]));
+        // "C:\" (menu contextuel d'un lecteur) arrive en C:" : le \ final échappe le guillemet.
+        string? path = args.Length > 1 ? args[1].Trim().TrimEnd('"') : null;
+        if (path is { Length: 2 } && path[1] == ':') path += "\\";
+        if (path != null && Directory.Exists(path))
+            _ = StartScanAsync([path], DriveItem.ExpectedBytesFor(path));
         else
             ShowStartPanel();
     }
