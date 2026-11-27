@@ -25,6 +25,8 @@
   "Toolbar.Physical.Tip": "Storlek på disk: det utrymme som faktiskt används (allokerade kluster). Fragmenterade, komprimerade eller molnbaserade filer räknas efter vad de verkligen upptar.",
   "Toolbar.Logical": "Logisk",
   "Toolbar.Logical.Tip": "Logisk storlek: filernas angivna storlek, som den visas i Utforskaren (”Storlek”).",
+  "Toolbar.FreeSpace": "Ledigt utrymme",
+  "Toolbar.FreeSpace.Tip": "Visa varje enhets lediga utrymme som en ruta i trädet och kartan (F6).",
   "Toolbar.ThemeLight": "Byt till ljust läge",
   "Toolbar.ThemeDark": "Byt till mörkt läge",
   "Toolbar.Language.Tip": "Ändra språk",
@@ -39,6 +41,7 @@
   "Col.Modified": "Ändrad",
   "Col.Extension": "Filnamnstillägg",
   "Tree.AccessDenied": "(åtkomst nekad)",
+  "Tree.FreeSpace": "<Ledigt utrymme>",
   "Tree.SizesDiffer.Tip": "Logisk storlek mycket större än det utrymme som faktiskt används (gles, komprimerad eller molnbaserad fil)",
   "Ext.None": "(inget filnamnstillägg)",
   "Ext.List.Tip": "Klicka på ett filnamnstillägg för att markera det i kartan (Esc för att avbryta)",
@@ -92,6 +95,7 @@
   "Status.Summary": "{0} filer  ·  {1} mappar  ·  {2} på disk ({3} logisk)  ·  {4}",
   "Status.Memory": "Minne: {0}",
   "Status.PathCopied": "Sökväg kopierad: {0}",
+  "Status.FreeSpace": "{0}   —   ledigt utrymme: {1}",
   "Status.Deleted": "Borttagen: {0}",
   "Status.Recycled": "Flyttad till Papperskorgen: {0}",
   "Status.CleanupDone": "Rensningen är klar: {0} frigjort",
@@ -241,7 +245,7 @@
   "Help.settings.Body": "- Jordklotsknappen i verktygsfältet byter språk med ett klick. Hela gränssnittet, inklusive den här hjälpen, byter direkt. Som standard används Windows-språket.\n- Sol-/månknappen växlar mellan mörkt och ljust läge. Som standard följs Windows-temat.\n\nDessa val sparas i %LOCALAPPDATA%\\MyDiskScanner\\settings.json.",
 
   "Help.shortcuts.Title": "Kortkommandon",
-  "Help.shortcuts.Body": "Ctrl+O | Ny skanning\nF5 | Uppdatera den markerade mappen\n→ / ← | Expandera / komprimera (eller gå till den överordnade mappen)\nEnter | Expandera eller öppna\nDel / Shift+Del | Papperskorgen / permanent borttagning (med bekräftelse)\nCtrl+C / Ctrl+E | Kopiera sökvägen / Utforskaren\nCtrl+L | Fönstret Rensa\nF1 | Hjälp\nBackspace | Karta: gå upp en nivå\nDubbelklick på kartan | Zooma in på mappen\nEsc | Stoppa skanningen / ta bort markeringen / lämna zoomen",
+  "Help.shortcuts.Body": "Ctrl+O | Ny skanning\nF5 | Uppdatera den markerade mappen\nF6 | Visa / dölj ledigt utrymme\n→ / ← | Expandera / komprimera (eller gå till den överordnade mappen)\nEnter | Expandera eller öppna\nDel / Shift+Del | Papperskorgen / permanent borttagning (med bekräftelse)\nCtrl+C / Ctrl+E | Kopiera sökvägen / Utforskaren\nCtrl+L | Fönstret Rensa\nF1 | Hjälp\nBackspace | Karta: gå upp en nivå\nDubbelklick på kartan | Zooma in på mappen\nEsc | Stoppa skanningen / ta bort markeringen / lämna zoomen",
 
   "Help.performance.Title": "Varför det förblir snabbt",
   "Help.performance.Body": "- Plattat, virtualiserat träd: stora infogningar och borttagningar skickar ett enda meddelande i stället för ett per rad.\n- Lätt tillgänglighetslager: bara de synliga raderna exponeras, vilket håller rullningen smidig i listor med hundratusentals objekt.\n- Skärmbegränsad karta: rektanglar mindre än en pixel ritas aldrig i detalj.\n- Kompakt minnesmodell: miljontals poster ryms i minnet (det använda minnet visas längst ned till höger).\n- Global felhantering: ett oväntat fel visar ett meddelande i stället för att stänga appen.",

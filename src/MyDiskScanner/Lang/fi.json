@@ -25,6 +25,8 @@
   "Toolbar.Physical.Tip": "Koko levyllä: todellisuudessa käytetty tila (varatut klusterit). Pirstoutuneet, pakatut tai pilvessä olevat tiedostot lasketaan todellisen tilantarpeensa mukaan.",
   "Toolbar.Logical": "Looginen",
   "Toolbar.Logical.Tip": "Looginen koko: tiedostojen ilmoitettu koko, kuten Resurssienhallinta sen näyttää (”Koko”).",
+  "Toolbar.FreeSpace": "Vapaa tila",
+  "Toolbar.FreeSpace.Tip": "Näytä kunkin aseman vapaa tila ruutuna puussa ja kartalla (F6).",
   "Toolbar.ThemeLight": "Vaihda vaaleaan tilaan",
   "Toolbar.ThemeDark": "Vaihda tummaan tilaan",
   "Toolbar.Language.Tip": "Vaihda kieli",
@@ -39,6 +41,7 @@
   "Col.Modified": "Muokattu",
   "Col.Extension": "Tarkenne",
   "Tree.AccessDenied": "(käyttö estetty)",
+  "Tree.FreeSpace": "<Vapaa tila>",
   "Tree.SizesDiffer.Tip": "Looginen koko on paljon suurempi kuin todellisuudessa käytetty tila (harva, pakattu tai pilvitiedosto)",
   "Ext.None": "(ei tarkennetta)",
   "Ext.List.Tip": "Korosta tarkenne kartassa napsauttamalla sitä (Esc peruuttaa)",
@@ -92,6 +95,7 @@
   "Status.Summary": "{0} tiedostoa  ·  {1} kansiota  ·  {2} levyllä ({3} loogisesti)  ·  {4}",
   "Status.Memory": "Muisti: {0}",
   "Status.PathCopied": "Polku kopioitu: {0}",
+  "Status.FreeSpace": "{0}   —   vapaa tila: {1}",
   "Status.Deleted": "Poistettu: {0}",
   "Status.Recycled": "Siirretty roskakoriin: {0}",
   "Status.CleanupDone": "Puhdistus valmis: {0} vapautettu",
@@ -241,7 +245,7 @@
   "Help.settings.Body": "- Työkalupalkin maapallopainike vaihtaa kielen yhdellä napsautuksella. Koko käyttöliittymä, tämä ohje mukaan lukien, vaihtuu heti. Oletuksena käytetään Windowsin kieltä.\n- Aurinko- / kuupainike vaihtaa tumman ja vaalean tilan välillä. Oletuksena noudatetaan Windowsin teemaa.\n\nNämä valinnat tallennetaan tiedostoon %LOCALAPPDATA%\\MyDiskScanner\\settings.json.",
 
   "Help.shortcuts.Title": "Pikanäppäimet",
-  "Help.shortcuts.Body": "Ctrl+O | Uusi skannaus\nF5 | Päivitä valittu kansio\n→ / ← | Laajenna / tiivistä (tai siirry ylempään kansioon)\nEnter | Laajenna tai avaa\nDel / Vaihto+Del | Roskakori / pysyvä poisto (vahvistuksella)\nCtrl+C / Ctrl+E | Kopioi polku / Resurssienhallinta\nCtrl+L | Puhdista-ikkuna\nF1 | Ohje\nAskelpalautin | Kartta: siirry yksi taso ylös\nKaksoisnapsautus kartassa | Zoomaa kansioon\nEsc | Pysäytä skannaus / peruuta korostus / poistu zoomauksesta",
+  "Help.shortcuts.Body": "Ctrl+O | Uusi skannaus\nF5 | Päivitä valittu kansio\nF6 | Näytä / piilota vapaa tila\n→ / ← | Laajenna / tiivistä (tai siirry ylempään kansioon)\nEnter | Laajenna tai avaa\nDel / Vaihto+Del | Roskakori / pysyvä poisto (vahvistuksella)\nCtrl+C / Ctrl+E | Kopioi polku / Resurssienhallinta\nCtrl+L | Puhdista-ikkuna\nF1 | Ohje\nAskelpalautin | Kartta: siirry yksi taso ylös\nKaksoisnapsautus kartassa | Zoomaa kansioon\nEsc | Pysäytä skannaus / peruuta korostus / poistu zoomauksesta",
 
   "Help.performance.Title": "Miksi se pysyy nopeana",
   "Help.performance.Body": "- Litistetty, virtualisoitu puu: suuret lisäykset ja poistot lähettävät yhden ilmoituksen eivätkä yhtä ilmoitusta jokaista riviä kohti.\n- Kevyt esteettömyyskerros: vain näkyvät rivit paljastetaan, mikä pitää vierityksen sujuvana satojentuhansien kohteiden luetteloissa.\n- Näytön kokoon rajattu kartta: pikseliä pienempiä suorakulmioita ei piirretä koskaan yksityiskohtaisesti.\n- Tiivis muistimalli: miljoonia merkintöjä mahtuu muistiin (käytetty muisti näkyy oikeassa alakulmassa).\n- Yleinen virheenkäsittelijä: odottamaton virhe näyttää ilmoituksen sovelluksen sulkemisen sijaan.",

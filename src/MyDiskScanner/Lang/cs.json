@@ -25,6 +25,8 @@
   "Toolbar.Physical.Tip": "Velikost na disku: skutečně využité místo (přidělené clustery). Fragmentované, komprimované nebo cloudové soubory se počítají podle místa, které skutečně zabírají.",
   "Toolbar.Logical": "Logická",
   "Toolbar.Logical.Tip": "Logická velikost: deklarovaná velikost souborů, jak ji zobrazuje Průzkumník souborů („Velikost“).",
+  "Toolbar.FreeSpace": "Volné místo",
+  "Toolbar.FreeSpace.Tip": "Zobrazit volné místo každé jednotky jako dlaždici ve stromu a na mapě (F6).",
   "Toolbar.ThemeLight": "Přepnout na světlý režim",
   "Toolbar.ThemeDark": "Přepnout na tmavý režim",
   "Toolbar.Language.Tip": "Změnit jazyk",
@@ -39,6 +41,7 @@
   "Col.Modified": "Změněno",
   "Col.Extension": "Přípona",
   "Tree.AccessDenied": "(přístup odepřen)",
+  "Tree.FreeSpace": "<Volné místo>",
   "Tree.SizesDiffer.Tip": "Logická velikost je mnohem větší než skutečně využité místo (řídký, komprimovaný nebo cloudový soubor)",
   "Ext.None": "(bez přípony)",
   "Ext.List.Tip": "Kliknutím na příponu ji zvýrazníte na mapě (Esc zruší)",
@@ -92,6 +95,7 @@
   "Status.Summary": "Soubory: {0}  ·  složky: {1}  ·  {2} na disku ({3} logicky)  ·  {4}",
   "Status.Memory": "Paměť: {0}",
   "Status.PathCopied": "Cesta zkopírována: {0}",
+  "Status.FreeSpace": "{0}   —   volné místo: {1}",
   "Status.Deleted": "Odstraněno: {0}",
   "Status.Recycled": "Přesunuto do Koše: {0}",
   "Status.CleanupDone": "Čištění dokončeno: uvolněno {0}",
@@ -241,7 +245,7 @@
   "Help.settings.Body": "- Tlačítko zeměkoule na panelu nástrojů změní jazyk jedním kliknutím. Celé rozhraní, včetně této nápovědy, se okamžitě přepne. Ve výchozím stavu se používá jazyk systému Windows.\n- Tlačítko slunce / měsíce přepíná mezi tmavým a světlým režimem. Ve výchozím stavu se řídí motivem systému Windows.\n\nTyto volby se ukládají do souboru %LOCALAPPDATA%\\MyDiskScanner\\settings.json.",
 
   "Help.shortcuts.Title": "Klávesové zkratky",
-  "Help.shortcuts.Body": "Ctrl+O | Nové skenování\nF5 | Aktualizovat vybranou složku\n→ / ← | Rozbalit / sbalit (nebo přejít do nadřazené složky)\nEnter | Rozbalit nebo otevřít\nDel / Shift+Del | Koš / trvalé odstranění (s potvrzením)\nCtrl+C / Ctrl+E | Kopírovat cestu / Průzkumník souborů\nCtrl+L | Okno Vyčistit\nF1 | Nápověda\nBackspace | Mapa: o úroveň výš\nDvojité kliknutí na mapě | Přiblížit složku\nEsc | Zastavit skenování / zrušit zvýraznění / opustit přiblížení",
+  "Help.shortcuts.Body": "Ctrl+O | Nové skenování\nF5 | Aktualizovat vybranou složku\nF6 | Zobrazit / skrýt volné místo\n→ / ← | Rozbalit / sbalit (nebo přejít do nadřazené složky)\nEnter | Rozbalit nebo otevřít\nDel / Shift+Del | Koš / trvalé odstranění (s potvrzením)\nCtrl+C / Ctrl+E | Kopírovat cestu / Průzkumník souborů\nCtrl+L | Okno Vyčistit\nF1 | Nápověda\nBackspace | Mapa: o úroveň výš\nDvojité kliknutí na mapě | Přiblížit složku\nEsc | Zastavit skenování / zrušit zvýraznění / opustit přiblížení",
 
   "Help.performance.Title": "Proč zůstává rychlá",
   "Help.performance.Body": "- Zploštělý, virtualizovaný strom: velké vkládání a odstraňování odesílá jediné oznámení místo jednoho na řádek.\n- Lehká vrstva usnadnění přístupu: zpřístupňují se jen viditelné řádky, což udržuje plynulé posouvání v seznamech se stovkami tisíc položek.\n- Mapa omezená rozlišením obrazovky: obdélníky menší než pixel se nikdy nevykreslují podrobně.\n- Kompaktní paměťový model: do paměti se vejdou miliony záznamů (využitá paměť se zobrazuje vpravo dole).\n- Globální obsluha chyb: neočekávaná chyba zobrazí zprávu místo zavření aplikace.",

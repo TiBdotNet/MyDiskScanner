@@ -283,6 +283,7 @@ public static class CleanupAnalyzer
             if (f.Node.Children is not { Length: > 0 } kids) continue;
             foreach (var k in kids)
             {
+                if (k.IsFreeSpace) continue;
                 if (!k.IsDirectory)
                 {
                     CheckFile(k, f.Zone, ctx);

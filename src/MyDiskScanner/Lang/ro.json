@@ -25,6 +25,8 @@
   "Toolbar.Physical.Tip": "Dimensiune pe disc: spațiul efectiv utilizat (clustere alocate). Fișierele fragmentate, comprimate sau din cloud sunt contorizate la cât ocupă în realitate.",
   "Toolbar.Logical": "Logic",
   "Toolbar.Logical.Tip": "Dimensiune logică: dimensiunea declarată a fișierelor, așa cum o afișează File Explorer („Dimensiune”).",
+  "Toolbar.FreeSpace": "Spațiu liber",
+  "Toolbar.FreeSpace.Tip": "Afișează spațiul liber al fiecărei unități ca o casetă în arbore și pe hartă (F6).",
   "Toolbar.ThemeLight": "Comutare la modul luminos",
   "Toolbar.ThemeDark": "Comutare la modul întunecat",
   "Toolbar.Language.Tip": "Schimbați limba",
@@ -39,6 +41,7 @@
   "Col.Modified": "Modificat",
   "Col.Extension": "Extensie",
   "Tree.AccessDenied": "(acces refuzat)",
+  "Tree.FreeSpace": "<Spațiu liber>",
   "Tree.SizesDiffer.Tip": "Dimensiune logică mult mai mare decât spațiul efectiv utilizat (fișier rar, comprimat sau din cloud)",
   "Ext.None": "(fără extensie)",
   "Ext.List.Tip": "Faceți clic pe o extensie pentru a o evidenția în hartă (Esc pentru anulare)",
@@ -92,6 +95,7 @@
   "Status.Summary": "{0} fișiere  ·  {1} dosare  ·  {2} pe disc ({3} logic)  ·  {4}",
   "Status.Memory": "Memorie: {0}",
   "Status.PathCopied": "Cale copiată: {0}",
+  "Status.FreeSpace": "{0}   —   spațiu liber: {1}",
   "Status.Deleted": "Șters: {0}",
   "Status.Recycled": "Trimis în Coșul de reciclare: {0}",
   "Status.CleanupDone": "Curățare încheiată: {0} eliberați",
@@ -241,7 +245,7 @@
   "Help.settings.Body": "- Butonul cu glob din bara de instrumente schimbă limba dintr-un clic. Întreaga interfață, inclusiv acest ajutor, se schimbă imediat. Implicit se folosește limba Windows.\n- Butonul soare / lună comută între modul întunecat și cel luminos. Implicit se urmează tema Windows.\n\nAceste alegeri sunt salvate în %LOCALAPPDATA%\\MyDiskScanner\\settings.json.",
 
   "Help.shortcuts.Title": "Comenzi rapide de la tastatură",
-  "Help.shortcuts.Body": "Ctrl+O | Scanare nouă\nF5 | Reîmprospătează dosarul selectat\n→ / ← | Extinde / restrânge (sau mergi la părinte)\nEnter | Extinde sau deschide\nDel / Shift+Del | Coș de reciclare / ștergere definitivă (cu confirmare)\nCtrl+C / Ctrl+E | Copiază calea / File Explorer\nCtrl+L | Fereastra Curățare\nF1 | Ajutor\nBackspace | Hartă: urcă un nivel\nDublu clic pe hartă | Mărește dosarul\nEsc | Oprește scanarea / anulează evidențierea / ieși din zoom",
+  "Help.shortcuts.Body": "Ctrl+O | Scanare nouă\nF5 | Reîmprospătează dosarul selectat\nF6 | Afișează / ascunde spațiul liber\n→ / ← | Extinde / restrânge (sau mergi la părinte)\nEnter | Extinde sau deschide\nDel / Shift+Del | Coș de reciclare / ștergere definitivă (cu confirmare)\nCtrl+C / Ctrl+E | Copiază calea / File Explorer\nCtrl+L | Fereastra Curățare\nF1 | Ajutor\nBackspace | Hartă: urcă un nivel\nDublu clic pe hartă | Mărește dosarul\nEsc | Oprește scanarea / anulează evidențierea / ieși din zoom",
 
   "Help.performance.Title": "De ce rămâne rapid",
   "Help.performance.Body": "- Arbore aplatizat și virtualizat: inserările și ștergerile mari trimit o singură notificare, nu una pe rând.\n- Strat de accesibilitate ușor: sunt expuse doar rândurile vizibile, ceea ce menține derularea fluidă pe liste de sute de mii de elemente.\n- Hartă limitată la ecran: dreptunghiurile mai mici de un pixel nu sunt niciodată desenate în detaliu.\n- Model de memorie compact: milioane de intrări încap în memorie (memoria utilizată este afișată jos în dreapta).\n- Gestionar global de erori: o eroare neașteptată afișează un mesaj în loc să închidă aplicația.",

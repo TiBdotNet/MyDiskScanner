@@ -12,6 +12,8 @@ public enum NodeFlags : byte
     AccessDenied = 4,
     /// <summary>Racine virtuelle regroupant plusieurs lecteurs (aucun chemin réel).</summary>
     Virtual = 8,
+    /// <summary>Case « espace libre » d'un lecteur (aucun fichier réel).</summary>
+    FreeSpace = 16,
 }
 
 /// <summary>
@@ -46,6 +48,9 @@ public sealed class FsNode
     public bool IsDirectory => (Flags & NodeFlags.Directory) != 0;
     public bool HasChildren => Children is { Length: > 0 };
     public bool IsVirtual => (Flags & NodeFlags.Virtual) != 0;
+    public bool IsFreeSpace => (Flags & NodeFlags.FreeSpace) != 0;
+    /// <summary>Élément sans chemin réel : racine virtuelle ou case d'espace libre.</summary>
+    public bool IsSynthetic => (Flags & (NodeFlags.Virtual | NodeFlags.FreeSpace)) != 0;
     /// <summary>Racine réelle d'une analyse (lecteur ou dossier choisi), sous une éventuelle racine virtuelle.</summary>
     public bool IsScanRoot => !IsVirtual && (Parent == null || Parent.IsVirtual);
 

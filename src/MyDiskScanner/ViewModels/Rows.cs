@@ -47,6 +47,7 @@ public sealed class TreeRow : INotifyPropertyChanged
         {
             if (Node.IsVirtual) return "";                              // ordinateur
             if (Node.IsScanRoot && Node.Name.Length <= 3) return "";    // lecteur
+            if (Node.IsFreeSpace) return "";                          // espace libre (case vide)
             if ((Node.Flags & NodeFlags.ReparsePoint) != 0) return "";  // lien
             return Node.IsDirectory ? "" : "";
         }

@@ -25,6 +25,8 @@
   "Toolbar.Physical.Tip": "Méret a lemezen: a ténylegesen felhasznált hely (lefoglalt fürtök). A töredezett, tömörített vagy felhőben tárolt fájlok a valóban elfoglalt helyük szerint számítanak.",
   "Toolbar.Logical": "Logikai",
   "Toolbar.Logical.Tip": "Logikai méret: a fájlok megadott mérete, ahogyan a Fájlkezelő mutatja („Méret”).",
+  "Toolbar.FreeSpace": "Szabad hely",
+  "Toolbar.FreeSpace.Tip": "Az egyes meghajtók szabad helyének megjelenítése csempeként a fában és a térképen (F6).",
   "Toolbar.ThemeLight": "Váltás világos módra",
   "Toolbar.ThemeDark": "Váltás sötét módra",
   "Toolbar.Language.Tip": "Nyelv módosítása",
@@ -39,6 +41,7 @@
   "Col.Modified": "Módosítva",
   "Col.Extension": "Kiterjesztés",
   "Tree.AccessDenied": "(hozzáférés megtagadva)",
+  "Tree.FreeSpace": "<Szabad hely>",
   "Tree.SizesDiffer.Tip": "A logikai méret jóval nagyobb a ténylegesen felhasznált helynél (ritka, tömörített vagy felhőbeli fájl)",
   "Ext.None": "(nincs kiterjesztés)",
   "Ext.List.Tip": "Kattintson egy kiterjesztésre a térképen való kiemeléséhez (Esc: mégse)",
@@ -92,6 +95,7 @@
   "Status.Summary": "{0} fájl  ·  {1} mappa  ·  {2} a lemezen ({3} logikai)  ·  {4}",
   "Status.Memory": "Memória: {0}",
   "Status.PathCopied": "Útvonal másolva: {0}",
+  "Status.FreeSpace": "{0}   —   szabad hely: {1}",
   "Status.Deleted": "Törölve: {0}",
   "Status.Recycled": "Áthelyezve a Lomtárba: {0}",
   "Status.CleanupDone": "A tisztítás befejeződött: {0} felszabadítva",
@@ -241,7 +245,7 @@
   "Help.settings.Body": "- Az eszköztár földgömb gombja egy kattintással módosítja a nyelvet. A teljes felület, ezt a súgót is beleértve, azonnal átvált. Alapértelmezés szerint a Windows nyelvét használja.\n- A nap / hold gomb vált a sötét és a világos mód között. Alapértelmezés szerint a Windows témáját követi.\n\nEzek a beállítások a következő fájlba kerülnek: %LOCALAPPDATA%\\MyDiskScanner\\settings.json.",
 
   "Help.shortcuts.Title": "Billentyűparancsok",
-  "Help.shortcuts.Body": "Ctrl+O | Új vizsgálat\nF5 | A kijelölt mappa frissítése\n→ / ← | Kibontás / összecsukás (vagy ugrás a szülőmappára)\nEnter | Kibontás vagy megnyitás\nDel / Shift+Del | Lomtár / végleges törlés (megerősítéssel)\nCtrl+C / Ctrl+E | Útvonal másolása / Fájlkezelő\nCtrl+L | Tisztítás ablak\nF1 | Súgó\nBackspace | Térkép: egy szinttel feljebb\nDupla kattintás a térképen | Ráközelítés a mappára\nEsc | Vizsgálat leállítása / kiemelés megszüntetése / kilépés a nagyításból",
+  "Help.shortcuts.Body": "Ctrl+O | Új vizsgálat\nF5 | A kijelölt mappa frissítése\nF6 | Szabad hely megjelenítése / elrejtése\n→ / ← | Kibontás / összecsukás (vagy ugrás a szülőmappára)\nEnter | Kibontás vagy megnyitás\nDel / Shift+Del | Lomtár / végleges törlés (megerősítéssel)\nCtrl+C / Ctrl+E | Útvonal másolása / Fájlkezelő\nCtrl+L | Tisztítás ablak\nF1 | Súgó\nBackspace | Térkép: egy szinttel feljebb\nDupla kattintás a térképen | Ráközelítés a mappára\nEsc | Vizsgálat leállítása / kiemelés megszüntetése / kilépés a nagyításból",
 
   "Help.performance.Title": "Miért marad gyors",
   "Help.performance.Body": "- Lapított, virtualizált fa: a nagy beszúrások és törlések egyetlen értesítést küldenek soronkénti értesítés helyett.\n- Könnyű kisegítő réteg: csak a látható sorok érhetők el, ami gördülékeny görgetést biztosít több százezer elemes listákon.\n- Képernyőhöz igazított térkép: a pixelnél kisebb téglalapokat soha nem rajzolja meg részletesen.\n- Kompakt memóriamodell: több millió bejegyzés fér el a memóriában (a felhasznált memória jobbra lent látható).\n- Globális hibakezelő: váratlan hiba esetén üzenetet jelenít meg az alkalmazás bezárása helyett.",

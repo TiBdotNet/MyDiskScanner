@@ -25,6 +25,8 @@
   "Toolbar.Physical.Tip": "Grootte op schijf: de daadwerkelijk gebruikte ruimte (toegewezen clusters). Gefragmenteerde, gecomprimeerde of cloudbestanden tellen mee voor wat ze echt innemen.",
   "Toolbar.Logical": "Logisch",
   "Toolbar.Logical.Tip": "Logische grootte: de opgegeven grootte van de bestanden, zoals weergegeven in Verkenner (“Grootte”).",
+  "Toolbar.FreeSpace": "Vrije ruimte",
+  "Toolbar.FreeSpace.Tip": "De vrije ruimte van elk station als vak tonen in de boom en de kaart (F6).",
   "Toolbar.ThemeLight": "Overschakelen naar lichte modus",
   "Toolbar.ThemeDark": "Overschakelen naar donkere modus",
   "Toolbar.Language.Tip": "De taal wijzigen",
@@ -39,6 +41,7 @@
   "Col.Modified": "Gewijzigd",
   "Col.Extension": "Extensie",
   "Tree.AccessDenied": "(toegang geweigerd)",
+  "Tree.FreeSpace": "<Vrije ruimte>",
   "Tree.SizesDiffer.Tip": "Logische grootte veel groter dan de daadwerkelijk gebruikte ruimte (sparse-, gecomprimeerd of cloudbestand)",
   "Ext.None": "(geen extensie)",
   "Ext.List.Tip": "Klik op een extensie om deze te markeren in de kaart (Esc om te annuleren)",
@@ -92,6 +95,7 @@
   "Status.Summary": "{0} bestanden  ·  {1} mappen  ·  {2} op schijf ({3} logisch)  ·  {4}",
   "Status.Memory": "Geheugen: {0}",
   "Status.PathCopied": "Pad gekopieerd: {0}",
+  "Status.FreeSpace": "{0}   —   vrije ruimte: {1}",
   "Status.Deleted": "Verwijderd: {0}",
   "Status.Recycled": "Naar de Prullenbak verplaatst: {0}",
   "Status.CleanupDone": "Opruimen voltooid: {0} vrijgemaakt",
@@ -241,7 +245,7 @@
   "Help.settings.Body": "- De wereldbolknop in de werkbalk wijzigt de taal met één klik. De hele interface, inclusief deze help, wisselt direct. Standaard wordt de taal van Windows gebruikt.\n- De zon-/maanknop schakelt tussen donkere en lichte modus. Standaard wordt het Windows-thema gevolgd.\n\nDeze keuzes worden opgeslagen in %LOCALAPPDATA%\\MyDiskScanner\\settings.json.",
 
   "Help.shortcuts.Title": "Sneltoetsen",
-  "Help.shortcuts.Body": "Ctrl+O | Nieuwe scan\nF5 | De geselecteerde map vernieuwen\n→ / ← | Uitvouwen / samenvouwen (of naar de bovenliggende map)\nEnter | Uitvouwen of openen\nDel / Shift+Del | Prullenbak / permanente verwijdering (met bevestiging)\nCtrl+C / Ctrl+E | Het pad kopiëren / Verkenner\nCtrl+L | Venster Opruimen\nF1 | Help\nBackspace | Kaart: één niveau omhoog\nDubbelklik op de kaart | Inzoomen op de map\nEsc | De scan stoppen / de markering annuleren / het zoomen verlaten",
+  "Help.shortcuts.Body": "Ctrl+O | Nieuwe scan\nF5 | De geselecteerde map vernieuwen\nF6 | Vrije ruimte tonen / verbergen\n→ / ← | Uitvouwen / samenvouwen (of naar de bovenliggende map)\nEnter | Uitvouwen of openen\nDel / Shift+Del | Prullenbak / permanente verwijdering (met bevestiging)\nCtrl+C / Ctrl+E | Het pad kopiëren / Verkenner\nCtrl+L | Venster Opruimen\nF1 | Help\nBackspace | Kaart: één niveau omhoog\nDubbelklik op de kaart | Inzoomen op de map\nEsc | De scan stoppen / de markering annuleren / het zoomen verlaten",
 
   "Help.performance.Title": "Waarom het snel blijft",
   "Help.performance.Body": "- Afgevlakte, gevirtualiseerde boomstructuur: grote invoegingen en verwijderingen sturen één melding in plaats van één per rij.\n- Lichte toegankelijkheidslaag: alleen de zichtbare rijen worden beschikbaar gesteld, waardoor scrollen soepel blijft bij lijsten met honderdduizenden items.\n- Door het scherm begrensde kaart: rechthoeken kleiner dan een pixel worden nooit in detail getekend.\n- Compact geheugenmodel: miljoenen items passen in het geheugen (het gebruikte geheugen wordt rechtsonder getoond).\n- Algemene foutafhandeling: een onverwachte fout toont een bericht in plaats van de app te sluiten.",

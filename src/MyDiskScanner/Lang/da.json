@@ -25,6 +25,8 @@
   "Toolbar.Physical.Tip": "Størrelse på disk: den plads, der faktisk bruges (tildelte klynger). Fragmenterede, komprimerede eller skybaserede filer tælles med det, de reelt optager.",
   "Toolbar.Logical": "Logisk",
   "Toolbar.Logical.Tip": "Logisk størrelse: filernes angivne størrelse, som den vises i Stifinder (“Størrelse”).",
+  "Toolbar.FreeSpace": "Ledig plads",
+  "Toolbar.FreeSpace.Tip": "Vis hvert drevs ledige plads som en boks i træet og kortet (F6).",
   "Toolbar.ThemeLight": "Skift til lys tilstand",
   "Toolbar.ThemeDark": "Skift til mørk tilstand",
   "Toolbar.Language.Tip": "Skift sprog",
@@ -39,6 +41,7 @@
   "Col.Modified": "Ændret",
   "Col.Extension": "Filtype",
   "Tree.AccessDenied": "(adgang nægtet)",
+  "Tree.FreeSpace": "<Ledig plads>",
   "Tree.SizesDiffer.Tip": "Logisk størrelse langt større end den plads, der faktisk bruges (sparse-, komprimeret eller skybaseret fil)",
   "Ext.None": "(ingen filtype)",
   "Ext.List.Tip": "Klik på en filtype for at fremhæve den i kortet (Esc for at annullere)",
@@ -92,6 +95,7 @@
   "Status.Summary": "{0} filer  ·  {1} mapper  ·  {2} på disk ({3} logisk)  ·  {4}",
   "Status.Memory": "Hukommelse: {0}",
   "Status.PathCopied": "Sti kopieret: {0}",
+  "Status.FreeSpace": "{0}   —   ledig plads: {1}",
   "Status.Deleted": "Slettet: {0}",
   "Status.Recycled": "Flyttet til papirkurven: {0}",
   "Status.CleanupDone": "Oprydningen er afsluttet: {0} frigjort",
@@ -241,7 +245,7 @@
   "Help.settings.Body": "- Globusknappen på værktøjslinjen skifter sprog med ét klik. Hele brugerfladen, inklusive denne hjælp, skifter med det samme. Som standard bruges Windows-sproget.\n- Sol-/måneknappen skifter mellem mørk og lys tilstand. Som standard følges Windows-temaet.\n\nDisse valg gemmes i %LOCALAPPDATA%\\MyDiskScanner\\settings.json.",
 
   "Help.shortcuts.Title": "Tastaturgenveje",
-  "Help.shortcuts.Body": "Ctrl+O | Ny scanning\nF5 | Opdater den valgte mappe\n→ / ← | Udvid / skjul (eller gå til den overordnede mappe)\nEnter | Udvid eller åbn\nDel / Shift+Del | Papirkurv / permanent sletning (med bekræftelse)\nCtrl+C / Ctrl+E | Kopiér stien / Stifinder\nCtrl+L | Vinduet Ryd op\nF1 | Hjælp\nBackspace | Kort: gå et niveau op\nDobbeltklik på kortet | Zoom ind på mappen\nEsc | Stop scanningen / annuller fremhævningen / forlad zoom",
+  "Help.shortcuts.Body": "Ctrl+O | Ny scanning\nF5 | Opdater den valgte mappe\nF6 | Vis / skjul ledig plads\n→ / ← | Udvid / skjul (eller gå til den overordnede mappe)\nEnter | Udvid eller åbn\nDel / Shift+Del | Papirkurv / permanent sletning (med bekræftelse)\nCtrl+C / Ctrl+E | Kopiér stien / Stifinder\nCtrl+L | Vinduet Ryd op\nF1 | Hjælp\nBackspace | Kort: gå et niveau op\nDobbeltklik på kortet | Zoom ind på mappen\nEsc | Stop scanningen / annuller fremhævningen / forlad zoom",
 
   "Help.performance.Title": "Hvorfor det forbliver hurtigt",
   "Help.performance.Body": "- Fladt, virtualiseret træ: store indsættelser og sletninger sender én enkelt meddelelse i stedet for én pr. række.\n- Let tilgængelighedslag: kun de synlige rækker eksponeres, hvilket holder rulning jævn i lister med hundredtusindvis af elementer.\n- Skærmbegrænset kort: rektangler mindre end én pixel tegnes aldrig i detaljer.\n- Kompakt hukommelsesmodel: millioner af poster er der plads til i hukommelsen (det brugte hukommelsesforbrug vises nederst til højre).\n- Global fejlhåndtering: en uventet fejl viser en meddelelse i stedet for at lukke appen.",

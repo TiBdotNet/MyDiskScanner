@@ -73,6 +73,10 @@
         <Button x:Name="ThemeButton" DockPanel.Dock="Right" Style="{StaticResource ToolButton}" Click="Theme_Click" >
           <TextBlock x:Name="ThemeIcon" Style="{StaticResource IconText}" FontSize="16"/>
         </Button>
+        <ToggleButton x:Name="FreeSpaceButton" DockPanel.Dock="Right" Style="{StaticResource SwitchToggle}" Margin="0,0,10,0"
+                      VerticalAlignment="Center" Click="FreeSpace_Click" ToolTip="{l:Tr Toolbar.FreeSpace.Tip}">
+          <TextBlock Text="{l:Tr Toolbar.FreeSpace}"/>
+        </ToggleButton>
         <!-- Mesure utilisée pour la carte, les pourcentages et le tri -->
         <Border DockPanel.Dock="Right" Margin="0,0,10,0" Padding="3" CornerRadius="8" VerticalAlignment="Center"
                 Background="{DynamicResource AppBackgroundBrush}" BorderBrush="{DynamicResource DividerBrush}" BorderThickness="1">

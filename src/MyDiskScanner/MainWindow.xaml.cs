@@ -241,7 +241,7 @@ public partial class MainWindow : Window, ICleanupHost
     async Task RescanAsync(FsNode? dir)
     {
         if (_scanning || dir == null || _root == null) return;
-        if (!dir.IsDirectory) dir = dir.Parent;
+        if (!dir.IsDirectory) dir = dir.Parent; // fichier ou case d'espace libre : son dossier
         if (dir == null) return;
         if (dir == _root)
         {
@@ -497,7 +497,7 @@ public partial class MainWindow : Window, ICleanupHost
         if (e.OriginalSource is DependencyObject d && ItemsControl.ContainerFromElement(TreeList, d) is ListViewItem { DataContext: TreeRow row })
         {
             if (row.Node.HasChildren) Toggle(row);
-            else if (!row.Node.IsDirectory) OpenNode(row.Node);
+            else if (!row.Node.IsDirectory) OpenNode(row.Node); // sans effet sur l'espace libre
         }
     }
 
@@ -560,6 +560,8 @@ public partial class MainWindow : Window, ICleanupHost
     void AfterTreeChanged(FsNode? select, bool renderMap)
     {
         if (_mapRoot == null || !FsTree.IsAttached(_mapRoot, _root)) _mapRoot = _root;
+        if (_root != null) FreeSpace.Refresh(_root, App.Settings.ShowFreeSpace, Loc.T("Tree.FreeSpace"));
+        if (select != null && select.IsFreeSpace) select = select.Parent;
         RebuildRows();
         if (renderMap)
         {
@@ -610,6 +612,7 @@ public partial class MainWindow : Window, ICleanupHost
         Treemap.Colorizer = n =>
         {
             int c = n.IsDirectory ? Palette.Directory
+                : n.IsFreeSpace ? Palette.FreeSpace
                 : n.Ext != null && colors.TryGetValue(n.Ext, out var v) ? v : Palette.Other;
             if (hl != null && (n.IsDirectory || n.Ext != hl)) c = Palette.Dim(c, bg);
             return c;
@@ -662,7 +665,7 @@ public partial class MainWindow : Window, ICleanupHost
         }
 
         Func<FsNode?, bool> any = n => n != null;
-        Func<FsNode?, bool> real = n => n != null && !n.IsVirtual;
+        Func<FsNode?, bool> real = n => n != null && !n.IsSynthetic;
         Func<FsNode?, bool> notRoot = n => CanDelete(n) && !_scanning;
 
         Add(Loc.T("Menu.Open"), "", Loc.T("Key.Enter"), () => OpenNode(_selected), real);
@@ -683,18 +686,18 @@ public partial class MainWindow : Window, ICleanupHost
         return menu;
     }
 
-    static bool CanDelete(FsNode? n) => n is { Parent: not null, IsVirtual: false, IsScanRoot: false };
+    static bool CanDelete(FsNode? n) => n is { Parent: not null, IsSynthetic: false, IsScanRoot: false };
 
     void OpenNode(FsNode? n)
     {
-        if (n == null || n.IsVirtual) return;
+        if (n == null || n.IsSynthetic) return;
         try { Process.Start(new ProcessStartInfo(n.FullPath) { UseShellExecute = true }); }
         catch (Exception ex) { ShowError(ex.Message); }
     }
 
     void Reveal(FsNode? n)
     {
-        if (n == null || n.IsVirtual) return;
+        if (n == null || n.IsSynthetic) return;
         try
         {
             var path = n.FullPath;
@@ -706,7 +709,7 @@ public partial class MainWindow : Window, ICleanupHost
 
     void CopyPath(FsNode? n)
     {
-        if (n == null || n.IsVirtual) return;
+        if (n == null || n.IsSynthetic) return;
         try
         {
             Clipboard.SetText(n.FullPath);
@@ -717,7 +720,7 @@ public partial class MainWindow : Window, ICleanupHost
 
     void PowerShellHere(FsNode? n)
     {
-        if (n == null || n.IsVirtual) return;
+        if (n == null || n.IsSynthetic) return;
         var dir = n.IsDirectory ? n.FullPath : n.Parent?.FullPath;
         if (dir == null) return;
         foreach (var exe in new[] { "pwsh.exe", "powershell.exe" })
@@ -880,7 +883,7 @@ public partial class MainWindow : Window, ICleanupHost
                                      && (i.Action != CleanupAction.DeleteItem || CanDelete(i.Node))).ToList();
         if (valid.Count == 0) return null;
 
-        long before = root.Allocated;
+        long before = root.Allocated - FreeSpace.Total(root);
         var scanner = new Scanner();
         var cts = BeginScanUi(Loc.T(permanent ? "Cleanup.Running" : "Cleanup.Recycling"), 0, scanner);
         CleanupRunner.Result? result = null;
@@ -918,9 +921,10 @@ public partial class MainWindow : Window, ICleanupHost
             EndScanUi();
         }
 
+        // Espace analysé uniquement : la case d'espace libre grossit d'autant après AfterTreeChanged.
+        long freed = Math.Max(0, before - (root.Allocated - FreeSpace.Total(root)));
         AfterTreeChanged(_selected, renderMap: true);
         if (result == null) return null;
-        long freed = Math.Max(0, before - root.Allocated);
         StatusText.Text = Loc.F(permanent ? "Status.CleanupDone" : "Status.CleanupDoneRecycle", Fmt.Size(freed));
         return result with { Freed = freed };
     }
@@ -959,6 +963,10 @@ public partial class MainWindow : Window, ICleanupHost
                 _ = RescanAsync(_selected ?? _root);
                 e.Handled = true;
                 break;
+            case Key.F6:
+                ToggleFreeSpace();
+                e.Handled = true;
+                break;
             case Key.Delete:
                 _ = DeleteAsync(_selected, shift);
                 e.Handled = true;
@@ -993,7 +1001,7 @@ public partial class MainWindow : Window, ICleanupHost
         RefreshButton.IsEnabled = ready;
         ZoomOutButton.IsEnabled = ready && _mapRoot?.Parent != null;
         ZoomResetButton.IsEnabled = ready && _mapRoot != _root;
-        ExplorerButton.IsEnabled = ready && _selected is { IsVirtual: false };
+        ExplorerButton.IsEnabled = ready && _selected is { IsSynthetic: false };
         DeleteButton.IsEnabled = ready && CanDelete(_selected);
         CleanupButton.IsEnabled = ready;
     }
@@ -1028,8 +1036,26 @@ public partial class MainWindow : Window, ICleanupHost
         }
     }
 
+    // ───────────────────────────── Espace libre ─────────────────────────────
+
+    void FreeSpace_Click(object sender, RoutedEventArgs e)
+    {
+        ToggleFreeSpace();
+        FreeSpaceButton.IsChecked = App.Settings.ShowFreeSpace; // refusé pendant une analyse : on remet l'état réel
+    }
+
+    void ToggleFreeSpace()
+    {
+        if (_scanning) return;
+        App.Settings.ShowFreeSpace = !App.Settings.ShowFreeSpace;
+        App.Settings.Save();
+        UpdateMeasureButtons();
+        if (_root != null) AfterTreeChanged(_selected, renderMap: true);
+    }
+
     void UpdateMeasureButtons()
     {
+        FreeSpaceButton.IsChecked = App.Settings.ShowFreeSpace;
         foreach (var (button, active) in new[] { (PhysicalButton, FsNode.UsePhysical), (LogicalButton, !FsNode.UsePhysical) })
         {
             if (active)
@@ -1076,6 +1102,7 @@ public partial class MainWindow : Window, ICleanupHost
     static string Describe(FsNode? n)
     {
         if (n == null) return "";
+        if (n.IsFreeSpace) return Loc.F("Status.FreeSpace", n.Parent?.FullPath ?? "", Fmt.Size(n.Allocated));
         var s = Loc.F("Status.Describe", n.FullPath, Fmt.Size(n.Allocated), Fmt.Size(n.Size));
         if (n.IsDirectory) s += Loc.F("Status.DescribeDir", Fmt.Count(n.Files), Fmt.Count(n.Folders));
         return s;
@@ -1083,8 +1110,9 @@ public partial class MainWindow : Window, ICleanupHost
 
     void UpdateSummary()
     {
+        long free = FreeSpace.Total(_root);
         SummaryText.Text = _root == null ? ""
-            : Loc.F("Status.Summary", Fmt.Count(_root.Files), Fmt.Count(_root.Folders), Fmt.Size(_root.Allocated), Fmt.Size(_root.Size),
+            : Loc.F("Status.Summary", Fmt.Count(_root.Files), Fmt.Count(_root.Folders), Fmt.Size(_root.Allocated - free), Fmt.Size(_root.Size - free),
                 Loc.F("Scan.Done", Fmt.Duration(_lastElapsed)) + (_lastInterrupted ? " " + Loc.T("Scan.Interrupted") : ""));
     }
 

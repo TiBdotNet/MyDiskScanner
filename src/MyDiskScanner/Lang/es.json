@@ -25,6 +25,8 @@
   "Toolbar.Physical.Tip": "Tamaño en disco: el espacio realmente usado (clústeres asignados). Los archivos fragmentados, comprimidos o en la nube cuentan por lo que ocupan realmente.",
   "Toolbar.Logical": "Lógico",
   "Toolbar.Logical.Tip": "Tamaño lógico: el tamaño declarado de los archivos, tal como lo muestra el Explorador de archivos («Tamaño»).",
+  "Toolbar.FreeSpace": "Espacio libre",
+  "Toolbar.FreeSpace.Tip": "Mostrar el espacio libre de cada unidad como un bloque en el árbol y en el mapa (F6).",
   "Toolbar.ThemeLight": "Cambiar al modo claro",
   "Toolbar.ThemeDark": "Cambiar al modo oscuro",
   "Toolbar.Language.Tip": "Cambiar el idioma",
@@ -39,6 +41,7 @@
   "Col.Modified": "Modificado",
   "Col.Extension": "Extensión",
   "Tree.AccessDenied": "(acceso denegado)",
+  "Tree.FreeSpace": "<Espacio libre>",
   "Tree.SizesDiffer.Tip": "Tamaño lógico mucho mayor que el espacio realmente usado (archivo disperso, comprimido o en la nube)",
   "Ext.None": "(sin extensión)",
   "Ext.List.Tip": "Haga clic en una extensión para resaltarla en el mapa (Esc para cancelar)",
@@ -92,6 +95,7 @@
   "Status.Summary": "{0} archivos  ·  {1} carpetas  ·  {2} en disco ({3} lógico)  ·  {4}",
   "Status.Memory": "Memoria: {0}",
   "Status.PathCopied": "Ruta copiada: {0}",
+  "Status.FreeSpace": "{0}   —   espacio libre: {1}",
   "Status.Deleted": "Eliminado: {0}",
   "Status.Recycled": "Enviado a la Papelera de reciclaje: {0}",
   "Status.CleanupDone": "Limpieza finalizada: {0} liberados",
@@ -241,7 +245,7 @@
   "Help.settings.Body": "- El botón del globo en la barra de herramientas cambia el idioma con un clic. Toda la interfaz, incluida esta ayuda, cambia al instante. Por defecto se usa el idioma de Windows.\n- El botón sol / luna alterna entre el modo oscuro y el claro. Por defecto se sigue el tema de Windows.\n\nEstas opciones se guardan en %LOCALAPPDATA%\\MyDiskScanner\\settings.json.",
 
   "Help.shortcuts.Title": "Métodos abreviados de teclado",
-  "Help.shortcuts.Body": "Ctrl+O | Nuevo análisis\nF5 | Actualizar la carpeta seleccionada\n→ / ← | Expandir / contraer (o ir a la carpeta padre)\nIntro | Expandir o abrir\nSupr / Mayús+Supr | Papelera de reciclaje / eliminación permanente (con confirmación)\nCtrl+C / Ctrl+E | Copiar la ruta / Explorador de archivos\nCtrl+L | Ventana Limpiar\nF1 | Ayuda\nRetroceso | Mapa: subir un nivel\nDoble clic en el mapa | Ampliar la carpeta\nEsc | Detener el análisis / cancelar el resaltado / salir del zoom",
+  "Help.shortcuts.Body": "Ctrl+O | Nuevo análisis\nF5 | Actualizar la carpeta seleccionada\nF6 | Mostrar / ocultar el espacio libre\n→ / ← | Expandir / contraer (o ir a la carpeta padre)\nIntro | Expandir o abrir\nSupr / Mayús+Supr | Papelera de reciclaje / eliminación permanente (con confirmación)\nCtrl+C / Ctrl+E | Copiar la ruta / Explorador de archivos\nCtrl+L | Ventana Limpiar\nF1 | Ayuda\nRetroceso | Mapa: subir un nivel\nDoble clic en el mapa | Ampliar la carpeta\nEsc | Detener el análisis / cancelar el resaltado / salir del zoom",
 
   "Help.performance.Title": "Por qué sigue siendo rápido",
   "Help.performance.Body": "- Árbol aplanado y virtualizado: las inserciones y eliminaciones grandes envían una sola notificación en lugar de una por fila.\n- Capa de accesibilidad ligera: solo se exponen las filas visibles, lo que mantiene el desplazamiento fluido en listas de cientos de miles de elementos.\n- Mapa limitado a la pantalla: los rectángulos menores que un píxel nunca se dibujan en detalle.\n- Modelo de memoria compacto: caben millones de entradas en memoria (la memoria usada se muestra abajo a la derecha).\n- Controlador global de errores: un error inesperado muestra un mensaje en lugar de cerrar la aplicación.",

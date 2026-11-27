@@ -25,6 +25,8 @@
   "Toolbar.Physical.Tip": "占用空间: 实际使用的空间 (已分配的簇)。碎片化、压缩或云端文件按其实际占用的空间计算。",
   "Toolbar.Logical": "逻辑大小",
   "Toolbar.Logical.Tip": "逻辑大小: 文件声明的大小，与文件资源管理器中显示的“大小”一致。",
+  "Toolbar.FreeSpace": "可用空间",
+  "Toolbar.FreeSpace.Tip": "在树和地图中将每个驱动器的可用空间显示为一个方块 (F6)。",
   "Toolbar.ThemeLight": "切换到浅色模式",
   "Toolbar.ThemeDark": "切换到深色模式",
   "Toolbar.Language.Tip": "更改语言",
@@ -39,6 +41,7 @@
   "Col.Modified": "修改日期",
   "Col.Extension": "扩展名",
   "Tree.AccessDenied": "(拒绝访问)",
+  "Tree.FreeSpace": "<可用空间>",
   "Tree.SizesDiffer.Tip": "逻辑大小远大于实际占用的空间 (稀疏、压缩或云端文件)",
   "Ext.None": "(无扩展名)",
   "Ext.List.Tip": "单击扩展名可在地图中高亮显示 (按 Esc 取消)",
@@ -92,6 +95,7 @@
   "Status.Summary": "{0} 个文件  ·  {1} 个文件夹  ·  占用 {2} (逻辑 {3})  ·  {4}",
   "Status.Memory": "内存: {0}",
   "Status.PathCopied": "已复制路径: {0}",
+  "Status.FreeSpace": "{0}   —   可用空间：{1}",
   "Status.Deleted": "已删除: {0}",
   "Status.Recycled": "已移到回收站: {0}",
   "Status.CleanupDone": "清理完成: 已释放 {0}",
@@ -241,7 +245,7 @@
   "Help.settings.Body": "- 工具栏中的地球按钮可一键更改语言。整个界面 (包括本帮助) 会立即切换。默认使用 Windows 的语言。\n- 太阳 / 月亮按钮可在深色和浅色模式之间切换。默认跟随 Windows 主题。\n\n这些选择保存在 %LOCALAPPDATA%\\MyDiskScanner\\settings.json 中。",
 
   "Help.shortcuts.Title": "键盘快捷键",
-  "Help.shortcuts.Body": "Ctrl+O | 新建扫描\nF5 | 刷新所选文件夹\n→ / ← | 展开 / 折叠 (或转到父级)\nEnter | 展开或打开\nDel / Shift+Del | 移到回收站 / 永久删除 (需确认)\nCtrl+C / Ctrl+E | 复制路径 / 文件资源管理器\nCtrl+L | 清理窗口\nF1 | 帮助\nBackspace | 地图: 返回上一级\n双击地图 | 放大文件夹\nEsc | 停止扫描 / 取消高亮 / 退出放大",
+  "Help.shortcuts.Body": "Ctrl+O | 新建扫描\nF5 | 刷新所选文件夹\nF6 | 显示 / 隐藏可用空间\n→ / ← | 展开 / 折叠 (或转到父级)\nEnter | 展开或打开\nDel / Shift+Del | 移到回收站 / 永久删除 (需确认)\nCtrl+C / Ctrl+E | 复制路径 / 文件资源管理器\nCtrl+L | 清理窗口\nF1 | 帮助\nBackspace | 地图: 返回上一级\n双击地图 | 放大文件夹\nEsc | 停止扫描 / 取消高亮 / 退出放大",
 
   "Help.performance.Title": "为何能保持快速",
   "Help.performance.Body": "- 扁平化的虚拟化树: 大量插入和删除只发送一次通知，而不是每行一次。\n- 轻量级辅助功能层: 仅公开可见的行，使包含数十万项的列表也能流畅滚动。\n- 受屏幕限制的地图: 小于一个像素的矩形不会被详细绘制。\n- 紧凑的内存模型: 数百万个条目可装入内存 (所用内存显示在右下角)。\n- 全局错误处理程序: 发生意外错误时会显示消息，而不是关闭应用。",

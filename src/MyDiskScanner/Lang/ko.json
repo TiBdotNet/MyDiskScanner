@@ -25,6 +25,8 @@
   "Toolbar.Physical.Tip": "디스크 크기: 실제로 사용되는 공간(할당된 클러스터). 조각화, 압축 또는 클라우드 파일은 실제로 차지하는 크기로 계산됩니다.",
   "Toolbar.Logical": "논리 크기",
   "Toolbar.Logical.Tip": "논리 크기: 파일에 선언된 크기로, 파일 탐색기의 “크기”와 같습니다.",
+  "Toolbar.FreeSpace": "여유 공간",
+  "Toolbar.FreeSpace.Tip": "각 드라이브의 여유 공간을 트리와 맵에 타일로 표시합니다 (F6).",
   "Toolbar.ThemeLight": "밝은 모드로 전환",
   "Toolbar.ThemeDark": "어두운 모드로 전환",
   "Toolbar.Language.Tip": "언어 변경",
@@ -39,6 +41,7 @@
   "Col.Modified": "수정한 날짜",
   "Col.Extension": "확장명",
   "Tree.AccessDenied": "(액세스 거부됨)",
+  "Tree.FreeSpace": "<여유 공간>",
   "Tree.SizesDiffer.Tip": "논리 크기가 실제 사용 공간보다 훨씬 큼 (스파스, 압축 또는 클라우드 파일)",
   "Ext.None": "(확장명 없음)",
   "Ext.List.Tip": "확장명을 클릭하면 맵에서 강조 표시됩니다 (Esc로 취소)",
@@ -92,6 +95,7 @@
   "Status.Summary": "파일 {0}개  ·  폴더 {1}개  ·  디스크 {2} (논리 {3})  ·  {4}",
   "Status.Memory": "메모리: {0}",
   "Status.PathCopied": "경로를 복사했습니다: {0}",
+  "Status.FreeSpace": "{0}   —   여유 공간: {1}",
   "Status.Deleted": "삭제됨: {0}",
   "Status.Recycled": "휴지통으로 이동함: {0}",
   "Status.CleanupDone": "정리 완료: {0} 확보",
@@ -241,7 +245,7 @@
   "Help.settings.Body": "- 도구 모음의 지구본 단추로 한 번의 클릭으로 언어를 변경합니다. 이 도움말을 포함한 전체 인터페이스가 즉시 전환됩니다. 기본적으로 Windows 언어가 사용됩니다.\n- 해 / 달 단추로 어두운 모드와 밝은 모드를 전환합니다. 기본적으로 Windows 테마를 따릅니다.\n\n이러한 선택은 %LOCALAPPDATA%\\MyDiskScanner\\settings.json에 저장됩니다.",
 
   "Help.shortcuts.Title": "키보드 바로 가기",
-  "Help.shortcuts.Body": "Ctrl+O | 새 검사\nF5 | 선택한 폴더 새로 고침\n→ / ← | 펼치기 / 접기 (또는 상위로 이동)\nEnter | 펼치기 또는 열기\nDel / Shift+Del | 휴지통 / 영구 삭제 (확인 포함)\nCtrl+C / Ctrl+E | 경로 복사 / 파일 탐색기\nCtrl+L | 정리 창\nF1 | 도움말\nBackspace | 맵: 한 단계 위로\n맵에서 두 번 클릭 | 폴더 확대\nEsc | 검사 중지 / 강조 표시 취소 / 확대 종료",
+  "Help.shortcuts.Body": "Ctrl+O | 새 검사\nF5 | 선택한 폴더 새로 고침\nF6 | 여유 공간 표시 / 숨기기\n→ / ← | 펼치기 / 접기 (또는 상위로 이동)\nEnter | 펼치기 또는 열기\nDel / Shift+Del | 휴지통 / 영구 삭제 (확인 포함)\nCtrl+C / Ctrl+E | 경로 복사 / 파일 탐색기\nCtrl+L | 정리 창\nF1 | 도움말\nBackspace | 맵: 한 단계 위로\n맵에서 두 번 클릭 | 폴더 확대\nEsc | 검사 중지 / 강조 표시 취소 / 확대 종료",
 
   "Help.performance.Title": "빠르게 유지되는 이유",
   "Help.performance.Body": "- 평면화된 가상화 트리: 대량 삽입과 삭제도 행마다가 아니라 한 번만 알립니다.\n- 가벼운 접근성 계층: 보이는 행만 노출하므로 수십만 개 항목의 목록에서도 스크롤이 부드럽습니다.\n- 화면 크기에 맞춘 맵: 1픽셀보다 작은 사각형은 자세히 그리지 않습니다.\n- 간결한 메모리 모델: 수백만 개의 항목이 메모리에 들어갑니다 (사용 중인 메모리는 오른쪽 아래에 표시됩니다).\n- 전역 오류 처리기: 예기치 않은 오류가 발생해도 앱을 닫지 않고 메시지를 표시합니다.",

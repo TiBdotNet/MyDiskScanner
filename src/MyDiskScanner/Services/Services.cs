@@ -16,6 +16,8 @@ public sealed class AppSettings
     public string SizeMode { get; set; } = "physical";
     /// <summary>Code de langue (« fr », « en »…). Vide : langue de Windows.</summary>
     public string Language { get; set; } = "";
+    /// <summary>Affiche une case « espace libre » pour chaque lecteur analysé.</summary>
+    public bool ShowFreeSpace { get; set; }
 
     static string FilePath => Path.Combine(
         Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "MyDiskScanner", "settings.json");

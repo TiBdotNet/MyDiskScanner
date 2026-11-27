@@ -25,6 +25,8 @@
   "Toolbar.Physical.Tip": "Größe auf Datenträger: der tatsächlich belegte Speicherplatz (zugeordnete Cluster). Fragmentierte, komprimierte oder Cloud-Dateien zählen mit dem, was sie wirklich belegen.",
   "Toolbar.Logical": "Logisch",
   "Toolbar.Logical.Tip": "Logische Größe: die angegebene Größe der Dateien, wie im Datei-Explorer angezeigt („Größe“).",
+  "Toolbar.FreeSpace": "Freier Speicher",
+  "Toolbar.FreeSpace.Tip": "Den freien Speicher jedes Laufwerks als Kachel in der Baumansicht und der Karte anzeigen (F6).",
   "Toolbar.ThemeLight": "Zum hellen Modus wechseln",
   "Toolbar.ThemeDark": "Zum dunklen Modus wechseln",
   "Toolbar.Language.Tip": "Sprache ändern",
@@ -39,6 +41,7 @@
   "Col.Modified": "Geändert",
   "Col.Extension": "Erweiterung",
   "Tree.AccessDenied": "(Zugriff verweigert)",
+  "Tree.FreeSpace": "<Freier Speicher>",
   "Tree.SizesDiffer.Tip": "Logische Größe deutlich größer als der tatsächlich belegte Speicherplatz (Sparse-, komprimierte oder Cloud-Datei)",
   "Ext.None": "(keine Erweiterung)",
   "Ext.List.Tip": "Auf eine Erweiterung klicken, um sie in der Karte hervorzuheben (Esc zum Abbrechen)",
@@ -92,6 +95,7 @@
   "Status.Summary": "{0} Dateien  ·  {1} Ordner  ·  {2} auf Datenträger ({3} logisch)  ·  {4}",
   "Status.Memory": "Arbeitsspeicher: {0}",
   "Status.PathCopied": "Pfad kopiert: {0}",
+  "Status.FreeSpace": "{0}   —   freier Speicher: {1}",
   "Status.Deleted": "Gelöscht: {0}",
   "Status.Recycled": "In den Papierkorb verschoben: {0}",
   "Status.CleanupDone": "Bereinigung abgeschlossen: {0} freigegeben",
@@ -241,7 +245,7 @@
   "Help.settings.Body": "- Die Globus-Schaltfläche in der Symbolleiste ändert die Sprache mit einem Klick. Die gesamte Oberfläche, einschließlich dieser Hilfe, wechselt sofort. Standardmäßig wird die Sprache von Windows verwendet.\n- Die Sonnen-/Mond-Schaltfläche wechselt zwischen dunklem und hellem Modus. Standardmäßig folgt die App dem Windows-Design.\n\nDiese Einstellungen werden in %LOCALAPPDATA%\\MyDiskScanner\\settings.json gespeichert.",
 
   "Help.shortcuts.Title": "Tastenkombinationen",
-  "Help.shortcuts.Body": "Strg+O | Neuer Scan\nF5 | Ausgewählten Ordner aktualisieren\n→ / ← | Erweitern / reduzieren (oder zum übergeordneten Ordner)\nEingabe | Erweitern oder öffnen\nEntf / Umschalt+Entf | Papierkorb / endgültiges Löschen (mit Bestätigung)\nStrg+C / Strg+E | Pfad kopieren / Datei-Explorer\nStrg+L | Fenster „Bereinigen“\nF1 | Hilfe\nRücktaste | Karte: eine Ebene nach oben\nDoppelklick auf die Karte | In den Ordner zoomen\nEsc | Scan stoppen / Hervorhebung aufheben / Zoom verlassen",
+  "Help.shortcuts.Body": "Strg+O | Neuer Scan\nF5 | Ausgewählten Ordner aktualisieren\nF6 | Freien Speicher ein-/ausblenden\n→ / ← | Erweitern / reduzieren (oder zum übergeordneten Ordner)\nEingabe | Erweitern oder öffnen\nEntf / Umschalt+Entf | Papierkorb / endgültiges Löschen (mit Bestätigung)\nStrg+C / Strg+E | Pfad kopieren / Datei-Explorer\nStrg+L | Fenster „Bereinigen“\nF1 | Hilfe\nRücktaste | Karte: eine Ebene nach oben\nDoppelklick auf die Karte | In den Ordner zoomen\nEsc | Scan stoppen / Hervorhebung aufheben / Zoom verlassen",
 
   "Help.performance.Title": "Warum es schnell bleibt",
   "Help.performance.Body": "- Abgeflachte, virtualisierte Struktur: Große Einfüge- und Löschvorgänge senden eine einzige Benachrichtigung statt einer pro Zeile.\n- Schlanke Barrierefreiheitsebene: Nur die sichtbaren Zeilen werden bereitgestellt, was das Scrollen auch bei Listen mit Hunderttausenden Elementen flüssig hält.\n- Bildschirmbegrenzte Karte: Rechtecke, die kleiner als ein Pixel sind, werden nie im Detail gezeichnet.\n- Kompaktes Speichermodell: Millionen von Einträgen passen in den Arbeitsspeicher (der belegte Speicher wird unten rechts angezeigt).\n- Globale Fehlerbehandlung: Ein unerwarteter Fehler zeigt eine Meldung an, statt die App zu schließen.",

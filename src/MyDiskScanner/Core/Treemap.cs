@@ -211,6 +211,7 @@ public static class Palette
 
     public const int Directory = 0x6B7280;
     public const int Other = 0x9CA3AF;
+    public const int FreeSpace = 0xCBD5E1;
 
     /// <summary>Atténue une couleur en la fondant dans le fond (mise en évidence d'une extension).</summary>
     public static int Dim(int c, int background)

@@ -305,8 +305,10 @@ public sealed class TreemapView : Grid
         var root = Root;
         string share = root is { Weight: > 0 } ? "  ·  " + Fmt.Percent((double)n.Weight / root.Weight) : "";
         string sizes = Loc.F("Map.Tip.Sizes", Fmt.Size(n.Allocated), Fmt.Size(n.Size));
-        _tipSize.Text = n.IsDirectory
-            ? $"{sizes}{share}\n{Loc.F("Map.Tip.Files", Fmt.Count(n.Files))}"
+        _tipSize.Text = n.IsFreeSpace
+            ? Fmt.Size(n.Allocated) + share
+            : n.IsDirectory
+            ?$"{sizes}{share}\n{Loc.F("Map.Tip.Files", Fmt.Count(n.Files))}"
             : $"{sizes}{share}\n{Loc.F("Map.Tip.Modified", Fmt.Date(n.LastWriteUtc))}";
         _tipPath.Text = n.Parent?.FullPath ?? "";
         _tipPath.Visibility = _tipPath.Text.Length > 0 ? Visibility.Visible : Visibility.Collapsed;

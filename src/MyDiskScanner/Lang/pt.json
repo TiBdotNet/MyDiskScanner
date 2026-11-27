@@ -25,6 +25,8 @@
   "Toolbar.Physical.Tip": "Tamanho em disco: o espaço realmente usado (clusters alocados). Arquivos fragmentados, compactados ou na nuvem contam pelo que realmente ocupam.",
   "Toolbar.Logical": "Lógico",
   "Toolbar.Logical.Tip": "Tamanho lógico: o tamanho declarado dos arquivos, como mostrado pelo Explorador de Arquivos (“Tamanho”).",
+  "Toolbar.FreeSpace": "Espaço livre",
+  "Toolbar.FreeSpace.Tip": "Mostrar o espaço livre de cada unidade como um bloco na árvore e no mapa (F6).",
   "Toolbar.ThemeLight": "Mudar para o modo claro",
   "Toolbar.ThemeDark": "Mudar para o modo escuro",
   "Toolbar.Language.Tip": "Alterar o idioma",
@@ -39,6 +41,7 @@
   "Col.Modified": "Modificado",
   "Col.Extension": "Extensão",
   "Tree.AccessDenied": "(acesso negado)",
+  "Tree.FreeSpace": "<Espaço livre>",
   "Tree.SizesDiffer.Tip": "Tamanho lógico muito maior que o espaço realmente usado (arquivo esparso, compactado ou na nuvem)",
   "Ext.None": "(sem extensão)",
   "Ext.List.Tip": "Clique em uma extensão para destacá-la no mapa (Esc para cancelar)",
@@ -92,6 +95,7 @@
   "Status.Summary": "{0} arquivos  ·  {1} pastas  ·  {2} no disco ({3} lógico)  ·  {4}",
   "Status.Memory": "Memória: {0}",
   "Status.PathCopied": "Caminho copiado: {0}",
+  "Status.FreeSpace": "{0}   —   espaço livre: {1}",
   "Status.Deleted": "Excluído: {0}",
   "Status.Recycled": "Enviado para a Lixeira: {0}",
   "Status.CleanupDone": "Limpeza concluída: {0} liberados",
@@ -241,7 +245,7 @@
   "Help.settings.Body": "- O botão de globo na barra de ferramentas altera o idioma com um clique. Toda a interface, incluindo esta ajuda, muda imediatamente. Por padrão, é usado o idioma do Windows.\n- O botão de sol / lua alterna entre o modo escuro e o claro. Por padrão, o tema do Windows é seguido.\n\nEssas escolhas são salvas em %LOCALAPPDATA%\\MyDiskScanner\\settings.json.",
 
   "Help.shortcuts.Title": "Atalhos de teclado",
-  "Help.shortcuts.Body": "Ctrl+O | Nova análise\nF5 | Atualizar a pasta selecionada\n→ / ← | Expandir / recolher (ou ir para a pasta pai)\nEnter | Expandir ou abrir\nDel / Shift+Del | Lixeira / exclusão permanente (com confirmação)\nCtrl+C / Ctrl+E | Copiar o caminho / Explorador de Arquivos\nCtrl+L | Janela Limpar\nF1 | Ajuda\nBackspace | Mapa: subir um nível\nClique duplo no mapa | Ampliar a pasta\nEsc | Parar a análise / cancelar o destaque / sair do zoom",
+  "Help.shortcuts.Body": "Ctrl+O | Nova análise\nF5 | Atualizar a pasta selecionada\nF6 | Mostrar / ocultar o espaço livre\n→ / ← | Expandir / recolher (ou ir para a pasta pai)\nEnter | Expandir ou abrir\nDel / Shift+Del | Lixeira / exclusão permanente (com confirmação)\nCtrl+C / Ctrl+E | Copiar o caminho / Explorador de Arquivos\nCtrl+L | Janela Limpar\nF1 | Ajuda\nBackspace | Mapa: subir um nível\nClique duplo no mapa | Ampliar a pasta\nEsc | Parar a análise / cancelar o destaque / sair do zoom",
 
   "Help.performance.Title": "Por que continua rápido",
   "Help.performance.Body": "- Árvore achatada e virtualizada: grandes inserções e exclusões enviam uma única notificação em vez de uma por linha.\n- Camada de acessibilidade leve: somente as linhas visíveis são expostas, o que mantém a rolagem fluida em listas com centenas de milhares de itens.\n- Mapa limitado à tela: retângulos menores que um pixel nunca são desenhados em detalhe.\n- Modelo de memória compacto: milhões de entradas cabem na memória (a memória usada é exibida no canto inferior direito).\n- Tratador global de erros: um erro inesperado exibe uma mensagem em vez de fechar o aplicativo.",

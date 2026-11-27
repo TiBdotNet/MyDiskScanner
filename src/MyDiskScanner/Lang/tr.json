@@ -25,6 +25,8 @@
   "Toolbar.Physical.Tip": "Diskteki boyut: gerçekte kullanılan alan (ayrılmış kümeler). Parçalanmış, sıkıştırılmış veya bulut dosyaları gerçekte kapladıkları alan kadar sayılır.",
   "Toolbar.Logical": "Mantıksal",
   "Toolbar.Logical.Tip": "Mantıksal boyut: dosyaların Dosya Gezgini'nde gösterilen bildirilen boyutu (“Boyut”).",
+  "Toolbar.FreeSpace": "Boş alan",
+  "Toolbar.FreeSpace.Tip": "Her sürücünün boş alanını ağaçta ve haritada bir kutu olarak göster (F6).",
   "Toolbar.ThemeLight": "Açık moda geç",
   "Toolbar.ThemeDark": "Koyu moda geç",
   "Toolbar.Language.Tip": "Dili değiştir",
@@ -39,6 +41,7 @@
   "Col.Modified": "Değiştirilme",
   "Col.Extension": "Uzantı",
   "Tree.AccessDenied": "(erişim engellendi)",
+  "Tree.FreeSpace": "<Boş alan>",
   "Tree.SizesDiffer.Tip": "Mantıksal boyut, gerçekte kullanılan alandan çok daha büyük (seyrek, sıkıştırılmış veya bulut dosyası)",
   "Ext.None": "(uzantısız)",
   "Ext.List.Tip": "Haritada vurgulamak için bir uzantıya tıklayın (iptal için Esc)",
@@ -92,6 +95,7 @@
   "Status.Summary": "{0} dosya  ·  {1} klasör  ·  diskte {2} (mantıksal {3})  ·  {4}",
   "Status.Memory": "Bellek: {0}",
   "Status.PathCopied": "Yol kopyalandı: {0}",
+  "Status.FreeSpace": "{0}   —   boş alan: {1}",
   "Status.Deleted": "Silindi: {0}",
   "Status.Recycled": "Geri Dönüşüm Kutusu'na gönderildi: {0}",
   "Status.CleanupDone": "Temizleme tamamlandı: {0} boşaltıldı",
@@ -241,7 +245,7 @@
   "Help.settings.Body": "- Araç çubuğundaki küre düğmesi dili tek tıkla değiştirir. Bu yardım dahil tüm arayüz anında değişir. Varsayılan olarak Windows'un dili kullanılır.\n- Güneş / ay düğmesi koyu ve açık mod arasında geçiş yapar. Varsayılan olarak Windows teması izlenir.\n\nBu seçimler %LOCALAPPDATA%\\MyDiskScanner\\settings.json dosyasına kaydedilir.",
 
   "Help.shortcuts.Title": "Klavye kısayolları",
-  "Help.shortcuts.Body": "Ctrl+O | Yeni tarama\nF5 | Seçili klasörü yenile\n→ / ← | Genişlet / daralt (veya üst klasöre git)\nEnter | Genişlet veya aç\nDel / Shift+Del | Geri Dönüşüm Kutusu / kalıcı silme (onayla)\nCtrl+C / Ctrl+E | Yolu kopyala / Dosya Gezgini\nCtrl+L | Temizle penceresi\nF1 | Yardım\nBackspace | Harita: bir üst düzeye çık\nHaritada çift tıklama | Klasöre yakınlaştır\nEsc | Taramayı durdur / vurgulamayı iptal et / yakınlaştırmadan çık",
+  "Help.shortcuts.Body": "Ctrl+O | Yeni tarama\nF5 | Seçili klasörü yenile\nF6 | Boş alanı göster / gizle\n→ / ← | Genişlet / daralt (veya üst klasöre git)\nEnter | Genişlet veya aç\nDel / Shift+Del | Geri Dönüşüm Kutusu / kalıcı silme (onayla)\nCtrl+C / Ctrl+E | Yolu kopyala / Dosya Gezgini\nCtrl+L | Temizle penceresi\nF1 | Yardım\nBackspace | Harita: bir üst düzeye çık\nHaritada çift tıklama | Klasöre yakınlaştır\nEsc | Taramayı durdur / vurgulamayı iptal et / yakınlaştırmadan çık",
 
   "Help.performance.Title": "Neden hızlı kalır",
   "Help.performance.Body": "- Düzleştirilmiş, sanallaştırılmış ağaç: büyük ekleme ve silmeler, satır başına bir bildirim yerine tek bir bildirim gönderir.\n- Hafif erişilebilirlik katmanı: yalnızca görünen satırlar sunulur; bu da yüz binlerce öğelik listelerde kaydırmayı akıcı tutar.\n- Ekranla sınırlı harita: bir pikselden küçük dikdörtgenler asla ayrıntılı çizilmez.\n- Kompakt bellek modeli: milyonlarca girdi belleğe sığar (kullanılan bellek sağ altta gösterilir).\n- Genel hata işleyicisi: beklenmeyen bir hata, uygulamayı kapatmak yerine bir ileti gösterir.",

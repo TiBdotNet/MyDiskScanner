@@ -45,6 +45,7 @@ Get-FileHash .\MyDiskScanner-1.0.0-win-x64.zip -Algorithm SHA256
 ## Features
 
 - **Drive picker**: cards showing used/free space. Select one drive, several or all of them ("All drives", Ctrl+A), or any folder. Double-click a card to scan that drive alone. Multiple drives are scanned in parallel, one thread per disk, and grouped under a common root.
+- **Free space**: the "Free space" toolbar button (F6) adds a `<Free space>` tile to each scanned drive, in the tree and the treemap, so you can see how much room is left next to what is used. The choice is remembered.
 - **Treemap hover**: the item under the mouse is highlighted and its parent folder gets a dashed outline. After a short pause (0.55 s), a tooltip shows the name, size, share of the total, date and path.
 - **Treemap zoom**: double-click a folder. A "Go up / Whole map" bar then appears at the top left of the map (shortcuts: Backspace and Esc).
 - **Scan progress** in %, with an estimate of the time remaining.

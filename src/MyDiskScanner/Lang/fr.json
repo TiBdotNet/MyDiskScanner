@@ -25,6 +25,8 @@
   "Toolbar.Physical.Tip": "Taille sur disque : l'espace réellement occupé (clusters alloués). Les fichiers fragmentés, compressés ou dans le cloud comptent pour ce qu'ils occupent vraiment.",
   "Toolbar.Logical": "Logique",
   "Toolbar.Logical.Tip": "Taille logique : la taille déclarée des fichiers, telle que l'affiche l'Explorateur (« Taille »).",
+  "Toolbar.FreeSpace": "Espace libre",
+  "Toolbar.FreeSpace.Tip": "Afficher l'espace libre de chaque lecteur sous forme de case dans l'arborescence et la carte (F6).",
   "Toolbar.ThemeLight": "Passer en mode clair",
   "Toolbar.ThemeDark": "Passer en mode sombre",
   "Toolbar.Language.Tip": "Changer de langue",
@@ -39,6 +41,7 @@
   "Col.Modified": "Modifié",
   "Col.Extension": "Extension",
   "Tree.AccessDenied": "(accès refusé)",
+  "Tree.FreeSpace": "<Espace libre>",
   "Tree.SizesDiffer.Tip": "Taille logique bien supérieure à l'espace réellement occupé (fichier fragmenté, compressé ou dans le cloud)",
   "Ext.None": "(sans extension)",
   "Ext.List.Tip": "Cliquez sur une extension pour la mettre en évidence dans la carte (Échap pour annuler)",
@@ -92,6 +95,7 @@
   "Status.Summary": "{0} fichiers  ·  {1} dossiers  ·  {2} sur disque ({3} logique)  ·  {4}",
   "Status.Memory": "Mémoire : {0}",
   "Status.PathCopied": "Chemin copié : {0}",
+  "Status.FreeSpace": "{0}   —   espace libre : {1}",
   "Status.Deleted": "Supprimé : {0}",
   "Status.Recycled": "Envoyé à la corbeille : {0}",
   "Status.CleanupDone": "Nettoyage terminé : {0} libérés",
@@ -241,7 +245,7 @@
   "Help.settings.Body": "- Le bouton globe de la barre d'outils change la langue en un clic. Toute l'interface, y compris cette aide, bascule immédiatement. Par défaut, la langue de Windows est utilisée.\n- Le bouton soleil / lune bascule entre mode sombre et mode clair. Par défaut, le thème de Windows est suivi.\n\nCes choix sont enregistrés dans %LOCALAPPDATA%\\MyDiskScanner\\settings.json.",
 
   "Help.shortcuts.Title": "Raccourcis clavier",
-  "Help.shortcuts.Body": "Ctrl+O | Nouvelle analyse\nF5 | Actualiser le dossier sélectionné\n→ / ← | Déplier / replier (ou aller au parent)\nEntrée | Déplier ou ouvrir\nSuppr / Maj+Suppr | Corbeille / suppression définitive (avec confirmation)\nCtrl+C / Ctrl+E | Copier le chemin / Explorateur\nCtrl+L | Fenêtre Nettoyage\nF1 | Aide\nRetour arrière | Carte : remonter d'un niveau\nDouble-clic sur la carte | Zoomer sur le dossier\nÉchap | Arrêter l'analyse / annuler la mise en évidence / quitter le zoom",
+  "Help.shortcuts.Body": "Ctrl+O | Nouvelle analyse\nF5 | Actualiser le dossier sélectionné\nF6 | Afficher / masquer l'espace libre\n→ / ← | Déplier / replier (ou aller au parent)\nEntrée | Déplier ou ouvrir\nSuppr / Maj+Suppr | Corbeille / suppression définitive (avec confirmation)\nCtrl+C / Ctrl+E | Copier le chemin / Explorateur\nCtrl+L | Fenêtre Nettoyage\nF1 | Aide\nRetour arrière | Carte : remonter d'un niveau\nDouble-clic sur la carte | Zoomer sur le dossier\nÉchap | Arrêter l'analyse / annuler la mise en évidence / quitter le zoom",
 
   "Help.performance.Title": "Pourquoi elle reste rapide",
   "Help.performance.Body": "- Arborescence aplatie et virtualisée : les grosses insertions et suppressions envoient une seule notification au lieu d'une par ligne.\n- Couche d'accessibilité allégée : seules les lignes visibles sont exposées, ce qui garde un défilement fluide sur des listes de centaines de milliers d'éléments.\n- Carte bornée par l'écran : les rectangles de moins d'un pixel ne sont jamais dessinés en détail.\n- Modèle mémoire compact : des millions d'entrées tiennent en mémoire (la mémoire utilisée est affichée en bas à droite).\n- Gestionnaire d'erreurs global : une erreur inattendue affiche un message au lieu de fermer l'application.",

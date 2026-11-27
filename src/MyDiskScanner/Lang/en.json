@@ -25,6 +25,8 @@
   "Toolbar.Physical.Tip": "Size on disk: the space actually used (allocated clusters). Fragmented, compressed or cloud files count for what they really occupy.",
   "Toolbar.Logical": "Logical",
   "Toolbar.Logical.Tip": "Logical size: the declared size of the files, as shown by File Explorer (“Size”).",
+  "Toolbar.FreeSpace": "Free space",
+  "Toolbar.FreeSpace.Tip": "Show each drive's free space as a tile in the tree and the map (F6).",
   "Toolbar.ThemeLight": "Switch to light mode",
   "Toolbar.ThemeDark": "Switch to dark mode",
   "Toolbar.Language.Tip": "Change the language",
@@ -39,6 +41,7 @@
   "Col.Modified": "Modified",
   "Col.Extension": "Extension",
   "Tree.AccessDenied": "(access denied)",
+  "Tree.FreeSpace": "<Free space>",
   "Tree.SizesDiffer.Tip": "Logical size much larger than the space actually used (sparse, compressed or cloud file)",
   "Ext.None": "(no extension)",
   "Ext.List.Tip": "Click an extension to highlight it in the map (Esc to cancel)",
@@ -92,6 +95,7 @@
   "Status.Summary": "{0} files  ·  {1} folders  ·  {2} on disk ({3} logical)  ·  {4}",
   "Status.Memory": "Memory: {0}",
   "Status.PathCopied": "Path copied: {0}",
+  "Status.FreeSpace": "{0}   —   free space: {1}",
   "Status.Deleted": "Deleted: {0}",
   "Status.Recycled": "Sent to the Recycle Bin: {0}",
   "Status.CleanupDone": "Cleanup finished: {0} freed",
@@ -241,7 +245,7 @@
   "Help.settings.Body": "- The globe button in the toolbar changes the language in one click. The whole interface, including this help, switches immediately. By default, the language of Windows is used.\n- The sun / moon button switches between dark and light mode. By default, the Windows theme is followed.\n\nThese choices are saved in %LOCALAPPDATA%\\MyDiskScanner\\settings.json.",
 
   "Help.shortcuts.Title": "Keyboard shortcuts",
-  "Help.shortcuts.Body": "Ctrl+O | New scan\nF5 | Refresh the selected folder\n→ / ← | Expand / collapse (or go to the parent)\nEnter | Expand or open\nDel / Shift+Del | Recycle Bin / permanent deletion (with confirmation)\nCtrl+C / Ctrl+E | Copy the path / File Explorer\nCtrl+L | Clean up window\nF1 | Help\nBackspace | Map: go up one level\nDouble-click on the map | Zoom into the folder\nEsc | Stop the scan / cancel the highlight / leave the zoom",
+  "Help.shortcuts.Body": "Ctrl+O | New scan\nF5 | Refresh the selected folder\nF6 | Show / hide free space\n→ / ← | Expand / collapse (or go to the parent)\nEnter | Expand or open\nDel / Shift+Del | Recycle Bin / permanent deletion (with confirmation)\nCtrl+C / Ctrl+E | Copy the path / File Explorer\nCtrl+L | Clean up window\nF1 | Help\nBackspace | Map: go up one level\nDouble-click on the map | Zoom into the folder\nEsc | Stop the scan / cancel the highlight / leave the zoom",
 
   "Help.performance.Title": "Why it stays fast",
   "Help.performance.Body": "- Flattened, virtualized tree: large insertions and deletions send a single notification instead of one per row.\n- Lightweight accessibility layer: only the visible rows are exposed, which keeps scrolling smooth on lists of hundreds of thousands of items.\n- Screen-bounded map: rectangles smaller than a pixel are never drawn in detail.\n- Compact memory model: millions of entries fit in memory (the memory used is shown at the bottom right).\n- Global error handler: an unexpected error shows a message instead of closing the app.",

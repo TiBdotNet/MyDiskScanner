@@ -25,6 +25,8 @@
   "Toolbar.Physical.Tip": "Rozmiar na dysku: faktycznie zajęte miejsce (przydzielone klastry). Pliki pofragmentowane, skompresowane lub w chmurze są liczone według miejsca, które naprawdę zajmują.",
   "Toolbar.Logical": "Logiczny",
   "Toolbar.Logical.Tip": "Rozmiar logiczny: zadeklarowany rozmiar plików, taki jak pokazuje Eksplorator plików („Rozmiar”).",
+  "Toolbar.FreeSpace": "Wolne miejsce",
+  "Toolbar.FreeSpace.Tip": "Pokaż wolne miejsce każdego dysku jako kafelek w drzewie i na mapie (F6).",
   "Toolbar.ThemeLight": "Przełącz na tryb jasny",
   "Toolbar.ThemeDark": "Przełącz na tryb ciemny",
   "Toolbar.Language.Tip": "Zmień język",
@@ -39,6 +41,7 @@
   "Col.Modified": "Zmodyfikowano",
   "Col.Extension": "Rozszerzenie",
   "Tree.AccessDenied": "(odmowa dostępu)",
+  "Tree.FreeSpace": "<Wolne miejsce>",
   "Tree.SizesDiffer.Tip": "Rozmiar logiczny znacznie większy niż faktycznie zajęte miejsce (plik rzadki, skompresowany lub w chmurze)",
   "Ext.None": "(brak rozszerzenia)",
   "Ext.List.Tip": "Kliknij rozszerzenie, aby wyróżnić je na mapie (Esc anuluje)",
@@ -92,6 +95,7 @@
   "Status.Summary": "Pliki: {0}  ·  foldery: {1}  ·  {2} na dysku ({3} logicznie)  ·  {4}",
   "Status.Memory": "Pamięć: {0}",
   "Status.PathCopied": "Skopiowano ścieżkę: {0}",
+  "Status.FreeSpace": "{0}   —   wolne miejsce: {1}",
   "Status.Deleted": "Usunięto: {0}",
   "Status.Recycled": "Przeniesiono do Kosza: {0}",
   "Status.CleanupDone": "Czyszczenie zakończone: zwolniono {0}",
@@ -241,7 +245,7 @@
   "Help.settings.Body": "- Przycisk globusa na pasku narzędzi zmienia język jednym kliknięciem. Cały interfejs, łącznie z tą pomocą, zmienia się natychmiast. Domyślnie używany jest język systemu Windows.\n- Przycisk słońca / księżyca przełącza między trybem ciemnym i jasnym. Domyślnie stosowany jest motyw systemu Windows.\n\nTe wybory są zapisywane w pliku %LOCALAPPDATA%\\MyDiskScanner\\settings.json.",
 
   "Help.shortcuts.Title": "Skróty klawiszowe",
-  "Help.shortcuts.Body": "Ctrl+O | Nowe skanowanie\nF5 | Odśwież wybrany folder\n→ / ← | Rozwiń / zwiń (lub przejdź do folderu nadrzędnego)\nEnter | Rozwiń lub otwórz\nDel / Shift+Del | Kosz / trwałe usunięcie (z potwierdzeniem)\nCtrl+C / Ctrl+E | Kopiuj ścieżkę / Eksplorator plików\nCtrl+L | Okno Wyczyść\nF1 | Pomoc\nBackspace | Mapa: jeden poziom wyżej\nDwukrotne kliknięcie na mapie | Powiększ folder\nEsc | Zatrzymaj skanowanie / anuluj wyróżnienie / zamknij powiększenie",
+  "Help.shortcuts.Body": "Ctrl+O | Nowe skanowanie\nF5 | Odśwież wybrany folder\nF6 | Pokaż / ukryj wolne miejsce\n→ / ← | Rozwiń / zwiń (lub przejdź do folderu nadrzędnego)\nEnter | Rozwiń lub otwórz\nDel / Shift+Del | Kosz / trwałe usunięcie (z potwierdzeniem)\nCtrl+C / Ctrl+E | Kopiuj ścieżkę / Eksplorator plików\nCtrl+L | Okno Wyczyść\nF1 | Pomoc\nBackspace | Mapa: jeden poziom wyżej\nDwukrotne kliknięcie na mapie | Powiększ folder\nEsc | Zatrzymaj skanowanie / anuluj wyróżnienie / zamknij powiększenie",
 
   "Help.performance.Title": "Dlaczego działa szybko",
   "Help.performance.Body": "- Spłaszczone, zwirtualizowane drzewo: duże wstawienia i usunięcia wysyłają jedno powiadomienie zamiast jednego na wiersz.\n- Lekka warstwa dostępności: udostępniane są tylko widoczne wiersze, dzięki czemu przewijanie jest płynne na listach z setkami tysięcy elementów.\n- Mapa ograniczona do ekranu: prostokąty mniejsze niż piksel nigdy nie są rysowane szczegółowo.\n- Zwarty model pamięci: w pamięci mieści się miliony wpisów (zajęta pamięć jest wyświetlana w prawym dolnym rogu).\n- Globalna obsługa błędów: nieoczekiwany błąd wyświetla komunikat zamiast zamykać aplikację.",

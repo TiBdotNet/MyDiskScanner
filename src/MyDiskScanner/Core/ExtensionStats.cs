@@ -33,6 +33,7 @@ public static class ExtensionStats
                     stack.Push(c);
                     continue;
                 }
+                if (c.IsFreeSpace) continue;
                 var ext = c.Ext ?? "";
                 if (!map.TryGetValue(ext, out var s)) map[ext] = s = new ExtStat { Ext = ext };
                 s.Bytes += c.Size;
