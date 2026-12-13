@@ -27,6 +27,8 @@
   "Toolbar.Logical.Tip": "逻辑大小: 文件声明的大小，与文件资源管理器中显示的“大小”一致。",
   "Toolbar.FreeSpace": "可用空间",
   "Toolbar.FreeSpace.Tip": "在树和地图中将每个驱动器的可用空间显示为一个方块 (F6)。",
+  "Toolbar.Search.Placeholder": "搜索 (Ctrl+F)",
+  "Toolbar.Search.Tip": "在扫描结果中按名称查找文件和文件夹。多个词必须全部匹配；* 和 ? 为通配符（例如 *.iso）。",
   "Toolbar.ThemeLight": "切换到浅色模式",
   "Toolbar.ThemeDark": "切换到深色模式",
   "Toolbar.Language.Tip": "更改语言",
@@ -40,11 +42,17 @@
   "Col.Files": "文件数",
   "Col.Modified": "修改日期",
   "Col.Extension": "扩展名",
+  "Col.Folder": "文件夹",
   "Tree.AccessDenied": "(拒绝访问)",
   "Tree.FreeSpace": "<可用空间>",
   "Tree.SizesDiffer.Tip": "逻辑大小远大于实际占用的空间 (稀疏、压缩或云端文件)",
   "Ext.None": "(无扩展名)",
   "Ext.List.Tip": "单击扩展名可在地图中高亮显示 (按 Esc 取消)",
+  "Search.Clear.Tip": "清除搜索 (Esc)",
+  "Search.Searching": "正在搜索…",
+  "Search.Results": "结果：{0} · {1}",
+  "Search.ResultsCapped": "结果：{0} · {1} · 列出最大的 {2} 项",
+  "Search.NoResults": "没有与“{0}”匹配的结果",
 
   "Map.Up": "上一级",
   "Map.Up.Tip": "返回地图上一级 (Backspace)",
@@ -235,6 +243,9 @@
   "Help.extensions.Title": "文件类型",
   "Help.extensions.Body": "右上角的列表汇总了每种扩展名所占用的空间，并显示其占比和文件数量。最主要的扩展名有各自的颜色，地图中也使用相同的颜色。\n\n- 单击某个扩展名可在地图中高亮显示其文件: 其余内容会变暗。\n- 按 Esc 或再次单击该扩展名可取消高亮。",
 
+  "Help.search.Title": "按名称搜索",
+  "Help.search.Body": "工具栏中的搜索框 (Ctrl+F) 在上次扫描结果中按名称查找文件和文件夹。不会重新读取磁盘，因此即使有数百万个文件，结果也会随输入即时显示。\n\n- 词语可出现在名称的任意位置，不区分大小写：“report”可找到“Annual_Report.pdf”。\n- 多个词必须全部出现在名称中：“invoice 2024”。\n- * 和 ? 是针对整个名称的通配符：“*.iso”可找到所有 ISO 映像，“IMG_????.jpg”匹配 IMG_0001.jpg。\n\n结果会取代扩展名列表，按大小排序，并显示总大小。在地图中，其他内容都会变暗。单击结果可在树和地图中选中它；双击或按 Enter 转到树。右键、Del 和 Ctrl+C 照常可用。Esc 清除搜索。",
+
   "Help.actions.Title": "文件操作",
   "Help.actions.Body": "右键单击树或地图中的项目可打开右键菜单:\n\n- 打开、在文件资源管理器中显示、复制路径、在此处打开 PowerShell。\n- 刷新: 在您于应用外更改文件夹后重新扫描该文件夹 (F5)。\n- 在地图中显示此文件夹: 将地图缩放到该文件夹。\n- 移到回收站 (Del) 或永久删除 (Shift+Del)。确认对话框始终会显示将被删除的内容及其大小。\n\n删除后，树、地图和扩展名会自动更新，无需重新扫描。",
 
@@ -245,7 +256,7 @@
   "Help.settings.Body": "- 工具栏中的地球按钮可一键更改语言。整个界面 (包括本帮助) 会立即切换。默认使用 Windows 的语言。\n- 太阳 / 月亮按钮可在深色和浅色模式之间切换。默认跟随 Windows 主题。\n\n这些选择保存在 %LOCALAPPDATA%\\MyDiskScanner\\settings.json 中。",
 
   "Help.shortcuts.Title": "键盘快捷键",
-  "Help.shortcuts.Body": "Ctrl+O | 新建扫描\nF5 | 刷新所选文件夹\nF6 | 显示 / 隐藏可用空间\n→ / ← | 展开 / 折叠 (或转到父级)\nEnter | 展开或打开\nDel / Shift+Del | 移到回收站 / 永久删除 (需确认)\nCtrl+C / Ctrl+E | 复制路径 / 文件资源管理器\nCtrl+L | 清理窗口\nF1 | 帮助\nBackspace | 地图: 返回上一级\n双击地图 | 放大文件夹\nEsc | 停止扫描 / 取消高亮 / 退出放大",
+  "Help.shortcuts.Body": "Ctrl+O | 新建扫描\nCtrl+F | 按名称搜索\nF5 | 刷新所选文件夹\nF6 | 显示 / 隐藏可用空间\n→ / ← | 展开 / 折叠 (或转到父级)\nEnter | 展开或打开\nDel / Shift+Del | 移到回收站 / 永久删除 (需确认)\nCtrl+C / Ctrl+E | 复制路径 / 文件资源管理器\nCtrl+L | 清理窗口\nF1 | 帮助\nBackspace | 地图: 返回上一级\n双击地图 | 放大文件夹\nEsc | 停止扫描 / 取消高亮 / 退出放大",
 
   "Help.performance.Title": "为何能保持快速",
   "Help.performance.Body": "- 扁平化的虚拟化树: 大量插入和删除只发送一次通知，而不是每行一次。\n- 轻量级辅助功能层: 仅公开可见的行，使包含数十万项的列表也能流畅滚动。\n- 受屏幕限制的地图: 小于一个像素的矩形不会被详细绘制。\n- 紧凑的内存模型: 数百万个条目可装入内存 (所用内存显示在右下角)。\n- 全局错误处理程序: 发生意外错误时会显示消息，而不是关闭应用。",

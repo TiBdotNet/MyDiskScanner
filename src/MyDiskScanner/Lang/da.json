@@ -27,6 +27,8 @@
   "Toolbar.Logical.Tip": "Logisk størrelse: filernes angivne størrelse, som den vises i Stifinder (“Størrelse”).",
   "Toolbar.FreeSpace": "Ledig plads",
   "Toolbar.FreeSpace.Tip": "Vis hvert drevs ledige plads som en boks i træet og kortet (F6).",
+  "Toolbar.Search.Placeholder": "Søg (Ctrl+F)",
+  "Toolbar.Search.Tip": "Find filer og mapper efter navn i scanningsresultatet. Alle ord skal passe; * og ? er jokertegn (f.eks. *.iso).",
   "Toolbar.ThemeLight": "Skift til lys tilstand",
   "Toolbar.ThemeDark": "Skift til mørk tilstand",
   "Toolbar.Language.Tip": "Skift sprog",
@@ -40,11 +42,17 @@
   "Col.Files": "Filer",
   "Col.Modified": "Ændret",
   "Col.Extension": "Filtype",
+  "Col.Folder": "Mappe",
   "Tree.AccessDenied": "(adgang nægtet)",
   "Tree.FreeSpace": "<Ledig plads>",
   "Tree.SizesDiffer.Tip": "Logisk størrelse langt større end den plads, der faktisk bruges (sparse-, komprimeret eller skybaseret fil)",
   "Ext.None": "(ingen filtype)",
   "Ext.List.Tip": "Klik på en filtype for at fremhæve den i kortet (Esc for at annullere)",
+  "Search.Clear.Tip": "Ryd søgningen (Esc)",
+  "Search.Searching": "Søger…",
+  "Search.Results": "Resultater: {0} · {1}",
+  "Search.ResultsCapped": "Resultater: {0} · {1} · de {2} største vises",
+  "Search.NoResults": "Ingen resultater for “{0}”",
 
   "Map.Up": "Op",
   "Map.Up.Tip": "Gå et niveau op i kortet (Backspace)",
@@ -235,6 +243,9 @@
   "Help.extensions.Title": "Filtyper",
   "Help.extensions.Body": "Listen øverst til højre summerer den brugte plads pr. filtype med andel og antal filer. De vigtigste filtyper har deres egen farve, som også bruges i kortet.\n\n- Klik på en filtype for at fremhæve dens filer i kortet: alt andet dæmpes.\n- Tryk på Esc, eller klik på den igen for at annullere fremhævningen.",
 
+  "Help.search.Title": "Søg efter navn",
+  "Help.search.Body": "Søgefeltet i værktøjslinjen (Ctrl+F) finder filer og mapper efter navn i den seneste scanning. Disken læses ikke igen, så resultaterne vises, mens du skriver, selv blandt millioner af filer.\n\n- Et ord søges hvor som helst i navnet, uden forskel på store og små bogstaver: “rapport” finder “Års_Rapport.pdf”.\n- Flere ord skal alle findes i navnet: “faktura 2024”.\n- * og ? er jokertegn for hele navnet: “*.iso” finder alle ISO-billeder, “IMG_????.jpg” passer med IMG_0001.jpg.\n\nResultaterne erstatter listen over filtyper, sorteret efter størrelse, med deres samlede størrelse. I kortet dæmpes alt andet. Klik på et resultat for at vælge det i træet og kortet; dobbeltklik eller Enter går til træet. Højreklik, Del og Ctrl+C virker som normalt. Esc rydder søgningen.",
+
   "Help.actions.Title": "Handlinger på filer",
   "Help.actions.Body": "Højreklik på et element i træet eller kortet for at åbne genvejsmenuen:\n\n- Åbn, Vis i Stifinder, Kopiér sti, Åbn PowerShell her.\n- Opdater: scanner mappen igen, efter du har ændret den uden for appen (F5).\n- Vis denne mappe i kortet: zoomer kortet ind på den.\n- Flyt til papirkurven (Del) eller Slet permanent (Shift+Del). En bekræftelse viser altid, hvad der slettes, og hvor stort det er.\n\nEfter en sletning opdateres træet, kortet og filtyperne uden ny scanning.",
 
@@ -245,7 +256,7 @@
   "Help.settings.Body": "- Globusknappen på værktøjslinjen skifter sprog med ét klik. Hele brugerfladen, inklusive denne hjælp, skifter med det samme. Som standard bruges Windows-sproget.\n- Sol-/måneknappen skifter mellem mørk og lys tilstand. Som standard følges Windows-temaet.\n\nDisse valg gemmes i %LOCALAPPDATA%\\MyDiskScanner\\settings.json.",
 
   "Help.shortcuts.Title": "Tastaturgenveje",
-  "Help.shortcuts.Body": "Ctrl+O | Ny scanning\nF5 | Opdater den valgte mappe\nF6 | Vis / skjul ledig plads\n→ / ← | Udvid / skjul (eller gå til den overordnede mappe)\nEnter | Udvid eller åbn\nDel / Shift+Del | Papirkurv / permanent sletning (med bekræftelse)\nCtrl+C / Ctrl+E | Kopiér stien / Stifinder\nCtrl+L | Vinduet Ryd op\nF1 | Hjælp\nBackspace | Kort: gå et niveau op\nDobbeltklik på kortet | Zoom ind på mappen\nEsc | Stop scanningen / annuller fremhævningen / forlad zoom",
+  "Help.shortcuts.Body": "Ctrl+O | Ny scanning\nCtrl+F | Søg efter navn\nF5 | Opdater den valgte mappe\nF6 | Vis / skjul ledig plads\n→ / ← | Udvid / skjul (eller gå til den overordnede mappe)\nEnter | Udvid eller åbn\nDel / Shift+Del | Papirkurv / permanent sletning (med bekræftelse)\nCtrl+C / Ctrl+E | Kopiér stien / Stifinder\nCtrl+L | Vinduet Ryd op\nF1 | Hjælp\nBackspace | Kort: gå et niveau op\nDobbeltklik på kortet | Zoom ind på mappen\nEsc | Stop scanningen / annuller fremhævningen / forlad zoom",
 
   "Help.performance.Title": "Hvorfor det forbliver hurtigt",
   "Help.performance.Body": "- Fladt, virtualiseret træ: store indsættelser og sletninger sender én enkelt meddelelse i stedet for én pr. række.\n- Let tilgængelighedslag: kun de synlige rækker eksponeres, hvilket holder rulning jævn i lister med hundredtusindvis af elementer.\n- Skærmbegrænset kort: rektangler mindre end én pixel tegnes aldrig i detaljer.\n- Kompakt hukommelsesmodel: millioner af poster er der plads til i hukommelsen (det brugte hukommelsesforbrug vises nederst til højre).\n- Global fejlhåndtering: en uventet fejl viser en meddelelse i stedet for at lukke appen.",

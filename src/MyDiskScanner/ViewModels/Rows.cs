@@ -162,6 +162,19 @@ public sealed class ExtRow
     public string CountText => Fmt.Count(Count);
 }
 
+/// <summary>Une ligne de résultat de la recherche par nom.</summary>
+public sealed class SearchRow
+{
+    public SearchRow(FsNode node) => Node = node;
+
+    public FsNode Node { get; }
+    public bool IsDirectory => Node.IsDirectory;
+    public string Icon => (Node.Flags & NodeFlags.ReparsePoint) != 0 ? "" : Node.IsDirectory ? "" : "";
+    public string Name => Node.Name;
+    public string SizeText => Fmt.Size(Node.Weight);
+    public string FolderText => Node.Parent?.FullPath ?? "";
+}
+
 public sealed class DriveItem : INotifyPropertyChanged
 {
     bool _isSelected;

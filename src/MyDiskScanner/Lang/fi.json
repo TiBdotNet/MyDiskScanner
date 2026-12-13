@@ -27,6 +27,8 @@
   "Toolbar.Logical.Tip": "Looginen koko: tiedostojen ilmoitettu koko, kuten Resurssienhallinta sen näyttää (”Koko”).",
   "Toolbar.FreeSpace": "Vapaa tila",
   "Toolbar.FreeSpace.Tip": "Näytä kunkin aseman vapaa tila ruutuna puussa ja kartalla (F6).",
+  "Toolbar.Search.Placeholder": "Hae (Ctrl+F)",
+  "Toolbar.Search.Tip": "Etsi tiedostoja ja kansioita nimen perusteella analyysin tuloksista. Kaikkien sanojen on täsmättävä; * ja ? ovat jokerimerkkejä (esim. *.iso).",
   "Toolbar.ThemeLight": "Vaihda vaaleaan tilaan",
   "Toolbar.ThemeDark": "Vaihda tummaan tilaan",
   "Toolbar.Language.Tip": "Vaihda kieli",
@@ -40,11 +42,17 @@
   "Col.Files": "Tiedostot",
   "Col.Modified": "Muokattu",
   "Col.Extension": "Tarkenne",
+  "Col.Folder": "Kansio",
   "Tree.AccessDenied": "(käyttö estetty)",
   "Tree.FreeSpace": "<Vapaa tila>",
   "Tree.SizesDiffer.Tip": "Looginen koko on paljon suurempi kuin todellisuudessa käytetty tila (harva, pakattu tai pilvitiedosto)",
   "Ext.None": "(ei tarkennetta)",
   "Ext.List.Tip": "Korosta tarkenne kartassa napsauttamalla sitä (Esc peruuttaa)",
+  "Search.Clear.Tip": "Tyhjennä haku (Esc)",
+  "Search.Searching": "Haetaan…",
+  "Search.Results": "Tulokset: {0} · {1}",
+  "Search.ResultsCapped": "Tulokset: {0} · {1} · {2} suurinta näytetään",
+  "Search.NoResults": "Ei tuloksia haulle ”{0}”",
 
   "Map.Up": "Ylös",
   "Map.Up.Tip": "Siirry kartassa yksi taso ylös (Askelpalautin)",
@@ -235,6 +243,9 @@
   "Help.extensions.Title": "Tiedostotyypit",
   "Help.extensions.Body": "Oikean yläkulman luettelo summaa kunkin tarkenteen käyttämän tilan sekä sen osuuden ja tiedostojen määrän. Tärkeimmillä tarkenteilla on oma värinsä, jota käytetään myös kartassa.\n\n- Korosta tarkenteen tiedostot kartassa napsauttamalla sitä: kaikki muu himmenee.\n- Peruuta korostus painamalla Esc tai napsauttamalla tarkennetta uudelleen.",
 
+  "Help.search.Title": "Haku nimellä",
+  "Help.search.Body": "Työkalurivin hakukenttä (Ctrl+F) etsii tiedostoja ja kansioita nimen perusteella viimeisimmästä analyysista. Levyä ei lueta uudelleen, joten tulokset näkyvät kirjoittaessa, jopa miljoonien tiedostojen joukosta.\n\n- Sanaa haetaan mistä tahansa kohtaa nimeä, kirjainkoosta välittämättä: ”raportti” löytää ”Vuosi_Raportti.pdf”.\n- Useiden sanojen on kaikkien esiinnyttävä nimessä: ”lasku 2024”.\n- * ja ? ovat jokerimerkkejä koko nimelle: ”*.iso” löytää kaikki ISO-levykuvat, ”IMG_????.jpg” vastaa IMG_0001.jpg.\n\nTulokset korvaavat tiedostotunnisteiden luettelon, koon mukaan lajiteltuina, kokonaiskoon kera. Kartassa kaikki muu himmennetään. Valitse tulos napsauttamalla, niin se valitaan puussa ja kartassa; kaksoisnapsautus tai Enter siirtyy puuhun. Hiiren oikea painike, Del ja Ctrl+C toimivat tavalliseen tapaan. Esc tyhjentää haun.",
+
   "Help.actions.Title": "Tiedostotoiminnot",
   "Help.actions.Body": "Avaa pikavalikko napsauttamalla kohdetta puussa tai kartassa hiiren kakkospainikkeella:\n\n- Avaa, Näytä Resurssienhallinnassa, Kopioi polku, Avaa PowerShell tässä.\n- Päivitä: skannaa kansion uudelleen, kun olet muuttanut sitä sovelluksen ulkopuolella (F5).\n- Näytä tämä kansio kartassa: zoomaa kartan siihen.\n- Siirrä roskakoriin (Del) tai Poista pysyvästi (Vaihto+Del). Vahvistus näyttää aina, mitä poistetaan ja kuinka suuri se on.\n\nPoiston jälkeen puu, kartta ja tarkenteet päivittyvät ilman uutta skannausta.",
 
@@ -245,7 +256,7 @@
   "Help.settings.Body": "- Työkalupalkin maapallopainike vaihtaa kielen yhdellä napsautuksella. Koko käyttöliittymä, tämä ohje mukaan lukien, vaihtuu heti. Oletuksena käytetään Windowsin kieltä.\n- Aurinko- / kuupainike vaihtaa tumman ja vaalean tilan välillä. Oletuksena noudatetaan Windowsin teemaa.\n\nNämä valinnat tallennetaan tiedostoon %LOCALAPPDATA%\\MyDiskScanner\\settings.json.",
 
   "Help.shortcuts.Title": "Pikanäppäimet",
-  "Help.shortcuts.Body": "Ctrl+O | Uusi skannaus\nF5 | Päivitä valittu kansio\nF6 | Näytä / piilota vapaa tila\n→ / ← | Laajenna / tiivistä (tai siirry ylempään kansioon)\nEnter | Laajenna tai avaa\nDel / Vaihto+Del | Roskakori / pysyvä poisto (vahvistuksella)\nCtrl+C / Ctrl+E | Kopioi polku / Resurssienhallinta\nCtrl+L | Puhdista-ikkuna\nF1 | Ohje\nAskelpalautin | Kartta: siirry yksi taso ylös\nKaksoisnapsautus kartassa | Zoomaa kansioon\nEsc | Pysäytä skannaus / peruuta korostus / poistu zoomauksesta",
+  "Help.shortcuts.Body": "Ctrl+O | Uusi skannaus\nCtrl+F | Haku nimellä\nF5 | Päivitä valittu kansio\nF6 | Näytä / piilota vapaa tila\n→ / ← | Laajenna / tiivistä (tai siirry ylempään kansioon)\nEnter | Laajenna tai avaa\nDel / Vaihto+Del | Roskakori / pysyvä poisto (vahvistuksella)\nCtrl+C / Ctrl+E | Kopioi polku / Resurssienhallinta\nCtrl+L | Puhdista-ikkuna\nF1 | Ohje\nAskelpalautin | Kartta: siirry yksi taso ylös\nKaksoisnapsautus kartassa | Zoomaa kansioon\nEsc | Pysäytä skannaus / peruuta korostus / poistu zoomauksesta",
 
   "Help.performance.Title": "Miksi se pysyy nopeana",
   "Help.performance.Body": "- Litistetty, virtualisoitu puu: suuret lisäykset ja poistot lähettävät yhden ilmoituksen eivätkä yhtä ilmoitusta jokaista riviä kohti.\n- Kevyt esteettömyyskerros: vain näkyvät rivit paljastetaan, mikä pitää vierityksen sujuvana satojentuhansien kohteiden luetteloissa.\n- Näytön kokoon rajattu kartta: pikseliä pienempiä suorakulmioita ei piirretä koskaan yksityiskohtaisesti.\n- Tiivis muistimalli: miljoonia merkintöjä mahtuu muistiin (käytetty muisti näkyy oikeassa alakulmassa).\n- Yleinen virheenkäsittelijä: odottamaton virhe näyttää ilmoituksen sovelluksen sulkemisen sijaan.",

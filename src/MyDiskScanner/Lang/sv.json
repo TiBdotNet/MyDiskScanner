@@ -27,6 +27,8 @@
   "Toolbar.Logical.Tip": "Logisk storlek: filernas angivna storlek, som den visas i Utforskaren (”Storlek”).",
   "Toolbar.FreeSpace": "Ledigt utrymme",
   "Toolbar.FreeSpace.Tip": "Visa varje enhets lediga utrymme som en ruta i trädet och kartan (F6).",
+  "Toolbar.Search.Placeholder": "Sök (Ctrl+F)",
+  "Toolbar.Search.Tip": "Hitta filer och mappar efter namn i skanningsresultatet. Alla ord måste matcha; * och ? är jokertecken (t.ex. *.iso).",
   "Toolbar.ThemeLight": "Byt till ljust läge",
   "Toolbar.ThemeDark": "Byt till mörkt läge",
   "Toolbar.Language.Tip": "Ändra språk",
@@ -40,11 +42,17 @@
   "Col.Files": "Filer",
   "Col.Modified": "Ändrad",
   "Col.Extension": "Filnamnstillägg",
+  "Col.Folder": "Mapp",
   "Tree.AccessDenied": "(åtkomst nekad)",
   "Tree.FreeSpace": "<Ledigt utrymme>",
   "Tree.SizesDiffer.Tip": "Logisk storlek mycket större än det utrymme som faktiskt används (gles, komprimerad eller molnbaserad fil)",
   "Ext.None": "(inget filnamnstillägg)",
   "Ext.List.Tip": "Klicka på ett filnamnstillägg för att markera det i kartan (Esc för att avbryta)",
+  "Search.Clear.Tip": "Rensa sökningen (Esc)",
+  "Search.Searching": "Söker…",
+  "Search.Results": "Resultat: {0} · {1}",
+  "Search.ResultsCapped": "Resultat: {0} · {1} · de {2} största visas",
+  "Search.NoResults": "Inga resultat för ”{0}”",
 
   "Map.Up": "Upp",
   "Map.Up.Tip": "Gå upp en nivå i kartan (Backspace)",
@@ -235,6 +243,9 @@
   "Help.extensions.Title": "Filtyper",
   "Help.extensions.Body": "Listan uppe till höger summerar det använda utrymmet per filnamnstillägg, med andel och antal filer. De viktigaste filnamnstilläggen har en egen färg, som också används i kartan.\n\n- Klicka på ett filnamnstillägg för att markera dess filer i kartan: allt annat tonas ned.\n- Tryck på Esc eller klicka på det igen för att ta bort markeringen.",
 
+  "Help.search.Title": "Sök efter namn",
+  "Help.search.Body": "Sökrutan i verktygsfältet (Ctrl+F) hittar filer och mappar efter namn i den senaste skanningen. Disken läses inte om, så resultaten visas medan du skriver, även bland miljontals filer.\n\n- Ett ord söks var som helst i namnet, utan hänsyn till skiftläge: ”rapport” hittar ”Års_Rapport.pdf”.\n- Flera ord måste alla finnas i namnet: ”faktura 2024”.\n- * och ? är jokertecken för hela namnet: ”*.iso” hittar alla ISO-avbildningar, ”IMG_????.jpg” matchar IMG_0001.jpg.\n\nResultaten ersätter listan med filtillägg, sorterade efter storlek, med total storlek. I kartan tonas allt annat ned. Klicka på ett resultat för att markera det i trädet och kartan; dubbelklick eller Enter går till trädet. Högerklick, Del och Ctrl+C fungerar som vanligt. Esc rensar sökningen.",
+
   "Help.actions.Title": "Åtgärder för filer",
   "Help.actions.Body": "Högerklicka på ett objekt i trädet eller kartan för att öppna snabbmenyn:\n\n- Öppna, Visa i Utforskaren, Kopiera sökväg, Öppna PowerShell här.\n- Uppdatera: skannar mappen igen efter att du ändrat den utanför appen (F5).\n- Visa den här mappen i kartan: zoomar kartan på den.\n- Flytta till Papperskorgen (Del) eller Ta bort permanent (Shift+Del). En bekräftelse visar alltid vad som kommer att tas bort och hur stort det är.\n\nEfter en borttagning uppdateras trädet, kartan och filnamnstilläggen utan ny skanning.",
 
@@ -245,7 +256,7 @@
   "Help.settings.Body": "- Jordklotsknappen i verktygsfältet byter språk med ett klick. Hela gränssnittet, inklusive den här hjälpen, byter direkt. Som standard används Windows-språket.\n- Sol-/månknappen växlar mellan mörkt och ljust läge. Som standard följs Windows-temat.\n\nDessa val sparas i %LOCALAPPDATA%\\MyDiskScanner\\settings.json.",
 
   "Help.shortcuts.Title": "Kortkommandon",
-  "Help.shortcuts.Body": "Ctrl+O | Ny skanning\nF5 | Uppdatera den markerade mappen\nF6 | Visa / dölj ledigt utrymme\n→ / ← | Expandera / komprimera (eller gå till den överordnade mappen)\nEnter | Expandera eller öppna\nDel / Shift+Del | Papperskorgen / permanent borttagning (med bekräftelse)\nCtrl+C / Ctrl+E | Kopiera sökvägen / Utforskaren\nCtrl+L | Fönstret Rensa\nF1 | Hjälp\nBackspace | Karta: gå upp en nivå\nDubbelklick på kartan | Zooma in på mappen\nEsc | Stoppa skanningen / ta bort markeringen / lämna zoomen",
+  "Help.shortcuts.Body": "Ctrl+O | Ny skanning\nCtrl+F | Sök efter namn\nF5 | Uppdatera den markerade mappen\nF6 | Visa / dölj ledigt utrymme\n→ / ← | Expandera / komprimera (eller gå till den överordnade mappen)\nEnter | Expandera eller öppna\nDel / Shift+Del | Papperskorgen / permanent borttagning (med bekräftelse)\nCtrl+C / Ctrl+E | Kopiera sökvägen / Utforskaren\nCtrl+L | Fönstret Rensa\nF1 | Hjälp\nBackspace | Karta: gå upp en nivå\nDubbelklick på kartan | Zooma in på mappen\nEsc | Stoppa skanningen / ta bort markeringen / lämna zoomen",
 
   "Help.performance.Title": "Varför det förblir snabbt",
   "Help.performance.Body": "- Plattat, virtualiserat träd: stora infogningar och borttagningar skickar ett enda meddelande i stället för ett per rad.\n- Lätt tillgänglighetslager: bara de synliga raderna exponeras, vilket håller rullningen smidig i listor med hundratusentals objekt.\n- Skärmbegränsad karta: rektanglar mindre än en pixel ritas aldrig i detalj.\n- Kompakt minnesmodell: miljontals poster ryms i minnet (det använda minnet visas längst ned till höger).\n- Global felhantering: ett oväntat fel visar ett meddelande i stället för att stänga appen.",

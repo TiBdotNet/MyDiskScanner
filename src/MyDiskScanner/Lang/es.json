@@ -27,6 +27,8 @@
   "Toolbar.Logical.Tip": "Tamaño lógico: el tamaño declarado de los archivos, tal como lo muestra el Explorador de archivos («Tamaño»).",
   "Toolbar.FreeSpace": "Espacio libre",
   "Toolbar.FreeSpace.Tip": "Mostrar el espacio libre de cada unidad como un bloque en el árbol y en el mapa (F6).",
+  "Toolbar.Search.Placeholder": "Buscar (Ctrl+F)",
+  "Toolbar.Search.Tip": "Buscar archivos y carpetas por nombre en los resultados del análisis. Todas las palabras deben coincidir; * y ? son comodines (p. ej. *.iso).",
   "Toolbar.ThemeLight": "Cambiar al modo claro",
   "Toolbar.ThemeDark": "Cambiar al modo oscuro",
   "Toolbar.Language.Tip": "Cambiar el idioma",
@@ -40,11 +42,17 @@
   "Col.Files": "Archivos",
   "Col.Modified": "Modificado",
   "Col.Extension": "Extensión",
+  "Col.Folder": "Carpeta",
   "Tree.AccessDenied": "(acceso denegado)",
   "Tree.FreeSpace": "<Espacio libre>",
   "Tree.SizesDiffer.Tip": "Tamaño lógico mucho mayor que el espacio realmente usado (archivo disperso, comprimido o en la nube)",
   "Ext.None": "(sin extensión)",
   "Ext.List.Tip": "Haga clic en una extensión para resaltarla en el mapa (Esc para cancelar)",
+  "Search.Clear.Tip": "Borrar la búsqueda (Esc)",
+  "Search.Searching": "Buscando…",
+  "Search.Results": "Resultados: {0} · {1}",
+  "Search.ResultsCapped": "Resultados: {0} · {1} · se muestran los {2} más grandes",
+  "Search.NoResults": "Sin resultados para «{0}»",
 
   "Map.Up": "Subir",
   "Map.Up.Tip": "Subir un nivel en el mapa (Retroceso)",
@@ -235,6 +243,9 @@
   "Help.extensions.Title": "Tipos de archivo",
   "Help.extensions.Body": "La lista de arriba a la derecha suma el espacio usado por cada extensión, con su proporción y número de archivos. Las extensiones más importantes tienen su propio color, que también se usa en el mapa.\n\n- Haga clic en una extensión para resaltar sus archivos en el mapa: todo lo demás se atenúa.\n- Pulse Esc o haga clic de nuevo en ella para cancelar el resaltado.",
 
+  "Help.search.Title": "Búsqueda por nombre",
+  "Help.search.Body": "El cuadro de búsqueda de la barra de herramientas (Ctrl+F) encuentra archivos y carpetas por nombre en el último análisis. No se vuelve a leer el disco, así que los resultados aparecen mientras escribe, incluso con millones de archivos.\n\n- Una palabra se busca en cualquier parte del nombre, sin distinguir mayúsculas: «informe» encuentra «Informe_Anual.pdf».\n- Varias palabras deben aparecer todas en el nombre: «factura 2024».\n- * y ? son comodines sobre el nombre completo: «*.iso» encuentra todas las imágenes ISO, «IMG_????.jpg» coincide con IMG_0001.jpg.\n\nLos resultados sustituyen a la lista de extensiones, ordenados por tamaño, con su tamaño total. En el mapa, todo lo demás se atenúa. Haga clic en un resultado para seleccionarlo en el árbol y el mapa; doble clic o Intro lleva al árbol. Clic derecho, Supr y Ctrl+C funcionan como siempre. Esc borra la búsqueda.",
+
   "Help.actions.Title": "Acciones sobre los archivos",
   "Help.actions.Body": "Haga clic derecho en un elemento del árbol o del mapa para abrir el menú contextual:\n\n- Abrir, Mostrar en el Explorador de archivos, Copiar ruta, Abrir PowerShell aquí.\n- Actualizar: vuelve a analizar la carpeta después de modificarla fuera de la aplicación (F5).\n- Mostrar esta carpeta en el mapa: amplía el mapa sobre ella.\n- Enviar a la Papelera de reciclaje (Supr) o Eliminar permanentemente (Mayús+Supr). Una confirmación siempre muestra qué se va a eliminar y su tamaño.\n\nTras una eliminación, el árbol, el mapa y las extensiones se actualizan sin un nuevo análisis.",
 
@@ -245,7 +256,7 @@
   "Help.settings.Body": "- El botón del globo en la barra de herramientas cambia el idioma con un clic. Toda la interfaz, incluida esta ayuda, cambia al instante. Por defecto se usa el idioma de Windows.\n- El botón sol / luna alterna entre el modo oscuro y el claro. Por defecto se sigue el tema de Windows.\n\nEstas opciones se guardan en %LOCALAPPDATA%\\MyDiskScanner\\settings.json.",
 
   "Help.shortcuts.Title": "Métodos abreviados de teclado",
-  "Help.shortcuts.Body": "Ctrl+O | Nuevo análisis\nF5 | Actualizar la carpeta seleccionada\nF6 | Mostrar / ocultar el espacio libre\n→ / ← | Expandir / contraer (o ir a la carpeta padre)\nIntro | Expandir o abrir\nSupr / Mayús+Supr | Papelera de reciclaje / eliminación permanente (con confirmación)\nCtrl+C / Ctrl+E | Copiar la ruta / Explorador de archivos\nCtrl+L | Ventana Limpiar\nF1 | Ayuda\nRetroceso | Mapa: subir un nivel\nDoble clic en el mapa | Ampliar la carpeta\nEsc | Detener el análisis / cancelar el resaltado / salir del zoom",
+  "Help.shortcuts.Body": "Ctrl+O | Nuevo análisis\nCtrl+F | Buscar por nombre\nF5 | Actualizar la carpeta seleccionada\nF6 | Mostrar / ocultar el espacio libre\n→ / ← | Expandir / contraer (o ir a la carpeta padre)\nIntro | Expandir o abrir\nSupr / Mayús+Supr | Papelera de reciclaje / eliminación permanente (con confirmación)\nCtrl+C / Ctrl+E | Copiar la ruta / Explorador de archivos\nCtrl+L | Ventana Limpiar\nF1 | Ayuda\nRetroceso | Mapa: subir un nivel\nDoble clic en el mapa | Ampliar la carpeta\nEsc | Detener el análisis / cancelar el resaltado / salir del zoom",
 
   "Help.performance.Title": "Por qué sigue siendo rápido",
   "Help.performance.Body": "- Árbol aplanado y virtualizado: las inserciones y eliminaciones grandes envían una sola notificación en lugar de una por fila.\n- Capa de accesibilidad ligera: solo se exponen las filas visibles, lo que mantiene el desplazamiento fluido en listas de cientos de miles de elementos.\n- Mapa limitado a la pantalla: los rectángulos menores que un píxel nunca se dibujan en detalle.\n- Modelo de memoria compacto: caben millones de entradas en memoria (la memoria usada se muestra abajo a la derecha).\n- Controlador global de errores: un error inesperado muestra un mensaje en lugar de cerrar la aplicación.",

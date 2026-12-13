@@ -27,6 +27,8 @@
   "Toolbar.Logical.Tip": "Rozmiar logiczny: zadeklarowany rozmiar plików, taki jak pokazuje Eksplorator plików („Rozmiar”).",
   "Toolbar.FreeSpace": "Wolne miejsce",
   "Toolbar.FreeSpace.Tip": "Pokaż wolne miejsce każdego dysku jako kafelek w drzewie i na mapie (F6).",
+  "Toolbar.Search.Placeholder": "Szukaj (Ctrl+F)",
+  "Toolbar.Search.Tip": "Znajdź pliki i foldery po nazwie w wynikach skanowania. Wszystkie słowa muszą pasować; * i ? to symbole wieloznaczne (np. *.iso).",
   "Toolbar.ThemeLight": "Przełącz na tryb jasny",
   "Toolbar.ThemeDark": "Przełącz na tryb ciemny",
   "Toolbar.Language.Tip": "Zmień język",
@@ -40,11 +42,17 @@
   "Col.Files": "Pliki",
   "Col.Modified": "Zmodyfikowano",
   "Col.Extension": "Rozszerzenie",
+  "Col.Folder": "Folder",
   "Tree.AccessDenied": "(odmowa dostępu)",
   "Tree.FreeSpace": "<Wolne miejsce>",
   "Tree.SizesDiffer.Tip": "Rozmiar logiczny znacznie większy niż faktycznie zajęte miejsce (plik rzadki, skompresowany lub w chmurze)",
   "Ext.None": "(brak rozszerzenia)",
   "Ext.List.Tip": "Kliknij rozszerzenie, aby wyróżnić je na mapie (Esc anuluje)",
+  "Search.Clear.Tip": "Wyczyść wyszukiwanie (Esc)",
+  "Search.Searching": "Wyszukiwanie…",
+  "Search.Results": "Wyniki: {0} · {1}",
+  "Search.ResultsCapped": "Wyniki: {0} · {1} · pokazano {2} największych",
+  "Search.NoResults": "Brak wyników dla „{0}”",
 
   "Map.Up": "W górę",
   "Map.Up.Tip": "Przejdź na mapie o jeden poziom wyżej (Backspace)",
@@ -235,6 +243,9 @@
   "Help.extensions.Title": "Typy plików",
   "Help.extensions.Body": "Lista w prawym górnym rogu sumuje miejsce zajmowane przez każde rozszerzenie, wraz z jego udziałem i liczbą plików. Najważniejsze rozszerzenia mają własny kolor, używany także na mapie.\n\n- Kliknij rozszerzenie, aby wyróżnić jego pliki na mapie: wszystko inne zostanie przyciemnione.\n- Naciśnij Esc lub kliknij je ponownie, aby anulować wyróżnienie.",
 
+  "Help.search.Title": "Wyszukiwanie po nazwie",
+  "Help.search.Body": "Pole wyszukiwania na pasku narzędzi (Ctrl+F) znajduje pliki i foldery po nazwie w ostatnim skanowaniu. Dysk nie jest odczytywany ponownie, więc wyniki pojawiają się w trakcie pisania, nawet wśród milionów plików.\n\n- Słowo jest szukane w dowolnym miejscu nazwy, bez rozróżniania wielkości liter: „raport” znajdzie „Raport_Roczny.pdf”.\n- Wszystkie podane słowa muszą występować w nazwie: „faktura 2024”.\n- * i ? to symbole wieloznaczne dla całej nazwy: „*.iso” znajdzie wszystkie obrazy ISO, „IMG_????.jpg” pasuje do IMG_0001.jpg.\n\nWyniki zastępują listę rozszerzeń, posortowane według rozmiaru, z łącznym rozmiarem. Na mapie wszystko inne jest przyciemnione. Kliknij wynik, aby zaznaczyć go w drzewie i na mapie; dwukrotne kliknięcie lub Enter przechodzi do drzewa. Prawy przycisk, Del i Ctrl+C działają jak zwykle. Esc czyści wyszukiwanie.",
+
   "Help.actions.Title": "Operacje na plikach",
   "Help.actions.Body": "Kliknij element w drzewie lub na mapie prawym przyciskiem, aby otworzyć menu kontekstowe:\n\n- Otwórz, Pokaż w Eksploratorze plików, Kopiuj ścieżkę, Otwórz tutaj program PowerShell.\n- Odśwież: skanuje folder ponownie po zmianie go poza aplikacją (F5).\n- Pokaż ten folder na mapie: powiększa na nim mapę.\n- Przenieś do Kosza (Del) lub Usuń trwale (Shift+Del). Potwierdzenie zawsze pokazuje, co zostanie usunięte i jaki ma rozmiar.\n\nPo usunięciu drzewo, mapa i rozszerzenia są aktualizowane bez ponownego skanowania.",
 
@@ -245,7 +256,7 @@
   "Help.settings.Body": "- Przycisk globusa na pasku narzędzi zmienia język jednym kliknięciem. Cały interfejs, łącznie z tą pomocą, zmienia się natychmiast. Domyślnie używany jest język systemu Windows.\n- Przycisk słońca / księżyca przełącza między trybem ciemnym i jasnym. Domyślnie stosowany jest motyw systemu Windows.\n\nTe wybory są zapisywane w pliku %LOCALAPPDATA%\\MyDiskScanner\\settings.json.",
 
   "Help.shortcuts.Title": "Skróty klawiszowe",
-  "Help.shortcuts.Body": "Ctrl+O | Nowe skanowanie\nF5 | Odśwież wybrany folder\nF6 | Pokaż / ukryj wolne miejsce\n→ / ← | Rozwiń / zwiń (lub przejdź do folderu nadrzędnego)\nEnter | Rozwiń lub otwórz\nDel / Shift+Del | Kosz / trwałe usunięcie (z potwierdzeniem)\nCtrl+C / Ctrl+E | Kopiuj ścieżkę / Eksplorator plików\nCtrl+L | Okno Wyczyść\nF1 | Pomoc\nBackspace | Mapa: jeden poziom wyżej\nDwukrotne kliknięcie na mapie | Powiększ folder\nEsc | Zatrzymaj skanowanie / anuluj wyróżnienie / zamknij powiększenie",
+  "Help.shortcuts.Body": "Ctrl+O | Nowe skanowanie\nCtrl+F | Wyszukiwanie po nazwie\nF5 | Odśwież wybrany folder\nF6 | Pokaż / ukryj wolne miejsce\n→ / ← | Rozwiń / zwiń (lub przejdź do folderu nadrzędnego)\nEnter | Rozwiń lub otwórz\nDel / Shift+Del | Kosz / trwałe usunięcie (z potwierdzeniem)\nCtrl+C / Ctrl+E | Kopiuj ścieżkę / Eksplorator plików\nCtrl+L | Okno Wyczyść\nF1 | Pomoc\nBackspace | Mapa: jeden poziom wyżej\nDwukrotne kliknięcie na mapie | Powiększ folder\nEsc | Zatrzymaj skanowanie / anuluj wyróżnienie / zamknij powiększenie",
 
   "Help.performance.Title": "Dlaczego działa szybko",
   "Help.performance.Body": "- Spłaszczone, zwirtualizowane drzewo: duże wstawienia i usunięcia wysyłają jedno powiadomienie zamiast jednego na wiersz.\n- Lekka warstwa dostępności: udostępniane są tylko widoczne wiersze, dzięki czemu przewijanie jest płynne na listach z setkami tysięcy elementów.\n- Mapa ograniczona do ekranu: prostokąty mniejsze niż piksel nigdy nie są rysowane szczegółowo.\n- Zwarty model pamięci: w pamięci mieści się miliony wpisów (zajęta pamięć jest wyświetlana w prawym dolnym rogu).\n- Globalna obsługa błędów: nieoczekiwany błąd wyświetla komunikat zamiast zamykać aplikację.",

@@ -27,6 +27,8 @@
   "Toolbar.Logical.Tip": "Taille logique : la taille déclarée des fichiers, telle que l'affiche l'Explorateur (« Taille »).",
   "Toolbar.FreeSpace": "Espace libre",
   "Toolbar.FreeSpace.Tip": "Afficher l'espace libre de chaque lecteur sous forme de case dans l'arborescence et la carte (F6).",
+  "Toolbar.Search.Placeholder": "Rechercher (Ctrl+F)",
+  "Toolbar.Search.Tip": "Trouver des fichiers et dossiers par leur nom dans les résultats de l'analyse. Plusieurs mots doivent tous correspondre ; * et ? sont des jokers (ex. *.iso).",
   "Toolbar.ThemeLight": "Passer en mode clair",
   "Toolbar.ThemeDark": "Passer en mode sombre",
   "Toolbar.Language.Tip": "Changer de langue",
@@ -40,11 +42,17 @@
   "Col.Files": "Fichiers",
   "Col.Modified": "Modifié",
   "Col.Extension": "Extension",
+  "Col.Folder": "Dossier",
   "Tree.AccessDenied": "(accès refusé)",
   "Tree.FreeSpace": "<Espace libre>",
   "Tree.SizesDiffer.Tip": "Taille logique bien supérieure à l'espace réellement occupé (fichier fragmenté, compressé ou dans le cloud)",
   "Ext.None": "(sans extension)",
   "Ext.List.Tip": "Cliquez sur une extension pour la mettre en évidence dans la carte (Échap pour annuler)",
+  "Search.Clear.Tip": "Effacer la recherche (Échap)",
+  "Search.Searching": "Recherche…",
+  "Search.Results": "Résultats : {0} · {1}",
+  "Search.ResultsCapped": "Résultats : {0} · {1} · les {2} plus gros sont listés",
+  "Search.NoResults": "Aucun résultat pour « {0} »",
 
   "Map.Up": "Remonter",
   "Map.Up.Tip": "Remonter d'un niveau dans la carte (Retour arrière)",
@@ -235,6 +243,9 @@
   "Help.extensions.Title": "Types de fichiers",
   "Help.extensions.Body": "La liste en haut à droite totalise la place occupée par chaque extension, avec sa part et son nombre de fichiers. Les extensions les plus importantes ont leur propre couleur, reprise dans la carte.\n\n- Cliquez sur une extension pour mettre ses fichiers en évidence dans la carte : tout le reste est atténué.\n- Échap ou un nouveau clic annule la mise en évidence.",
 
+  "Help.search.Title": "Recherche par nom",
+  "Help.search.Body": "La zone de recherche de la barre d'outils (Ctrl+F) trouve des fichiers et dossiers par leur nom dans la dernière analyse. Rien n'est relu sur le disque : les résultats s'affichent pendant la frappe, même sur des millions de fichiers.\n\n- Un mot est cherché n'importe où dans le nom, sans tenir compte de la casse : « rapport » trouve « Rapport_Annuel.pdf ».\n- Plusieurs mots doivent tous figurer dans le nom : « facture 2024 ».\n- * et ? sont des jokers sur le nom entier : « *.iso » trouve toutes les images ISO, « IMG_????.jpg » correspond à IMG_0001.jpg.\n\nLes résultats remplacent la liste des extensions, triés par taille, avec leur taille totale. Dans la carte, tout le reste est estompé. Cliquez sur un résultat pour le sélectionner dans l'arborescence et la carte ; double-clic ou Entrée mène à l'arborescence. Clic droit, Suppr et Ctrl+C fonctionnent comme d'habitude. Échap efface la recherche.",
+
   "Help.actions.Title": "Actions sur les fichiers",
   "Help.actions.Body": "Clic droit sur un élément de l'arborescence ou de la carte pour ouvrir le menu contextuel :\n\n- Ouvrir, Afficher dans l'Explorateur, Copier le chemin, Ouvrir PowerShell ici.\n- Actualiser : analyse à nouveau le dossier après une modification faite hors de l'application (F5).\n- Afficher ce dossier dans la carte : zoome la carte dessus.\n- Envoyer à la corbeille (Suppr) ou Supprimer définitivement (Maj+Suppr). Une confirmation indique toujours ce qui sera supprimé et sa taille.\n\nAprès une suppression, l'arborescence, la carte et les extensions sont mises à jour sans nouvelle analyse.",
 
@@ -245,7 +256,7 @@
   "Help.settings.Body": "- Le bouton globe de la barre d'outils change la langue en un clic. Toute l'interface, y compris cette aide, bascule immédiatement. Par défaut, la langue de Windows est utilisée.\n- Le bouton soleil / lune bascule entre mode sombre et mode clair. Par défaut, le thème de Windows est suivi.\n\nCes choix sont enregistrés dans %LOCALAPPDATA%\\MyDiskScanner\\settings.json.",
 
   "Help.shortcuts.Title": "Raccourcis clavier",
-  "Help.shortcuts.Body": "Ctrl+O | Nouvelle analyse\nF5 | Actualiser le dossier sélectionné\nF6 | Afficher / masquer l'espace libre\n→ / ← | Déplier / replier (ou aller au parent)\nEntrée | Déplier ou ouvrir\nSuppr / Maj+Suppr | Corbeille / suppression définitive (avec confirmation)\nCtrl+C / Ctrl+E | Copier le chemin / Explorateur\nCtrl+L | Fenêtre Nettoyage\nF1 | Aide\nRetour arrière | Carte : remonter d'un niveau\nDouble-clic sur la carte | Zoomer sur le dossier\nÉchap | Arrêter l'analyse / annuler la mise en évidence / quitter le zoom",
+  "Help.shortcuts.Body": "Ctrl+O | Nouvelle analyse\nCtrl+F | Rechercher par nom\nF5 | Actualiser le dossier sélectionné\nF6 | Afficher / masquer l'espace libre\n→ / ← | Déplier / replier (ou aller au parent)\nEntrée | Déplier ou ouvrir\nSuppr / Maj+Suppr | Corbeille / suppression définitive (avec confirmation)\nCtrl+C / Ctrl+E | Copier le chemin / Explorateur\nCtrl+L | Fenêtre Nettoyage\nF1 | Aide\nRetour arrière | Carte : remonter d'un niveau\nDouble-clic sur la carte | Zoomer sur le dossier\nÉchap | Arrêter l'analyse / annuler la mise en évidence / quitter le zoom",
 
   "Help.performance.Title": "Pourquoi elle reste rapide",
   "Help.performance.Body": "- Arborescence aplatie et virtualisée : les grosses insertions et suppressions envoient une seule notification au lieu d'une par ligne.\n- Couche d'accessibilité allégée : seules les lignes visibles sont exposées, ce qui garde un défilement fluide sur des listes de centaines de milliers d'éléments.\n- Carte bornée par l'écran : les rectangles de moins d'un pixel ne sont jamais dessinés en détail.\n- Modèle mémoire compact : des millions d'entrées tiennent en mémoire (la mémoire utilisée est affichée en bas à droite).\n- Gestionnaire d'erreurs global : une erreur inattendue affiche un message au lieu de fermer l'application.",

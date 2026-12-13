@@ -27,6 +27,8 @@
   "Toolbar.Logical.Tip": "Logische grootte: de opgegeven grootte van de bestanden, zoals weergegeven in Verkenner (“Grootte”).",
   "Toolbar.FreeSpace": "Vrije ruimte",
   "Toolbar.FreeSpace.Tip": "De vrije ruimte van elk station als vak tonen in de boom en de kaart (F6).",
+  "Toolbar.Search.Placeholder": "Zoeken (Ctrl+F)",
+  "Toolbar.Search.Tip": "Bestanden en mappen op naam zoeken in de scanresultaten. Alle woorden moeten overeenkomen; * en ? zijn jokertekens (bijv. *.iso).",
   "Toolbar.ThemeLight": "Overschakelen naar lichte modus",
   "Toolbar.ThemeDark": "Overschakelen naar donkere modus",
   "Toolbar.Language.Tip": "De taal wijzigen",
@@ -40,11 +42,17 @@
   "Col.Files": "Bestanden",
   "Col.Modified": "Gewijzigd",
   "Col.Extension": "Extensie",
+  "Col.Folder": "Map",
   "Tree.AccessDenied": "(toegang geweigerd)",
   "Tree.FreeSpace": "<Vrije ruimte>",
   "Tree.SizesDiffer.Tip": "Logische grootte veel groter dan de daadwerkelijk gebruikte ruimte (sparse-, gecomprimeerd of cloudbestand)",
   "Ext.None": "(geen extensie)",
   "Ext.List.Tip": "Klik op een extensie om deze te markeren in de kaart (Esc om te annuleren)",
+  "Search.Clear.Tip": "Zoekopdracht wissen (Esc)",
+  "Search.Searching": "Zoeken…",
+  "Search.Results": "Resultaten: {0} · {1}",
+  "Search.ResultsCapped": "Resultaten: {0} · {1} · de {2} grootste worden getoond",
+  "Search.NoResults": "Geen resultaten voor ‘{0}’",
 
   "Map.Up": "Omhoog",
   "Map.Up.Tip": "Eén niveau omhoog in de kaart (Backspace)",
@@ -235,6 +243,9 @@
   "Help.extensions.Title": "Bestandstypen",
   "Help.extensions.Body": "De lijst rechtsboven telt de gebruikte ruimte per extensie op, met het aandeel en het aantal bestanden. De belangrijkste extensies hebben een eigen kleur, die ook in de kaart wordt gebruikt.\n\n- Klik op een extensie om de bijbehorende bestanden in de kaart te markeren: al het andere wordt gedimd.\n- Druk op Esc of klik er opnieuw op om de markering te annuleren.",
 
+  "Help.search.Title": "Zoeken op naam",
+  "Help.search.Body": "Het zoekvak in de werkbalk (Ctrl+F) vindt bestanden en mappen op naam in de laatste scan. De schijf wordt niet opnieuw gelezen, dus resultaten verschijnen terwijl u typt, zelfs bij miljoenen bestanden.\n\n- Een woord wordt overal in de naam gezocht, hoofdletterongevoelig: ‘rapport’ vindt ‘Jaar_Rapport.pdf’.\n- Meerdere woorden moeten allemaal in de naam voorkomen: ‘factuur 2024’.\n- * en ? zijn jokertekens op de hele naam: ‘*.iso’ vindt alle ISO-images, ‘IMG_????.jpg’ komt overeen met IMG_0001.jpg.\n\nDe resultaten vervangen de lijst met extensies, gesorteerd op grootte, met hun totale grootte. In de kaart wordt al het andere gedimd. Klik op een resultaat om het in de boom en de kaart te selecteren; dubbelklik of Enter gaat naar de boom. Rechtsklik, Del en Ctrl+C werken zoals gewoonlijk. Esc wist de zoekopdracht.",
+
   "Help.actions.Title": "Acties op bestanden",
   "Help.actions.Body": "Klik met de rechtermuisknop op een item in de boomstructuur of de kaart om het contextmenu te openen:\n\n- Openen, Weergeven in Verkenner, Pad kopiëren, PowerShell hier openen.\n- Vernieuwen: scant de map opnieuw nadat je die buiten de app hebt gewijzigd (F5).\n- Deze map in de kaart tonen: zoomt de kaart erop in.\n- Naar de Prullenbak verplaatsen (Del) of Permanent verwijderen (Shift+Del). Een bevestiging toont altijd wat er wordt verwijderd en hoe groot het is.\n\nNa een verwijdering worden de boomstructuur, de kaart en de extensies bijgewerkt zonder nieuwe scan.",
 
@@ -245,7 +256,7 @@
   "Help.settings.Body": "- De wereldbolknop in de werkbalk wijzigt de taal met één klik. De hele interface, inclusief deze help, wisselt direct. Standaard wordt de taal van Windows gebruikt.\n- De zon-/maanknop schakelt tussen donkere en lichte modus. Standaard wordt het Windows-thema gevolgd.\n\nDeze keuzes worden opgeslagen in %LOCALAPPDATA%\\MyDiskScanner\\settings.json.",
 
   "Help.shortcuts.Title": "Sneltoetsen",
-  "Help.shortcuts.Body": "Ctrl+O | Nieuwe scan\nF5 | De geselecteerde map vernieuwen\nF6 | Vrije ruimte tonen / verbergen\n→ / ← | Uitvouwen / samenvouwen (of naar de bovenliggende map)\nEnter | Uitvouwen of openen\nDel / Shift+Del | Prullenbak / permanente verwijdering (met bevestiging)\nCtrl+C / Ctrl+E | Het pad kopiëren / Verkenner\nCtrl+L | Venster Opruimen\nF1 | Help\nBackspace | Kaart: één niveau omhoog\nDubbelklik op de kaart | Inzoomen op de map\nEsc | De scan stoppen / de markering annuleren / het zoomen verlaten",
+  "Help.shortcuts.Body": "Ctrl+O | Nieuwe scan\nCtrl+F | Zoeken op naam\nF5 | De geselecteerde map vernieuwen\nF6 | Vrije ruimte tonen / verbergen\n→ / ← | Uitvouwen / samenvouwen (of naar de bovenliggende map)\nEnter | Uitvouwen of openen\nDel / Shift+Del | Prullenbak / permanente verwijdering (met bevestiging)\nCtrl+C / Ctrl+E | Het pad kopiëren / Verkenner\nCtrl+L | Venster Opruimen\nF1 | Help\nBackspace | Kaart: één niveau omhoog\nDubbelklik op de kaart | Inzoomen op de map\nEsc | De scan stoppen / de markering annuleren / het zoomen verlaten",
 
   "Help.performance.Title": "Waarom het snel blijft",
   "Help.performance.Body": "- Afgevlakte, gevirtualiseerde boomstructuur: grote invoegingen en verwijderingen sturen één melding in plaats van één per rij.\n- Lichte toegankelijkheidslaag: alleen de zichtbare rijen worden beschikbaar gesteld, waardoor scrollen soepel blijft bij lijsten met honderdduizenden items.\n- Door het scherm begrensde kaart: rechthoeken kleiner dan een pixel worden nooit in detail getekend.\n- Compact geheugenmodel: miljoenen items passen in het geheugen (het gebruikte geheugen wordt rechtsonder getoond).\n- Algemene foutafhandeling: een onverwachte fout toont een bericht in plaats van de app te sluiten.",

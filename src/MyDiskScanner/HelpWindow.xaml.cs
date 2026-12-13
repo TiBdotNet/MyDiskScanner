@@ -29,6 +29,7 @@ public partial class HelpWindow : Window
         new("map", ""),
         new("sizes", ""),
         new("extensions", ""),
+        new("search", "\uE721"),
         new("actions", ""),
         new("cleanup", ""),
         new("settings", ""),

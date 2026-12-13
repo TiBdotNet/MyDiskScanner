@@ -1,12 +1,12 @@
 ; Installeur Windows de MyDiskScanner (Inno Setup 6.3 ou plus récent)
 ;
 ; Compilation (après dotnet publish) :
-;   iscc /DAppVersion=1.0.0 /DArch=x64 /DPublishDir=..\publish\win-x64 installer\MyDiskScanner.iss
+;   iscc /DAppVersion=1.2.0 /DArch=x64 /DPublishDir=..\publish\win-x64 installer\MyDiskScanner.iss
 ;
 ; Arch : x64 ou arm64. Le setup est écrit dans OutputDir (dist\ par défaut).
 
 #ifndef AppVersion
-  #define AppVersion "1.0.0"
+  #define AppVersion "1.2.0"
 #endif
 #ifndef Arch
   #define Arch "x64"

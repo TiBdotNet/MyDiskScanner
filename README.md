@@ -29,7 +29,7 @@ To update, just run the new installer. To uninstall: Settings → Apps.
 On first launch, Windows SmartScreen may show "Windows protected your PC", because the files are not signed. Click "More info", then "Run anyway". The release's `SHA256SUMS.txt` file lets you verify the download:
 
 ```powershell
-Get-FileHash .\MyDiskScanner-1.0.0-win-x64.zip -Algorithm SHA256
+Get-FileHash .\MyDiskScanner-1.2.0-win-x64.zip -Algorithm SHA256
 ```
 
 ## Screenshots
@@ -53,6 +53,7 @@ Get-FileHash .\MyDiskScanner-1.0.0-win-x64.zip -Algorithm SHA256
 - **Fast, parallel scanning**: `FileSystemEnumerable` (large buffers, no `FileInfo` allocations), multi-threaded traversal. Can be cancelled at any time (Esc); partial results stay on screen.
 - **Virtualized tree**: only visible rows exist on screen. A folder with 250,000 files opens in about 0.2 s, and scrolling stays at about 10 ms per frame.
 - **Cushion treemap** (squarified + cushion shading), computed off the UI thread. Its cost depends on the number of pixels, not the number of files.
+- **Search by name** (Ctrl+F): finds files and folders in the scan results as you type, without reading the disk again. Several words must all match; `*` and `?` are wildcards (`*.iso`). Results are sorted by size with their total, and the map dims everything else.
 - **Per-extension statistics** using the map's colors. Click an extension to highlight it in the map.
 - **Actions** (right-click): open, show in Explorer, copy path, PowerShell here, refresh a folder, zoom the map, send to Recycle Bin, delete permanently.
 - **Clean up** ("Clean up" button, Ctrl+L): a dedicated window lists what can be deleted to free up space, grouped by category with a confidence level:
@@ -112,7 +113,7 @@ dotnet publish src/MyDiskScanner -c Release -r win-x64 --self-contained -p:Publi
 Installer (requires Inno Setup 6.3 or later), after the previous command:
 
 ```powershell
-iscc /DAppVersion=1.0.0 /DArch=x64 /DPublishDir=..\publish installer\MyDiskScanner.iss
+iscc /DAppVersion=1.2.0 /DArch=x64 /DPublishDir=..\publish installer\MyDiskScanner.iss
 ```
 
 ## Publishing a new release

@@ -46,6 +46,14 @@ public partial class MainWindow : Window, ICleanupHost
     bool _suppressExtSelection;
     List<ExtStat> _extStats = new();
     CleanupWindow? _cleanup;
+    readonly DispatcherTimer _searchTimer;
+    CancellationTokenSource? _searchCts;
+    FileSearch.Result? _searchResult;
+    /// <summary>Résultats de la recherche active, pour la carte (null : pas de recherche).</summary>
+    HashSet<FsNode>? _searchSet;
+    bool _suppressSearchSelection;
+    /// <summary>Nombre maximal de lignes affichées (les plus grosses) ; la carte montre toutes les correspondances.</summary>
+    const int SearchDisplayLimit = 1000;
 
     public MainWindow()
     {
@@ -68,6 +76,10 @@ public partial class MainWindow : Window, ICleanupHost
 
         TreeList.ContextMenu = BuildContextMenu();
         Treemap.ContextMenu = BuildContextMenu();
+        SearchList.ContextMenu = BuildContextMenu();
+
+        _searchTimer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(250) };
+        _searchTimer.Tick += (_, _) => _ = RunSearchAsync();
 
         _scanTimer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(100) };
         _scanTimer.Tick += (_, _) => UpdateScanProgress();
@@ -281,6 +293,8 @@ public partial class MainWindow : Window, ICleanupHost
     CancellationTokenSource BeginScanUi(string title, long expected, Scanner scanner)
     {
         _scanning = true;
+        _searchTimer.Stop();
+        _searchCts?.Cancel(); // l'arbre va changer pendant l'analyse
         _scanCts = new CancellationTokenSource();
         _scanner = scanner;
         _scanExpected = expected;
@@ -574,6 +588,7 @@ public partial class MainWindow : Window, ICleanupHost
         UpdateMapPath();
         UpdateCommands();
         _cleanup?.Reload();
+        RestartSearch();
     }
 
     // ───────────────────────────── Extensions & couleurs ─────────────────────────────
@@ -607,6 +622,7 @@ public partial class MainWindow : Window, ICleanupHost
     {
         var colors = _extColors;
         var hl = _highlightExt;
+        var found = _searchSet;
         int bg = ToRgb(ThemeManager.GetColor("TreemapBgBrush"));
         Treemap.BackgroundColor = bg;
         Treemap.Colorizer = n =>
@@ -614,7 +630,9 @@ public partial class MainWindow : Window, ICleanupHost
             int c = n.IsDirectory ? Palette.Directory
                 : n.IsFreeSpace ? Palette.FreeSpace
                 : n.Ext != null && colors.TryGetValue(n.Ext, out var v) ? v : Palette.Other;
-            if (hl != null && (n.IsDirectory || n.Ext != hl)) c = Palette.Dim(c, bg);
+            bool dim = (hl != null && (n.IsDirectory || n.Ext != hl))
+                       || (found != null && !FileSearch.IsInResults(n, found));
+            if (dim) c = Palette.Dim(c, bg);
             return c;
         };
     }
@@ -807,6 +825,8 @@ public partial class MainWindow : Window, ICleanupHost
         UpdateSortHeaders();
         TreeList.ContextMenu = BuildContextMenu();
         Treemap.ContextMenu = BuildContextMenu();
+        SearchList.ContextMenu = BuildContextMenu();
+        UpdateSearchSummary();
         if (StartPanel.Visibility == Visibility.Visible && !_scanning)
         {
             var selected = _drives.Where(d => d.IsSelected).Select(d => d.Root).ToHashSet();
@@ -929,6 +949,165 @@ public partial class MainWindow : Window, ICleanupHost
         return result with { Freed = freed };
     }
 
+    // ───────────────────────────── Recherche par nom ─────────────────────────────
+
+    string SearchQuery => SearchBox.Text.Trim();
+
+    void FocusSearch()
+    {
+        if (!SearchBorder.IsEnabled) return;
+        SearchBox.Focus();
+        SearchBox.SelectAll();
+    }
+
+    void SearchBox_TextChanged(object sender, TextChangedEventArgs e)
+    {
+        bool empty = SearchBox.Text.Length == 0;
+        SearchPlaceholder.Visibility = empty ? Visibility.Visible : Visibility.Collapsed;
+        SearchClearButton.Visibility = empty ? Visibility.Collapsed : Visibility.Visible;
+        _searchTimer.Stop();
+        if (SearchQuery.Length == 0) ClearSearchResults();
+        else _searchTimer.Start(); // on attend une courte pause dans la frappe
+    }
+
+    void SearchBox_FocusChanged(object sender, KeyboardFocusChangedEventArgs e) =>
+        SearchBorder.SetResourceReference(Border.BorderBrushProperty, SearchBox.IsKeyboardFocusWithin ? "AccentBrush" : "DividerBrush");
+
+    void SearchClear_Click(object sender, RoutedEventArgs e)
+    {
+        SearchBox.Clear();
+        SearchBox.Focus();
+    }
+
+    void SearchBox_PreviewKeyDown(object sender, KeyEventArgs e)
+    {
+        switch (e.Key)
+        {
+            case Key.Escape:
+                if (SearchBox.Text.Length > 0) SearchBox.Clear();
+                else TreeList.Focus();
+                e.Handled = true;
+                break;
+            case Key.Enter:
+                if (_searchTimer.IsEnabled) _ = RunSearchAsync(focusResults: true); // sans attendre la pause
+                else FocusSearchResults();
+                e.Handled = true;
+                break;
+            case Key.Down:
+                FocusSearchResults();
+                e.Handled = true;
+                break;
+        }
+    }
+
+    /// <summary>Relance la recherche active après une modification de l'arbre (analyse, suppression, mesure…).</summary>
+    void RestartSearch()
+    {
+        if (SearchQuery.Length > 0 && !_scanning) _ = RunSearchAsync();
+    }
+
+    async Task RunSearchAsync(bool focusResults = false)
+    {
+        _searchTimer.Stop();
+        _searchCts?.Cancel();
+        var root = _root;
+        var match = FileSearch.CreateMatcher(SearchQuery);
+        if (root == null || match == null || _scanning) return;
+
+        var cts = new CancellationTokenSource();
+        _searchCts = cts;
+        ShowSearchPanel(true);
+        if (_searchResult == null) SearchSummary.Text = Loc.T("Search.Searching");
+
+        FileSearch.Result res;
+        try { res = await Task.Run(() => FileSearch.Run(root, match, cts.Token), cts.Token); }
+        catch (OperationCanceledException) { return; }
+        if (cts.IsCancellationRequested || root != _root) return;
+
+        _searchResult = res;
+        _searchSet = res.Set;
+        var rows = res.Matches.Take(SearchDisplayLimit).Select(n => new SearchRow(n)).ToList();
+        _suppressSearchSelection = true;
+        SearchList.ItemsSource = rows;
+        SearchList.SelectedItem = rows.FirstOrDefault(r => r.Node == _selected);
+        _suppressSearchSelection = false;
+        UpdateSearchSummary();
+        UpdateColorizer();
+        Treemap.Render();
+        if (focusResults) FocusSearchResults();
+    }
+
+    void ClearSearchResults()
+    {
+        _searchCts?.Cancel();
+        bool hadResults = _searchSet != null;
+        _searchResult = null;
+        _searchSet = null;
+        SearchList.ItemsSource = null;
+        ShowSearchPanel(false);
+        if (hadResults)
+        {
+            UpdateColorizer();
+            Treemap.Render();
+        }
+    }
+
+    void ShowSearchPanel(bool show)
+    {
+        SearchPanel.Visibility = show ? Visibility.Visible : Visibility.Collapsed;
+        ExtList.Visibility = show ? Visibility.Collapsed : Visibility.Visible;
+    }
+
+    void UpdateSearchSummary()
+    {
+        SearchSizeCol.Header = Loc.T(FsNode.UsePhysical ? "Col.Physical" : "Col.Logical");
+        var r = _searchResult;
+        if (r == null) return;
+        int n = r.Matches.Count;
+        SearchSummary.Text = n == 0 ? Loc.F("Search.NoResults", SearchQuery)
+            : n > SearchDisplayLimit ? Loc.F("Search.ResultsCapped", Fmt.Count(n), Fmt.Size(r.Weight), Fmt.Count(SearchDisplayLimit))
+            : Loc.F("Search.Results", Fmt.Count(n), Fmt.Size(r.Weight));
+    }
+
+    void FocusSearchResults()
+    {
+        if (SearchList.Items.Count == 0) return;
+        if (SearchList.SelectedIndex < 0) SearchList.SelectedIndex = 0;
+        var item = SearchList.SelectedItem;
+        SearchList.ScrollIntoView(item);
+        Dispatcher.BeginInvoke(() =>
+        {
+            if (SearchList.ItemContainerGenerator.ContainerFromItem(item) is ListViewItem li) li.Focus();
+        }, DispatcherPriority.Loaded);
+    }
+
+    void SearchList_SelectionChanged(object sender, SelectionChangedEventArgs e)
+    {
+        if (_suppressSearchSelection || SearchList.SelectedItem is not SearchRow row) return;
+        SelectNode(row.Node); // l'arbre et la carte suivent
+    }
+
+    void SearchList_MouseDoubleClick(object sender, MouseButtonEventArgs e)
+    {
+        if (e.OriginalSource is DependencyObject d && ItemsControl.ContainerFromElement(SearchList, d) is ListViewItem { DataContext: SearchRow row })
+            SelectNode(row.Node, focus: true);
+    }
+
+    void SearchList_PreviewKeyDown(object sender, KeyEventArgs e)
+    {
+        if (SearchList.SelectedItem is not SearchRow row) return;
+        if (e.Key == Key.Enter)
+        {
+            SelectNode(row.Node, focus: true);
+            e.Handled = true;
+        }
+        else if (e.Key == Key.Up && SearchList.SelectedIndex == 0)
+        {
+            FocusSearch();
+            e.Handled = true;
+        }
+    }
+
     // ───────────────────────────── Barre d'outils / clavier ─────────────────────────────
 
     void Refresh_Click(object sender, RoutedEventArgs e) => _ = RescanAsync(_selected ?? _root);
@@ -948,6 +1127,9 @@ public partial class MainWindow : Window, ICleanupHost
 
         if (ctrl && e.Key == Key.O) { ShowStartPanel(); e.Handled = true; return; }
         if (e.Key == Key.F1) { OpenHelp(); e.Handled = true; return; }
+        if (ctrl && e.Key == Key.F) { FocusSearch(); e.Handled = true; return; }
+        // La zone de recherche garde ses touches (Retour arrière, Suppr, Ctrl+C…) : voir SearchBox_PreviewKeyDown.
+        if (SearchBox.IsKeyboardFocusWithin) return;
 
         if (StartPanel.Visibility == Visibility.Visible)
         {
@@ -989,6 +1171,7 @@ public partial class MainWindow : Window, ICleanupHost
                 break;
             case Key.Escape:
                 if (ExtList.SelectedItem != null) ExtList.SelectedItem = null;
+                else if (SearchBox.Text.Length > 0) SearchBox.Clear();
                 else if (_mapRoot != _root) ZoomMapTo(_root);
                 e.Handled = true;
                 break;
@@ -1004,6 +1187,8 @@ public partial class MainWindow : Window, ICleanupHost
         ExplorerButton.IsEnabled = ready && _selected is { IsSynthetic: false };
         DeleteButton.IsEnabled = ready && CanDelete(_selected);
         CleanupButton.IsEnabled = ready;
+        SearchBorder.IsEnabled = ready;
+        SearchBorder.Opacity = ready ? 1 : 0.5;
     }
 
     // ───────────────────────────── Thème ─────────────────────────────

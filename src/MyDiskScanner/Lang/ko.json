@@ -27,6 +27,8 @@
   "Toolbar.Logical.Tip": "논리 크기: 파일에 선언된 크기로, 파일 탐색기의 “크기”와 같습니다.",
   "Toolbar.FreeSpace": "여유 공간",
   "Toolbar.FreeSpace.Tip": "각 드라이브의 여유 공간을 트리와 맵에 타일로 표시합니다 (F6).",
+  "Toolbar.Search.Placeholder": "검색 (Ctrl+F)",
+  "Toolbar.Search.Tip": "검사 결과에서 이름으로 파일과 폴더를 찾습니다. 여러 단어는 모두 일치해야 하며, * 와 ? 는 와일드카드입니다 (예: *.iso).",
   "Toolbar.ThemeLight": "밝은 모드로 전환",
   "Toolbar.ThemeDark": "어두운 모드로 전환",
   "Toolbar.Language.Tip": "언어 변경",
@@ -40,11 +42,17 @@
   "Col.Files": "파일 수",
   "Col.Modified": "수정한 날짜",
   "Col.Extension": "확장명",
+  "Col.Folder": "폴더",
   "Tree.AccessDenied": "(액세스 거부됨)",
   "Tree.FreeSpace": "<여유 공간>",
   "Tree.SizesDiffer.Tip": "논리 크기가 실제 사용 공간보다 훨씬 큼 (스파스, 압축 또는 클라우드 파일)",
   "Ext.None": "(확장명 없음)",
   "Ext.List.Tip": "확장명을 클릭하면 맵에서 강조 표시됩니다 (Esc로 취소)",
+  "Search.Clear.Tip": "검색 지우기 (Esc)",
+  "Search.Searching": "검색 중…",
+  "Search.Results": "결과: {0} · {1}",
+  "Search.ResultsCapped": "결과: {0} · {1} · 가장 큰 {2}개 표시",
+  "Search.NoResults": "“{0}”에 대한 결과 없음",
 
   "Map.Up": "위로",
   "Map.Up.Tip": "맵에서 한 단계 위로 (Backspace)",
@@ -235,6 +243,9 @@
   "Help.extensions.Title": "파일 형식",
   "Help.extensions.Body": "오른쪽 위 목록은 확장명별로 사용된 공간의 합계를 비율 및 파일 수와 함께 보여 줍니다. 주요 확장명에는 고유한 색상이 있으며, 맵에서도 같은 색상이 사용됩니다.\n\n- 확장명을 클릭하면 해당 파일이 맵에서 강조 표시되고 나머지는 흐려집니다.\n- Esc 키를 누르거나 다시 클릭하면 강조 표시가 취소됩니다.",
 
+  "Help.search.Title": "이름으로 검색",
+  "Help.search.Body": "도구 모음의 검색 상자(Ctrl+F)는 마지막 검사 결과에서 이름으로 파일과 폴더를 찾습니다. 디스크를 다시 읽지 않으므로 파일이 수백만 개여도 입력하는 동안 결과가 나타납니다.\n\n- 단어는 대소문자 구분 없이 이름의 어느 위치에서나 검색됩니다: “report”로 “Annual_Report.pdf”를 찾습니다.\n- 여러 단어는 모두 이름에 포함되어야 합니다: “invoice 2024”.\n- * 와 ? 는 전체 이름에 대한 와일드카드입니다: “*.iso”는 모든 ISO 이미지를, “IMG_????.jpg”는 IMG_0001.jpg와 일치합니다.\n\n결과는 확장자 목록 대신 크기순으로 총 크기와 함께 표시됩니다. 지도에서는 나머지가 모두 흐리게 표시됩니다. 결과를 클릭하면 트리와 지도에서 선택되고, 두 번 클릭하거나 Enter를 누르면 트리로 이동합니다. 오른쪽 클릭, Del, Ctrl+C는 평소처럼 작동합니다. Esc로 검색을 지웁니다.",
+
   "Help.actions.Title": "파일 작업",
   "Help.actions.Body": "트리 또는 맵에서 항목을 마우스 오른쪽 단추로 클릭하면 바로 가기 메뉴가 열립니다.\n\n- 열기, 파일 탐색기에서 보기, 경로 복사, 여기서 PowerShell 열기.\n- 새로 고침: 앱 밖에서 폴더를 변경한 후 해당 폴더를 다시 검사합니다 (F5).\n- 맵에서 이 폴더 보기: 맵을 해당 폴더로 확대합니다.\n- 휴지통으로 이동 (Del) 또는 영구 삭제 (Shift+Del). 확인 대화 상자에는 항상 삭제될 항목과 그 크기가 표시됩니다.\n\n삭제 후에는 다시 검사하지 않아도 트리, 맵, 확장명이 업데이트됩니다.",
 
@@ -245,7 +256,7 @@
   "Help.settings.Body": "- 도구 모음의 지구본 단추로 한 번의 클릭으로 언어를 변경합니다. 이 도움말을 포함한 전체 인터페이스가 즉시 전환됩니다. 기본적으로 Windows 언어가 사용됩니다.\n- 해 / 달 단추로 어두운 모드와 밝은 모드를 전환합니다. 기본적으로 Windows 테마를 따릅니다.\n\n이러한 선택은 %LOCALAPPDATA%\\MyDiskScanner\\settings.json에 저장됩니다.",
 
   "Help.shortcuts.Title": "키보드 바로 가기",
-  "Help.shortcuts.Body": "Ctrl+O | 새 검사\nF5 | 선택한 폴더 새로 고침\nF6 | 여유 공간 표시 / 숨기기\n→ / ← | 펼치기 / 접기 (또는 상위로 이동)\nEnter | 펼치기 또는 열기\nDel / Shift+Del | 휴지통 / 영구 삭제 (확인 포함)\nCtrl+C / Ctrl+E | 경로 복사 / 파일 탐색기\nCtrl+L | 정리 창\nF1 | 도움말\nBackspace | 맵: 한 단계 위로\n맵에서 두 번 클릭 | 폴더 확대\nEsc | 검사 중지 / 강조 표시 취소 / 확대 종료",
+  "Help.shortcuts.Body": "Ctrl+O | 새 검사\nCtrl+F | 이름으로 검색\nF5 | 선택한 폴더 새로 고침\nF6 | 여유 공간 표시 / 숨기기\n→ / ← | 펼치기 / 접기 (또는 상위로 이동)\nEnter | 펼치기 또는 열기\nDel / Shift+Del | 휴지통 / 영구 삭제 (확인 포함)\nCtrl+C / Ctrl+E | 경로 복사 / 파일 탐색기\nCtrl+L | 정리 창\nF1 | 도움말\nBackspace | 맵: 한 단계 위로\n맵에서 두 번 클릭 | 폴더 확대\nEsc | 검사 중지 / 강조 표시 취소 / 확대 종료",
 
   "Help.performance.Title": "빠르게 유지되는 이유",
   "Help.performance.Body": "- 평면화된 가상화 트리: 대량 삽입과 삭제도 행마다가 아니라 한 번만 알립니다.\n- 가벼운 접근성 계층: 보이는 행만 노출하므로 수십만 개 항목의 목록에서도 스크롤이 부드럽습니다.\n- 화면 크기에 맞춘 맵: 1픽셀보다 작은 사각형은 자세히 그리지 않습니다.\n- 간결한 메모리 모델: 수백만 개의 항목이 메모리에 들어갑니다 (사용 중인 메모리는 오른쪽 아래에 표시됩니다).\n- 전역 오류 처리기: 예기치 않은 오류가 발생해도 앱을 닫지 않고 메시지를 표시합니다.",

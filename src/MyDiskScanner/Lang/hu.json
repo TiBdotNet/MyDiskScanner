@@ -27,6 +27,8 @@
   "Toolbar.Logical.Tip": "Logikai méret: a fájlok megadott mérete, ahogyan a Fájlkezelő mutatja („Méret”).",
   "Toolbar.FreeSpace": "Szabad hely",
   "Toolbar.FreeSpace.Tip": "Az egyes meghajtók szabad helyének megjelenítése csempeként a fában és a térképen (F6).",
+  "Toolbar.Search.Placeholder": "Keresés (Ctrl+F)",
+  "Toolbar.Search.Tip": "Fájlok és mappák keresése név szerint a vizsgálat eredményeiben. Minden szónak egyeznie kell; a * és a ? helyettesítő karakter (pl. *.iso).",
   "Toolbar.ThemeLight": "Váltás világos módra",
   "Toolbar.ThemeDark": "Váltás sötét módra",
   "Toolbar.Language.Tip": "Nyelv módosítása",
@@ -40,11 +42,17 @@
   "Col.Files": "Fájlok",
   "Col.Modified": "Módosítva",
   "Col.Extension": "Kiterjesztés",
+  "Col.Folder": "Mappa",
   "Tree.AccessDenied": "(hozzáférés megtagadva)",
   "Tree.FreeSpace": "<Szabad hely>",
   "Tree.SizesDiffer.Tip": "A logikai méret jóval nagyobb a ténylegesen felhasznált helynél (ritka, tömörített vagy felhőbeli fájl)",
   "Ext.None": "(nincs kiterjesztés)",
   "Ext.List.Tip": "Kattintson egy kiterjesztésre a térképen való kiemeléséhez (Esc: mégse)",
+  "Search.Clear.Tip": "Keresés törlése (Esc)",
+  "Search.Searching": "Keresés…",
+  "Search.Results": "Találatok: {0} · {1}",
+  "Search.ResultsCapped": "Találatok: {0} · {1} · a {2} legnagyobb látható",
+  "Search.NoResults": "Nincs találat erre: „{0}”",
 
   "Map.Up": "Fel",
   "Map.Up.Tip": "Egy szinttel feljebb lépés a térképen (Backspace)",
@@ -235,6 +243,9 @@
   "Help.extensions.Title": "Fájltípusok",
   "Help.extensions.Body": "A jobb felső lista összesíti az egyes kiterjesztések által felhasznált helyet, az arányukkal és a fájlok számával. A legfontosabb kiterjesztéseknek saját színük van, amelyet a térkép is használ.\n\n- Kattintson egy kiterjesztésre a fájljainak kiemeléséhez a térképen: minden más elhalványul.\n- Nyomja meg az Esc billentyűt, vagy kattintson rá újra a kiemelés megszüntetéséhez.",
 
+  "Help.search.Title": "Keresés név szerint",
+  "Help.search.Body": "Az eszköztár keresőmezője (Ctrl+F) név szerint keres fájlokat és mappákat a legutóbbi vizsgálatban. A lemez nem kerül újraolvasásra, így a találatok gépelés közben megjelennek, akár több millió fájl között is.\n\n- Egy szót a név bármely részén keres, kis- és nagybetűtől függetlenül: a „jelentes” megtalálja az „Eves_Jelentes.pdf” fájlt.\n- Több szó esetén mindegyiknek szerepelnie kell a névben: „szamla 2024”.\n- A * és a ? a teljes névre vonatkozó helyettesítő karakter: a „*.iso” minden ISO-lemezképet megtalál, az „IMG_????.jpg” illeszkedik az IMG_0001.jpg-re.\n\nA találatok a kiterjesztések listájának helyére kerülnek, méret szerint rendezve, összesített mérettel. A térképen minden más elhalványul. Kattintson egy találatra, hogy kijelölje a fában és a térképen; dupla kattintás vagy Enter a fára ugrik. A jobb gomb, a Del és a Ctrl+C a szokásos módon működik. Az Esc törli a keresést.",
+
   "Help.actions.Title": "Műveletek fájlokkal",
   "Help.actions.Body": "Kattintson jobb gombbal egy elemre a fában vagy a térképen a helyi menü megnyitásához:\n\n- Megnyitás, Megjelenítés a Fájlkezelőben, Útvonal másolása, PowerShell megnyitása itt.\n- Frissítés: újra megvizsgálja a mappát, miután az alkalmazáson kívül módosította (F5).\n- Mappa megjelenítése a térképen: ráközelít a mappára a térképen.\n- Áthelyezés a Lomtárba (Del) vagy Végleges törlés (Shift+Del). A megerősítés mindig megmutatja, mi törlődik és mekkora.\n\nTörlés után a fa, a térkép és a kiterjesztések új vizsgálat nélkül frissülnek.",
 
@@ -245,7 +256,7 @@
   "Help.settings.Body": "- Az eszköztár földgömb gombja egy kattintással módosítja a nyelvet. A teljes felület, ezt a súgót is beleértve, azonnal átvált. Alapértelmezés szerint a Windows nyelvét használja.\n- A nap / hold gomb vált a sötét és a világos mód között. Alapértelmezés szerint a Windows témáját követi.\n\nEzek a beállítások a következő fájlba kerülnek: %LOCALAPPDATA%\\MyDiskScanner\\settings.json.",
 
   "Help.shortcuts.Title": "Billentyűparancsok",
-  "Help.shortcuts.Body": "Ctrl+O | Új vizsgálat\nF5 | A kijelölt mappa frissítése\nF6 | Szabad hely megjelenítése / elrejtése\n→ / ← | Kibontás / összecsukás (vagy ugrás a szülőmappára)\nEnter | Kibontás vagy megnyitás\nDel / Shift+Del | Lomtár / végleges törlés (megerősítéssel)\nCtrl+C / Ctrl+E | Útvonal másolása / Fájlkezelő\nCtrl+L | Tisztítás ablak\nF1 | Súgó\nBackspace | Térkép: egy szinttel feljebb\nDupla kattintás a térképen | Ráközelítés a mappára\nEsc | Vizsgálat leállítása / kiemelés megszüntetése / kilépés a nagyításból",
+  "Help.shortcuts.Body": "Ctrl+O | Új vizsgálat\nCtrl+F | Keresés név szerint\nF5 | A kijelölt mappa frissítése\nF6 | Szabad hely megjelenítése / elrejtése\n→ / ← | Kibontás / összecsukás (vagy ugrás a szülőmappára)\nEnter | Kibontás vagy megnyitás\nDel / Shift+Del | Lomtár / végleges törlés (megerősítéssel)\nCtrl+C / Ctrl+E | Útvonal másolása / Fájlkezelő\nCtrl+L | Tisztítás ablak\nF1 | Súgó\nBackspace | Térkép: egy szinttel feljebb\nDupla kattintás a térképen | Ráközelítés a mappára\nEsc | Vizsgálat leállítása / kiemelés megszüntetése / kilépés a nagyításból",
 
   "Help.performance.Title": "Miért marad gyors",
   "Help.performance.Body": "- Lapított, virtualizált fa: a nagy beszúrások és törlések egyetlen értesítést küldenek soronkénti értesítés helyett.\n- Könnyű kisegítő réteg: csak a látható sorok érhetők el, ami gördülékeny görgetést biztosít több százezer elemes listákon.\n- Képernyőhöz igazított térkép: a pixelnél kisebb téglalapokat soha nem rajzolja meg részletesen.\n- Kompakt memóriamodell: több millió bejegyzés fér el a memóriában (a felhasznált memória jobbra lent látható).\n- Globális hibakezelő: váratlan hiba esetén üzenetet jelenít meg az alkalmazás bezárása helyett.",

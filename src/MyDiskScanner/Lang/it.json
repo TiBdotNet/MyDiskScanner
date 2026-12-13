@@ -27,6 +27,8 @@
   "Toolbar.Logical.Tip": "Dimensione logica: la dimensione dichiarata dei file, come mostrata da Esplora file (“Dimensioni”).",
   "Toolbar.FreeSpace": "Spazio libero",
   "Toolbar.FreeSpace.Tip": "Mostra lo spazio libero di ogni unità come una casella nell'albero e nella mappa (F6).",
+  "Toolbar.Search.Placeholder": "Cerca (Ctrl+F)",
+  "Toolbar.Search.Tip": "Trova file e cartelle per nome nei risultati dell'analisi. Tutte le parole devono corrispondere; * e ? sono caratteri jolly (es. *.iso).",
   "Toolbar.ThemeLight": "Passa alla modalità chiara",
   "Toolbar.ThemeDark": "Passa alla modalità scura",
   "Toolbar.Language.Tip": "Cambia la lingua",
@@ -40,11 +42,17 @@
   "Col.Files": "File",
   "Col.Modified": "Modificato",
   "Col.Extension": "Estensione",
+  "Col.Folder": "Cartella",
   "Tree.AccessDenied": "(accesso negato)",
   "Tree.FreeSpace": "<Spazio libero>",
   "Tree.SizesDiffer.Tip": "Dimensione logica molto maggiore dello spazio effettivamente usato (file sparso, compresso o nel cloud)",
   "Ext.None": "(nessuna estensione)",
   "Ext.List.Tip": "Fai clic su un'estensione per evidenziarla nella mappa (Esc per annullare)",
+  "Search.Clear.Tip": "Cancella la ricerca (Esc)",
+  "Search.Searching": "Ricerca…",
+  "Search.Results": "Risultati: {0} · {1}",
+  "Search.ResultsCapped": "Risultati: {0} · {1} · elencati i {2} più grandi",
+  "Search.NoResults": "Nessun risultato per «{0}»",
 
   "Map.Up": "Su",
   "Map.Up.Tip": "Sali di un livello nella mappa (Backspace)",
@@ -235,6 +243,9 @@
   "Help.extensions.Title": "Tipi di file",
   "Help.extensions.Body": "L'elenco in alto a destra riporta il totale dello spazio usato da ciascuna estensione, con la sua quota e il numero di file. Le estensioni più importanti hanno un colore proprio, usato anche nella mappa.\n\n- Fai clic su un'estensione per evidenziarne i file nella mappa: tutto il resto viene attenuato.\n- Premi Esc o fai di nuovo clic su di essa per annullare l'evidenziazione.",
 
+  "Help.search.Title": "Ricerca per nome",
+  "Help.search.Body": "La casella di ricerca nella barra degli strumenti (Ctrl+F) trova file e cartelle per nome nell'ultima analisi. Il disco non viene riletto, quindi i risultati compaiono mentre scrivi, anche su milioni di file.\n\n- Una parola viene cercata in qualsiasi punto del nome, senza distinguere maiuscole: «report» trova «Report_Annuale.pdf».\n- Più parole devono comparire tutte nel nome: «fattura 2024».\n- * e ? sono caratteri jolly sull'intero nome: «*.iso» trova tutte le immagini ISO, «IMG_????.jpg» corrisponde a IMG_0001.jpg.\n\nI risultati sostituiscono l'elenco delle estensioni, ordinati per dimensione, con la dimensione totale. Nella mappa tutto il resto viene attenuato. Fai clic su un risultato per selezionarlo nell'albero e nella mappa; doppio clic o Invio porta all'albero. Clic destro, Canc e Ctrl+C funzionano come sempre. Esc cancella la ricerca.",
+
   "Help.actions.Title": "Azioni sui file",
   "Help.actions.Body": "Fai clic con il pulsante destro su un elemento dell'albero o della mappa per aprire il menu contestuale:\n\n- Apri, Mostra in Esplora file, Copia percorso, Apri PowerShell qui.\n- Aggiorna: analizza di nuovo la cartella dopo che l'hai modificata al di fuori dell'app (F5).\n- Mostra questa cartella nella mappa: ingrandisce la mappa su di essa.\n- Sposta nel Cestino (Canc) o Elimina definitivamente (Maiusc+Canc). Una conferma mostra sempre cosa verrà eliminato e le sue dimensioni.\n\nDopo un'eliminazione, albero, mappa ed estensioni vengono aggiornati senza una nuova analisi.",
 
@@ -245,7 +256,7 @@
   "Help.settings.Body": "- Il pulsante a forma di globo nella barra degli strumenti cambia la lingua con un clic. L'intera interfaccia, questa guida compresa, cambia subito. Per impostazione predefinita viene usata la lingua di Windows.\n- Il pulsante sole / luna passa dalla modalità scura a quella chiara. Per impostazione predefinita viene seguito il tema di Windows.\n\nQueste scelte vengono salvate in %LOCALAPPDATA%\\MyDiskScanner\\settings.json.",
 
   "Help.shortcuts.Title": "Scelte rapide da tastiera",
-  "Help.shortcuts.Body": "Ctrl+O | Nuova analisi\nF5 | Aggiorna la cartella selezionata\nF6 | Mostra / nascondi lo spazio libero\n→ / ← | Espandi / comprimi (o vai al padre)\nInvio | Espandi o apri\nCanc / Maiusc+Canc | Cestino / eliminazione definitiva (con conferma)\nCtrl+C / Ctrl+E | Copia il percorso / Esplora file\nCtrl+L | Finestra Pulisci\nF1 | Guida\nBackspace | Mappa: sali di un livello\nDoppio clic sulla mappa | Ingrandisci la cartella\nEsc | Interrompi l'analisi / annulla l'evidenziazione / esci dallo zoom",
+  "Help.shortcuts.Body": "Ctrl+O | Nuova analisi\nCtrl+F | Cerca per nome\nF5 | Aggiorna la cartella selezionata\nF6 | Mostra / nascondi lo spazio libero\n→ / ← | Espandi / comprimi (o vai al padre)\nInvio | Espandi o apri\nCanc / Maiusc+Canc | Cestino / eliminazione definitiva (con conferma)\nCtrl+C / Ctrl+E | Copia il percorso / Esplora file\nCtrl+L | Finestra Pulisci\nF1 | Guida\nBackspace | Mappa: sali di un livello\nDoppio clic sulla mappa | Ingrandisci la cartella\nEsc | Interrompi l'analisi / annulla l'evidenziazione / esci dallo zoom",
 
   "Help.performance.Title": "Perché resta veloce",
   "Help.performance.Body": "- Albero appiattito e virtualizzato: grandi inserimenti ed eliminazioni inviano una sola notifica invece di una per riga.\n- Livello di accessibilità leggero: vengono esposte solo le righe visibili, il che mantiene fluido lo scorrimento su elenchi di centinaia di migliaia di elementi.\n- Mappa limitata allo schermo: i rettangoli più piccoli di un pixel non vengono mai disegnati nel dettaglio.\n- Modello di memoria compatto: milioni di voci stanno in memoria (la memoria usata è mostrata in basso a destra).\n- Gestore globale degli errori: un errore imprevisto mostra un messaggio invece di chiudere l'app.",

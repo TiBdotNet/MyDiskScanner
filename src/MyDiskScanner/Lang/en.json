@@ -27,6 +27,8 @@
   "Toolbar.Logical.Tip": "Logical size: the declared size of the files, as shown by File Explorer (“Size”).",
   "Toolbar.FreeSpace": "Free space",
   "Toolbar.FreeSpace.Tip": "Show each drive's free space as a tile in the tree and the map (F6).",
+  "Toolbar.Search.Placeholder": "Search (Ctrl+F)",
+  "Toolbar.Search.Tip": "Find files and folders by name in the scan results. Several words must all match; use * and ? as wildcards (e.g. *.iso).",
   "Toolbar.ThemeLight": "Switch to light mode",
   "Toolbar.ThemeDark": "Switch to dark mode",
   "Toolbar.Language.Tip": "Change the language",
@@ -40,11 +42,17 @@
   "Col.Files": "Files",
   "Col.Modified": "Modified",
   "Col.Extension": "Extension",
+  "Col.Folder": "Folder",
   "Tree.AccessDenied": "(access denied)",
   "Tree.FreeSpace": "<Free space>",
   "Tree.SizesDiffer.Tip": "Logical size much larger than the space actually used (sparse, compressed or cloud file)",
   "Ext.None": "(no extension)",
   "Ext.List.Tip": "Click an extension to highlight it in the map (Esc to cancel)",
+  "Search.Clear.Tip": "Clear the search (Esc)",
+  "Search.Searching": "Searching…",
+  "Search.Results": "Results: {0} · {1}",
+  "Search.ResultsCapped": "Results: {0} · {1} · the {2} largest are listed",
+  "Search.NoResults": "No results for “{0}”",
 
   "Map.Up": "Up",
   "Map.Up.Tip": "Go up one level in the map (Backspace)",
@@ -235,6 +243,9 @@
   "Help.extensions.Title": "File types",
   "Help.extensions.Body": "The list at the top right totals the space used by each extension, with its share and number of files. The most important extensions have their own color, also used in the map.\n\n- Click an extension to highlight its files in the map: everything else is dimmed.\n- Press Esc or click it again to cancel the highlight.",
 
+  "Help.search.Title": "Searching by name",
+  "Help.search.Body": "The search box in the toolbar (Ctrl+F) finds files and folders by name in the last scan. Nothing is read from the disk again, so results appear as you type, even on millions of files.\n\n- A word is searched anywhere in the name, ignoring case: “report” finds “Annual_Report.pdf”.\n- Several words must all appear in the name: “invoice 2024”.\n- * and ? are wildcards on the whole name: “*.iso” finds every ISO image, “IMG_????.jpg” matches IMG_0001.jpg.\n\nResults replace the extension list, sorted by size, with their total size. In the map, everything else is dimmed. Click a result to select it in the tree and the map; double-click or Enter goes to the tree. Right-click, Del and Ctrl+C work as usual. Esc clears the search.",
+
   "Help.actions.Title": "Actions on files",
   "Help.actions.Body": "Right-click an item in the tree or the map to open the context menu:\n\n- Open, Show in File Explorer, Copy path, Open PowerShell here.\n- Refresh: scans the folder again after you changed it outside the app (F5).\n- Show this folder in the map: zooms the map on it.\n- Send to the Recycle Bin (Del) or Delete permanently (Shift+Del). A confirmation always shows what will be deleted and its size.\n\nAfter a deletion, the tree, the map and the extensions are updated without a new scan.",
 
@@ -245,7 +256,7 @@
   "Help.settings.Body": "- The globe button in the toolbar changes the language in one click. The whole interface, including this help, switches immediately. By default, the language of Windows is used.\n- The sun / moon button switches between dark and light mode. By default, the Windows theme is followed.\n\nThese choices are saved in %LOCALAPPDATA%\\MyDiskScanner\\settings.json.",
 
   "Help.shortcuts.Title": "Keyboard shortcuts",
-  "Help.shortcuts.Body": "Ctrl+O | New scan\nF5 | Refresh the selected folder\nF6 | Show / hide free space\n→ / ← | Expand / collapse (or go to the parent)\nEnter | Expand or open\nDel / Shift+Del | Recycle Bin / permanent deletion (with confirmation)\nCtrl+C / Ctrl+E | Copy the path / File Explorer\nCtrl+L | Clean up window\nF1 | Help\nBackspace | Map: go up one level\nDouble-click on the map | Zoom into the folder\nEsc | Stop the scan / cancel the highlight / leave the zoom",
+  "Help.shortcuts.Body": "Ctrl+O | New scan\nCtrl+F | Search by name\nF5 | Refresh the selected folder\nF6 | Show / hide free space\n→ / ← | Expand / collapse (or go to the parent)\nEnter | Expand or open\nDel / Shift+Del | Recycle Bin / permanent deletion (with confirmation)\nCtrl+C / Ctrl+E | Copy the path / File Explorer\nCtrl+L | Clean up window\nF1 | Help\nBackspace | Map: go up one level\nDouble-click on the map | Zoom into the folder\nEsc | Stop the scan / cancel the highlight / leave the zoom",
 
   "Help.performance.Title": "Why it stays fast",
   "Help.performance.Body": "- Flattened, virtualized tree: large insertions and deletions send a single notification instead of one per row.\n- Lightweight accessibility layer: only the visible rows are exposed, which keeps scrolling smooth on lists of hundreds of thousands of items.\n- Screen-bounded map: rectangles smaller than a pixel are never drawn in detail.\n- Compact memory model: millions of entries fit in memory (the memory used is shown at the bottom right).\n- Global error handler: an unexpected error shows a message instead of closing the app.",

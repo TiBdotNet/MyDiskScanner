@@ -97,6 +97,30 @@
             </Button>
           </StackPanel>
         </Border>
+        <!-- Recherche par nom dans les résultats de l'analyse -->
+        <Border x:Name="SearchBorder" DockPanel.Dock="Right" Margin="0,0,10,0" Width="250" CornerRadius="8" VerticalAlignment="Center"
+                Background="{DynamicResource AppBackgroundBrush}" BorderBrush="{DynamicResource DividerBrush}" BorderThickness="1"
+                ToolTip="{l:Tr Toolbar.Search.Tip}">
+          <Grid>
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="Auto"/>
+              <ColumnDefinition Width="*"/>
+              <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <TextBlock Style="{StaticResource IconText}" Text="&#xE721;" Margin="10,0,6,0" Foreground="{DynamicResource SubtleTextBrush}"/>
+            <TextBlock x:Name="SearchPlaceholder" Grid.Column="1" Text="{l:Tr Toolbar.Search.Placeholder}" VerticalAlignment="Center"
+                       Margin="2,0,0,0" Foreground="{DynamicResource SubtleTextBrush}" IsHitTestVisible="False" TextTrimming="CharacterEllipsis"/>
+            <TextBox x:Name="SearchBox" Grid.Column="1" Background="Transparent" BorderThickness="0" Padding="0,6"
+                     Foreground="{DynamicResource TextBrush}" CaretBrush="{DynamicResource TextBrush}"
+                     VerticalContentAlignment="Center" FlowDirection="LeftToRight"
+                     TextChanged="SearchBox_TextChanged" PreviewKeyDown="SearchBox_PreviewKeyDown"
+                     GotKeyboardFocus="SearchBox_FocusChanged" LostKeyboardFocus="SearchBox_FocusChanged"/>
+            <Button x:Name="SearchClearButton" Grid.Column="2" Style="{StaticResource ToolButton}" Margin="0,0,2,0" Padding="6,3"
+                    Click="SearchClear_Click" ToolTip="{l:Tr Search.Clear.Tip}" Visibility="Collapsed">
+              <TextBlock Style="{StaticResource IconText}" Text="&#xE711;" FontSize="10"/>
+            </Button>
+          </Grid>
+        </Border>
         <TextBlock x:Name="MapPathText" VerticalAlignment="Center" Margin="16,0" Foreground="{DynamicResource SubtleTextBrush}" TextTrimming="CharacterEllipsis"/>
       </DockPanel>
     </Border>
@@ -205,6 +229,61 @@
         </controls:FastListView>
 
         <GridSplitter Grid.Column="1" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Background="{DynamicResource AppBackgroundBrush}"/>
+
+        <!-- Résultats de la recherche : remplacent la liste des extensions tant qu'une recherche est active -->
+        <DockPanel x:Name="SearchPanel" Grid.Column="2" Background="{DynamicResource PanelBrush}" Visibility="Collapsed">
+          <Border DockPanel.Dock="Top" BorderBrush="{DynamicResource DividerBrush}" BorderThickness="0,0,0,1" Padding="10,7">
+            <DockPanel>
+              <TextBlock DockPanel.Dock="Left" Style="{StaticResource IconText}" Text="&#xE721;" Margin="0,0,8,0" Foreground="{DynamicResource AccentBrush}"/>
+              <TextBlock x:Name="SearchSummary" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
+            </DockPanel>
+          </Border>
+          <controls:FastListView x:Name="SearchList" Template="{StaticResource GridListTemplate}"
+                    Background="{DynamicResource PanelBrush}" BorderThickness="0"
+                    Foreground="{DynamicResource TextBrush}"
+                    ItemContainerStyle="{StaticResource RowStyle}" SelectionMode="Single"
+                    VirtualizingPanel.IsVirtualizing="True" VirtualizingPanel.VirtualizationMode="Recycling"
+                    VirtualizingPanel.ScrollUnit="Pixel"
+                    SelectionChanged="SearchList_SelectionChanged"
+                    MouseDoubleClick="SearchList_MouseDoubleClick"
+                    PreviewKeyDown="SearchList_PreviewKeyDown">
+            <ListView.View>
+              <GridView ColumnHeaderContainerStyle="{StaticResource HeaderStyle}">
+                <GridViewColumn Header="{l:Tr Col.Name}" Width="190">
+                  <GridViewColumn.CellTemplate>
+                    <DataTemplate>
+                      <StackPanel Orientation="Horizontal" Margin="4,0,0,0" ToolTip="{Binding FolderText}">
+                        <TextBlock x:Name="Icon" Text="{Binding Icon}" Style="{StaticResource IconText}" FontSize="14"
+                                   Margin="0,0,8,0" Foreground="{DynamicResource FileBrush}"/>
+                        <TextBlock Text="{Binding Name}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" FlowDirection="LeftToRight"/>
+                      </StackPanel>
+                      <DataTemplate.Triggers>
+                        <DataTrigger Binding="{Binding IsDirectory}" Value="True">
+                          <Setter TargetName="Icon" Property="Foreground" Value="{DynamicResource FolderBrush}"/>
+                        </DataTrigger>
+                      </DataTemplate.Triggers>
+                    </DataTemplate>
+                  </GridViewColumn.CellTemplate>
+                </GridViewColumn>
+                <GridViewColumn x:Name="SearchSizeCol" Header="Sur disque" Width="90">
+                  <GridViewColumn.CellTemplate>
+                    <DataTemplate>
+                      <TextBlock Text="{Binding SizeText}" HorizontalAlignment="Right" FontWeight="SemiBold"/>
+                    </DataTemplate>
+                  </GridViewColumn.CellTemplate>
+                </GridViewColumn>
+                <GridViewColumn Header="{l:Tr Col.Folder}" Width="260">
+                  <GridViewColumn.CellTemplate>
+                    <DataTemplate>
+                      <TextBlock Text="{Binding FolderText}" Foreground="{DynamicResource SubtleTextBrush}"
+                                 TextTrimming="CharacterEllipsis" FlowDirection="LeftToRight"/>
+                    </DataTemplate>
+                  </GridViewColumn.CellTemplate>
+                </GridViewColumn>
+              </GridView>
+            </ListView.View>
+          </controls:FastListView>
+        </DockPanel>
 
         <controls:FastListView x:Name="ExtList" Grid.Column="2" Template="{StaticResource GridListTemplate}"
                   Background="{DynamicResource PanelBrush}" BorderThickness="0"

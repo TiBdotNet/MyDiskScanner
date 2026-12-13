@@ -27,6 +27,8 @@
   "Toolbar.Logical.Tip": "Mantıksal boyut: dosyaların Dosya Gezgini'nde gösterilen bildirilen boyutu (“Boyut”).",
   "Toolbar.FreeSpace": "Boş alan",
   "Toolbar.FreeSpace.Tip": "Her sürücünün boş alanını ağaçta ve haritada bir kutu olarak göster (F6).",
+  "Toolbar.Search.Placeholder": "Ara (Ctrl+F)",
+  "Toolbar.Search.Tip": "Tarama sonuçlarında dosya ve klasörleri ada göre bulun. Tüm sözcükler eşleşmelidir; * ve ? joker karakterlerdir (ör. *.iso).",
   "Toolbar.ThemeLight": "Açık moda geç",
   "Toolbar.ThemeDark": "Koyu moda geç",
   "Toolbar.Language.Tip": "Dili değiştir",
@@ -40,11 +42,17 @@
   "Col.Files": "Dosyalar",
   "Col.Modified": "Değiştirilme",
   "Col.Extension": "Uzantı",
+  "Col.Folder": "Klasör",
   "Tree.AccessDenied": "(erişim engellendi)",
   "Tree.FreeSpace": "<Boş alan>",
   "Tree.SizesDiffer.Tip": "Mantıksal boyut, gerçekte kullanılan alandan çok daha büyük (seyrek, sıkıştırılmış veya bulut dosyası)",
   "Ext.None": "(uzantısız)",
   "Ext.List.Tip": "Haritada vurgulamak için bir uzantıya tıklayın (iptal için Esc)",
+  "Search.Clear.Tip": "Aramayı temizle (Esc)",
+  "Search.Searching": "Aranıyor…",
+  "Search.Results": "Sonuçlar: {0} · {1}",
+  "Search.ResultsCapped": "Sonuçlar: {0} · {1} · en büyük {2} tanesi listelenir",
+  "Search.NoResults": "“{0}” için sonuç yok",
 
   "Map.Up": "Yukarı",
   "Map.Up.Tip": "Haritada bir üst düzeye çık (Backspace)",
@@ -235,6 +243,9 @@
   "Help.extensions.Title": "Dosya türleri",
   "Help.extensions.Body": "Sağ üstteki liste, her uzantının kullandığı alanı payı ve dosya sayısıyla birlikte toplar. En önemli uzantıların kendi rengi vardır ve bu renk haritada da kullanılır.\n\n- Dosyalarını haritada vurgulamak için bir uzantıya tıklayın: geri kalan her şey soluklaşır.\n- Vurgulamayı iptal etmek için Esc'ye basın veya uzantıya yeniden tıklayın.",
 
+  "Help.search.Title": "Ada göre arama",
+  "Help.search.Body": "Araç çubuğundaki arama kutusu (Ctrl+F), son taramada dosya ve klasörleri ada göre bulur. Disk yeniden okunmaz, bu yüzden sonuçlar siz yazarken, milyonlarca dosyada bile görünür.\n\n- Bir sözcük, büyük/küçük harf ayrımı yapılmadan adın herhangi bir yerinde aranır: “rapor”, “Yillik_Rapor.pdf” dosyasını bulur.\n- Birden çok sözcüğün tümü adda geçmelidir: “fatura 2024”.\n- * ve ? tüm ad için joker karakterlerdir: “*.iso” tüm ISO görüntülerini bulur, “IMG_????.jpg” IMG_0001.jpg ile eşleşir.\n\nSonuçlar, boyuta göre sıralanmış ve toplam boyutlarıyla birlikte uzantı listesinin yerini alır. Haritada diğer her şey soluklaşır. Bir sonuca tıklayarak onu ağaçta ve haritada seçin; çift tıklama veya Enter ağaca gider. Sağ tıklama, Del ve Ctrl+C her zamanki gibi çalışır. Esc aramayı temizler.",
+
   "Help.actions.Title": "Dosyalar üzerindeki eylemler",
   "Help.actions.Body": "Bağlam menüsünü açmak için ağaçtaki veya haritadaki bir öğeye sağ tıklayın:\n\n- Aç, Dosya Gezgini'nde göster, Yolu kopyala, PowerShell'i burada aç.\n- Yenile: klasörü uygulama dışında değiştirdikten sonra yeniden tarar (F5).\n- Bu klasörü haritada göster: haritayı ona yakınlaştırır.\n- Geri Dönüşüm Kutusu'na gönder (Del) veya Kalıcı olarak sil (Shift+Del). Bir onay penceresi, nelerin silineceğini ve boyutunu her zaman gösterir.\n\nBir silme işleminden sonra ağaç, harita ve uzantılar yeni bir tarama yapılmadan güncellenir.",
 
@@ -245,7 +256,7 @@
   "Help.settings.Body": "- Araç çubuğundaki küre düğmesi dili tek tıkla değiştirir. Bu yardım dahil tüm arayüz anında değişir. Varsayılan olarak Windows'un dili kullanılır.\n- Güneş / ay düğmesi koyu ve açık mod arasında geçiş yapar. Varsayılan olarak Windows teması izlenir.\n\nBu seçimler %LOCALAPPDATA%\\MyDiskScanner\\settings.json dosyasına kaydedilir.",
 
   "Help.shortcuts.Title": "Klavye kısayolları",
-  "Help.shortcuts.Body": "Ctrl+O | Yeni tarama\nF5 | Seçili klasörü yenile\nF6 | Boş alanı göster / gizle\n→ / ← | Genişlet / daralt (veya üst klasöre git)\nEnter | Genişlet veya aç\nDel / Shift+Del | Geri Dönüşüm Kutusu / kalıcı silme (onayla)\nCtrl+C / Ctrl+E | Yolu kopyala / Dosya Gezgini\nCtrl+L | Temizle penceresi\nF1 | Yardım\nBackspace | Harita: bir üst düzeye çık\nHaritada çift tıklama | Klasöre yakınlaştır\nEsc | Taramayı durdur / vurgulamayı iptal et / yakınlaştırmadan çık",
+  "Help.shortcuts.Body": "Ctrl+O | Yeni tarama\nCtrl+F | Ada göre ara\nF5 | Seçili klasörü yenile\nF6 | Boş alanı göster / gizle\n→ / ← | Genişlet / daralt (veya üst klasöre git)\nEnter | Genişlet veya aç\nDel / Shift+Del | Geri Dönüşüm Kutusu / kalıcı silme (onayla)\nCtrl+C / Ctrl+E | Yolu kopyala / Dosya Gezgini\nCtrl+L | Temizle penceresi\nF1 | Yardım\nBackspace | Harita: bir üst düzeye çık\nHaritada çift tıklama | Klasöre yakınlaştır\nEsc | Taramayı durdur / vurgulamayı iptal et / yakınlaştırmadan çık",
 
   "Help.performance.Title": "Neden hızlı kalır",
   "Help.performance.Body": "- Düzleştirilmiş, sanallaştırılmış ağaç: büyük ekleme ve silmeler, satır başına bir bildirim yerine tek bir bildirim gönderir.\n- Hafif erişilebilirlik katmanı: yalnızca görünen satırlar sunulur; bu da yüz binlerce öğelik listelerde kaydırmayı akıcı tutar.\n- Ekranla sınırlı harita: bir pikselden küçük dikdörtgenler asla ayrıntılı çizilmez.\n- Kompakt bellek modeli: milyonlarca girdi belleğe sığar (kullanılan bellek sağ altta gösterilir).\n- Genel hata işleyicisi: beklenmeyen bir hata, uygulamayı kapatmak yerine bir ileti gösterir.",

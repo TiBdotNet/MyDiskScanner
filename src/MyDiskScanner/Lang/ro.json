@@ -27,6 +27,8 @@
   "Toolbar.Logical.Tip": "Dimensiune logică: dimensiunea declarată a fișierelor, așa cum o afișează File Explorer („Dimensiune”).",
   "Toolbar.FreeSpace": "Spațiu liber",
   "Toolbar.FreeSpace.Tip": "Afișează spațiul liber al fiecărei unități ca o casetă în arbore și pe hartă (F6).",
+  "Toolbar.Search.Placeholder": "Căutare (Ctrl+F)",
+  "Toolbar.Search.Tip": "Găsiți fișiere și foldere după nume în rezultatele scanării. Toate cuvintele trebuie să se potrivească; * și ? sunt caractere joker (ex. *.iso).",
   "Toolbar.ThemeLight": "Comutare la modul luminos",
   "Toolbar.ThemeDark": "Comutare la modul întunecat",
   "Toolbar.Language.Tip": "Schimbați limba",
@@ -40,11 +42,17 @@
   "Col.Files": "Fișiere",
   "Col.Modified": "Modificat",
   "Col.Extension": "Extensie",
+  "Col.Folder": "Folder",
   "Tree.AccessDenied": "(acces refuzat)",
   "Tree.FreeSpace": "<Spațiu liber>",
   "Tree.SizesDiffer.Tip": "Dimensiune logică mult mai mare decât spațiul efectiv utilizat (fișier rar, comprimat sau din cloud)",
   "Ext.None": "(fără extensie)",
   "Ext.List.Tip": "Faceți clic pe o extensie pentru a o evidenția în hartă (Esc pentru anulare)",
+  "Search.Clear.Tip": "Ștergeți căutarea (Esc)",
+  "Search.Searching": "Se caută…",
+  "Search.Results": "Rezultate: {0} · {1}",
+  "Search.ResultsCapped": "Rezultate: {0} · {1} · sunt afișate cele mai mari {2}",
+  "Search.NoResults": "Niciun rezultat pentru „{0}”",
 
   "Map.Up": "Sus",
   "Map.Up.Tip": "Urcați un nivel în hartă (Backspace)",
@@ -235,6 +243,9 @@
   "Help.extensions.Title": "Tipuri de fișiere",
   "Help.extensions.Body": "Lista din dreapta sus însumează spațiul folosit de fiecare extensie, cu ponderea și numărul de fișiere. Cele mai importante extensii au propria culoare, folosită și în hartă.\n\n- Faceți clic pe o extensie pentru a-i evidenția fișierele în hartă: tot restul este estompat.\n- Apăsați Esc sau faceți clic din nou pe ea pentru a anula evidențierea.",
 
+  "Help.search.Title": "Căutare după nume",
+  "Help.search.Body": "Caseta de căutare din bara de instrumente (Ctrl+F) găsește fișiere și foldere după nume în ultima scanare. Discul nu este citit din nou, așa că rezultatele apar pe măsură ce tastați, chiar și printre milioane de fișiere.\n\n- Un cuvânt este căutat oriunde în nume, fără a ține cont de majuscule: „raport” găsește „Raport_Anual.pdf”.\n- Mai multe cuvinte trebuie să apară toate în nume: „factura 2024”.\n- * și ? sunt caractere joker pentru întregul nume: „*.iso” găsește toate imaginile ISO, „IMG_????.jpg” se potrivește cu IMG_0001.jpg.\n\nRezultatele înlocuiesc lista de extensii, sortate după dimensiune, cu dimensiunea totală. Pe hartă, restul este estompat. Faceți clic pe un rezultat pentru a-l selecta în arbore și pe hartă; dublu clic sau Enter duce la arbore. Clic dreapta, Del și Ctrl+C funcționează ca de obicei. Esc șterge căutarea.",
+
   "Help.actions.Title": "Acțiuni asupra fișierelor",
   "Help.actions.Body": "Faceți clic dreapta pe un element din arbore sau din hartă pentru a deschide meniul contextual:\n\n- Deschidere, Afișare în File Explorer, Copiere cale, Deschide PowerShell aici.\n- Reîmprospătare: scanează din nou dosarul după ce l-ați modificat în afara aplicației (F5).\n- Afișează acest dosar în hartă: mărește harta pe el.\n- Trimitere în Coșul de reciclare (Del) sau Ștergere definitivă (Shift+Del). O confirmare arată întotdeauna ce va fi șters și dimensiunea.\n\nDupă o ștergere, arborele, harta și extensiile sunt actualizate fără o nouă scanare.",
 
@@ -245,7 +256,7 @@
   "Help.settings.Body": "- Butonul cu glob din bara de instrumente schimbă limba dintr-un clic. Întreaga interfață, inclusiv acest ajutor, se schimbă imediat. Implicit se folosește limba Windows.\n- Butonul soare / lună comută între modul întunecat și cel luminos. Implicit se urmează tema Windows.\n\nAceste alegeri sunt salvate în %LOCALAPPDATA%\\MyDiskScanner\\settings.json.",
 
   "Help.shortcuts.Title": "Comenzi rapide de la tastatură",
-  "Help.shortcuts.Body": "Ctrl+O | Scanare nouă\nF5 | Reîmprospătează dosarul selectat\nF6 | Afișează / ascunde spațiul liber\n→ / ← | Extinde / restrânge (sau mergi la părinte)\nEnter | Extinde sau deschide\nDel / Shift+Del | Coș de reciclare / ștergere definitivă (cu confirmare)\nCtrl+C / Ctrl+E | Copiază calea / File Explorer\nCtrl+L | Fereastra Curățare\nF1 | Ajutor\nBackspace | Hartă: urcă un nivel\nDublu clic pe hartă | Mărește dosarul\nEsc | Oprește scanarea / anulează evidențierea / ieși din zoom",
+  "Help.shortcuts.Body": "Ctrl+O | Scanare nouă\nCtrl+F | Căutare după nume\nF5 | Reîmprospătează dosarul selectat\nF6 | Afișează / ascunde spațiul liber\n→ / ← | Extinde / restrânge (sau mergi la părinte)\nEnter | Extinde sau deschide\nDel / Shift+Del | Coș de reciclare / ștergere definitivă (cu confirmare)\nCtrl+C / Ctrl+E | Copiază calea / File Explorer\nCtrl+L | Fereastra Curățare\nF1 | Ajutor\nBackspace | Hartă: urcă un nivel\nDublu clic pe hartă | Mărește dosarul\nEsc | Oprește scanarea / anulează evidențierea / ieși din zoom",
 
   "Help.performance.Title": "De ce rămâne rapid",
   "Help.performance.Body": "- Arbore aplatizat și virtualizat: inserările și ștergerile mari trimit o singură notificare, nu una pe rând.\n- Strat de accesibilitate ușor: sunt expuse doar rândurile vizibile, ceea ce menține derularea fluidă pe liste de sute de mii de elemente.\n- Hartă limitată la ecran: dreptunghiurile mai mici de un pixel nu sunt niciodată desenate în detaliu.\n- Model de memorie compact: milioane de intrări încap în memorie (memoria utilizată este afișată jos în dreapta).\n- Gestionar global de erori: o eroare neașteptată afișează un mesaj în loc să închidă aplicația.",

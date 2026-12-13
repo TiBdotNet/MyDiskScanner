@@ -27,6 +27,8 @@
   "Toolbar.Logical.Tip": "Logische Größe: die angegebene Größe der Dateien, wie im Datei-Explorer angezeigt („Größe“).",
   "Toolbar.FreeSpace": "Freier Speicher",
   "Toolbar.FreeSpace.Tip": "Den freien Speicher jedes Laufwerks als Kachel in der Baumansicht und der Karte anzeigen (F6).",
+  "Toolbar.Search.Placeholder": "Suchen (Strg+F)",
+  "Toolbar.Search.Tip": "Dateien und Ordner im Scanergebnis nach Namen finden. Mehrere Wörter müssen alle passen; * und ? sind Platzhalter (z. B. *.iso).",
   "Toolbar.ThemeLight": "Zum hellen Modus wechseln",
   "Toolbar.ThemeDark": "Zum dunklen Modus wechseln",
   "Toolbar.Language.Tip": "Sprache ändern",
@@ -40,11 +42,17 @@
   "Col.Files": "Dateien",
   "Col.Modified": "Geändert",
   "Col.Extension": "Erweiterung",
+  "Col.Folder": "Ordner",
   "Tree.AccessDenied": "(Zugriff verweigert)",
   "Tree.FreeSpace": "<Freier Speicher>",
   "Tree.SizesDiffer.Tip": "Logische Größe deutlich größer als der tatsächlich belegte Speicherplatz (Sparse-, komprimierte oder Cloud-Datei)",
   "Ext.None": "(keine Erweiterung)",
   "Ext.List.Tip": "Auf eine Erweiterung klicken, um sie in der Karte hervorzuheben (Esc zum Abbrechen)",
+  "Search.Clear.Tip": "Suche löschen (Esc)",
+  "Search.Searching": "Suche läuft…",
+  "Search.Results": "Ergebnisse: {0} · {1}",
+  "Search.ResultsCapped": "Ergebnisse: {0} · {1} · die {2} größten werden angezeigt",
+  "Search.NoResults": "Keine Ergebnisse für „{0}“",
 
   "Map.Up": "Hoch",
   "Map.Up.Tip": "In der Karte eine Ebene nach oben (Rücktaste)",
@@ -235,6 +243,9 @@
   "Help.extensions.Title": "Dateitypen",
   "Help.extensions.Body": "Die Liste oben rechts summiert den belegten Speicherplatz pro Erweiterung, mit Anteil und Dateianzahl. Die wichtigsten Erweiterungen haben eine eigene Farbe, die auch in der Karte verwendet wird.\n\n- Klicken Sie auf eine Erweiterung, um ihre Dateien in der Karte hervorzuheben: Alles andere wird abgedunkelt.\n- Drücken Sie Esc oder klicken Sie erneut darauf, um die Hervorhebung aufzuheben.",
 
+  "Help.search.Title": "Suche nach Namen",
+  "Help.search.Body": "Das Suchfeld in der Symbolleiste (Strg+F) findet Dateien und Ordner nach Namen im letzten Scan. Die Festplatte wird nicht erneut gelesen, daher erscheinen die Ergebnisse schon beim Tippen, auch bei Millionen von Dateien.\n\n- Ein Wort wird irgendwo im Namen gesucht, ohne Groß-/Kleinschreibung: „bericht“ findet „Jahres_Bericht.pdf“.\n- Mehrere Wörter müssen alle im Namen vorkommen: „rechnung 2024“.\n- * und ? sind Platzhalter für den ganzen Namen: „*.iso“ findet alle ISO-Abbilder, „IMG_????.jpg“ passt auf IMG_0001.jpg.\n\nDie Ergebnisse ersetzen die Liste der Erweiterungen, nach Größe sortiert, mit ihrer Gesamtgröße. In der Karte wird alles andere abgedunkelt. Klicken Sie auf ein Ergebnis, um es im Baum und in der Karte auszuwählen; Doppelklick oder Eingabe springt zum Baum. Rechtsklick, Entf und Strg+C funktionieren wie gewohnt. Esc löscht die Suche.",
+
   "Help.actions.Title": "Aktionen für Dateien",
   "Help.actions.Body": "Klicken Sie mit der rechten Maustaste auf ein Element in der Struktur oder der Karte, um das Kontextmenü zu öffnen:\n\n- Öffnen, Im Datei-Explorer anzeigen, Pfad kopieren, PowerShell hier öffnen.\n- Aktualisieren: scannt den Ordner erneut, nachdem Sie ihn außerhalb der App geändert haben (F5).\n- Diesen Ordner in der Karte anzeigen: zoomt die Karte darauf.\n- In den Papierkorb verschieben (Entf) oder Endgültig löschen (Umschalt+Entf). Eine Bestätigung zeigt immer, was gelöscht wird und wie groß es ist.\n\nNach einem Löschvorgang werden Struktur, Karte und Erweiterungen ohne neuen Scan aktualisiert.",
 
@@ -245,7 +256,7 @@
   "Help.settings.Body": "- Die Globus-Schaltfläche in der Symbolleiste ändert die Sprache mit einem Klick. Die gesamte Oberfläche, einschließlich dieser Hilfe, wechselt sofort. Standardmäßig wird die Sprache von Windows verwendet.\n- Die Sonnen-/Mond-Schaltfläche wechselt zwischen dunklem und hellem Modus. Standardmäßig folgt die App dem Windows-Design.\n\nDiese Einstellungen werden in %LOCALAPPDATA%\\MyDiskScanner\\settings.json gespeichert.",
 
   "Help.shortcuts.Title": "Tastenkombinationen",
-  "Help.shortcuts.Body": "Strg+O | Neuer Scan\nF5 | Ausgewählten Ordner aktualisieren\nF6 | Freien Speicher ein-/ausblenden\n→ / ← | Erweitern / reduzieren (oder zum übergeordneten Ordner)\nEingabe | Erweitern oder öffnen\nEntf / Umschalt+Entf | Papierkorb / endgültiges Löschen (mit Bestätigung)\nStrg+C / Strg+E | Pfad kopieren / Datei-Explorer\nStrg+L | Fenster „Bereinigen“\nF1 | Hilfe\nRücktaste | Karte: eine Ebene nach oben\nDoppelklick auf die Karte | In den Ordner zoomen\nEsc | Scan stoppen / Hervorhebung aufheben / Zoom verlassen",
+  "Help.shortcuts.Body": "Strg+O | Neuer Scan\nCtrl+F | Nach Namen suchen\nF5 | Ausgewählten Ordner aktualisieren\nF6 | Freien Speicher ein-/ausblenden\n→ / ← | Erweitern / reduzieren (oder zum übergeordneten Ordner)\nEingabe | Erweitern oder öffnen\nEntf / Umschalt+Entf | Papierkorb / endgültiges Löschen (mit Bestätigung)\nStrg+C / Strg+E | Pfad kopieren / Datei-Explorer\nStrg+L | Fenster „Bereinigen“\nF1 | Hilfe\nRücktaste | Karte: eine Ebene nach oben\nDoppelklick auf die Karte | In den Ordner zoomen\nEsc | Scan stoppen / Hervorhebung aufheben / Zoom verlassen",
 
   "Help.performance.Title": "Warum es schnell bleibt",
   "Help.performance.Body": "- Abgeflachte, virtualisierte Struktur: Große Einfüge- und Löschvorgänge senden eine einzige Benachrichtigung statt einer pro Zeile.\n- Schlanke Barrierefreiheitsebene: Nur die sichtbaren Zeilen werden bereitgestellt, was das Scrollen auch bei Listen mit Hunderttausenden Elementen flüssig hält.\n- Bildschirmbegrenzte Karte: Rechtecke, die kleiner als ein Pixel sind, werden nie im Detail gezeichnet.\n- Kompaktes Speichermodell: Millionen von Einträgen passen in den Arbeitsspeicher (der belegte Speicher wird unten rechts angezeigt).\n- Globale Fehlerbehandlung: Ein unerwarteter Fehler zeigt eine Meldung an, statt die App zu schließen.",
